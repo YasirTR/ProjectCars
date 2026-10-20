@@ -1,16 +1,30 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class CarsMovement : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    InputSystem_Actions inputsystem;
     void Start()
     {
-        
+        inputsystem = new InputSystem_Actions();
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+
     }
+    public double value;
+    private void denem(InputAction.CallbackContext context)
+    {
+        value = context.ReadValue<double>();
+    }
+    
+    void OnEnable()
+    {
+        inputsystem.Player.Newaction.performed += denem;
+        inputsystem.Enable();
+
+    }
+
 }
