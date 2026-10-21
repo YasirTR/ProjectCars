@@ -1,4 +1,5 @@
 
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -46,11 +47,47 @@ public class CarMovement : MonoBehaviour
     }
 
 
+    #region kontroller 2
+
+  [Header("Input")]
+    public InputActionReference throttleAction;
+    public InputActionReference steerAction;
+    public InputActionReference brakeAction;
+
+    private void OnEnable()
+    {
+        throttleAction.action.Enable();
+        steerAction.action.Enable();
+        brakeAction.action.Enable();
+    }
+
+    private void OnDisable()
+    {
+        throttleAction.action.Disable();
+        steerAction.action.Disable();
+        brakeAction.action.Disable();
+    }
+
+    #endregion
+
     private void FixedUpdate()
     {
+        accelerator = throttleAction.action.ReadValue<float>();
+        steer = steerAction.action.ReadValue<float>();
+        brake = brakeAction.action.ReadValue<float>();
        
-       
-
+        if (brake > 0)
+        {
+            accelerator = -.5f;
+            if(rearLeft.motorTorque<=0)
+            {
+                brake = 0;
+            }
+        }
+        if(accelerator==0)
+        {
+            brake = 0.2f;
+        }
         rearLeft.motorTorque = accelerator * motorTorque;
         rearRight.motorTorque = accelerator * motorTorque;
 
