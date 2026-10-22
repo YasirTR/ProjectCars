@@ -1,0 +1,6 @@
+{
+  "name": "CarsTrainer.TrafficRacer.Tests",
+  "references": ["CarsTrainer.TrafficRacer", "Unity.InputSystem", "Unity.TextMeshPro", "Unity.ugui"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}
