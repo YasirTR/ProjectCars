@@ -70,6 +70,7 @@ public class CarMovement : MonoBehaviour
     
     private void OnEnable()
     {
+        
         maxSteerAngle = stats.grip;
         maxSpeed = stats.maxSpeed;
         motorTorque = stats.torque;
