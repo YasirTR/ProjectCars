@@ -24,21 +24,24 @@ public class SlotCardScript : MonoBehaviour
 
     public void Click()
     {
+        CarsMovement CM = GameManager.Instance.car;
         if (part.motor)
         {
-            GameManager.Instance.car.stats.maxSpeedPot = part;
+            CM.stats.maxSpeedPot = part;
         }
         if (part.gearbox)
         {
-            GameManager.Instance.car.stats.torquePot = part;
+            CM.stats.torquePot = part;
         }
         if (part.body)
         {
-            GameManager.Instance.car.stats.healtPot = part;
+            CM.stats.healtPot = part;
         }
-        if(part.tire)
+        if (part.tire)
         {
-            GameManager.Instance.car.stats.gripPot = part;
+           CM.stats.gripPot = part;
         }
+
+        GameManager.Instance.car.stats.setStats(CM);
     }
 }

@@ -13,3 +13,7 @@ MonoBehaviour:
   m_Name: Motor 0
   m_EditorClassIdentifier: 
   pot: 100
+  motor: 1
+  gearbox: 0
+  tire: 0
+  body: 0

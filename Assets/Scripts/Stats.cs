@@ -8,8 +8,31 @@ public class Stats : MonoBehaviour
     
     public void setStats(CarsMovement m)
     {
-        m.maxSteerAngle = grip;
-        m.maxSpeed = maxSpeed;
-        m.motorTorque = torque;
+        if (grip < gripPot.pot)
+        {
+            m.maxSteerAngle = grip;
+        }
+        else
+        {
+            m.maxSteerAngle = gripPot.pot;
+        }
+        if (maxSpeed < maxSpeedPot.pot)
+        {
+             m.maxSpeed = maxSpeed;
+        }
+        else
+        {
+             m.maxSpeed = maxSpeed;
+        }
+          if(torque<torquePot.pot)
+        {
+           m.motorTorque = torque;
+        }
+        else
+        {
+            m.motorTorque = torque;
+        }
+       
+        
     }
 }
