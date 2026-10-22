@@ -4,4 +4,5 @@ using UnityEngine;
 public class Part : ScriptableObject
 {
     public float pot;
+    public bool motor, gearbox, tire, body;
 }

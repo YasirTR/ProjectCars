@@ -4,7 +4,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class CarMovement : MonoBehaviour
+public class CarsMovement : MonoBehaviour
 {
     [Header("Wheels")]
     public WheelCollider frontLeft;
@@ -70,11 +70,9 @@ public class CarMovement : MonoBehaviour
     
     private void OnEnable()
     {
-        
-        maxSteerAngle = stats.grip;
-        maxSpeed = stats.maxSpeed;
-        motorTorque = stats.torque;
 
+        stats.setStats(this);
+        GameManager.Instance.car = this;
 
         throttleAction.action.Enable();
         steerAction.action.Enable();

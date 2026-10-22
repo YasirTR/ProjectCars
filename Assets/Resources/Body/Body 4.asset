@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b17c90ca0bba58c89b9489a8181acfa0, type: 3}
   m_Name: Body 4
   m_EditorClassIdentifier: 
-  pot: 300
+  pot: 301
