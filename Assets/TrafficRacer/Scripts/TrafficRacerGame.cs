@@ -15,6 +15,7 @@ namespace CarsTrainer.TrafficRacer
         public bool IsRunning { get; private set; }
         public double Distance => travelledOrigin + Mathf.Max(0, player.Body.position.z);
         double travelledOrigin;
+        public bool isZigzag;
 
         void Start() => RestartRun();
         void Update()
@@ -38,6 +39,13 @@ namespace CarsTrainer.TrafficRacer
             IsRunning = false;
             player.StopVehicle();
             hud.ShowGameOver(true);
+        }
+        public void WonRun()
+        {
+            if (!IsRunning) return;
+            IsRunning = false;
+            player.StopVehicle();
+            hud.ShowGameWon(true);
         }
         public void RestartRun()
         {

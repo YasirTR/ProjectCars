@@ -7,7 +7,7 @@ namespace CarsTrainer.TrafficRacer
     {
         public TrafficRacerGame game;
         public TMP_Text speedLabel, distanceLabel, finalDistanceLabel;
-        public GameObject gameOverPanel;
+        public GameObject gameOverPanel,gameWonpanel;
         public UnityEngine.UI.Button restartButton;
         public TouchDrivingControls touchControls;
         public GameObject keyboardHint;
@@ -26,6 +26,16 @@ namespace CarsTrainer.TrafficRacer
         {
             gameOverPanel.SetActive(show);
             game.player.GetComponent<Stats>().AddPot("Speed", (int)Mathf.Round((float)game.Distance / 1000f));
+
+            if (touchControls != null) touchControls.gameObject.SetActive(!show);
+            if (show) finalDistanceLabel.SetText("Mesafe: {0:0} m", (float)game.Distance);
+
+        }
+        
+         public void ShowGameWon(bool show)
+        {
+            gameWonpanel.SetActive(show);
+            game.player.GetComponent<Stats>().AddPot("Grip", (int)Mathf.Round((float)game.Distance / 1000f));
            
             if (touchControls != null) touchControls.gameObject.SetActive(!show);
             if (show) finalDistanceLabel.SetText("Mesafe: {0:0} m", (float)game.Distance);

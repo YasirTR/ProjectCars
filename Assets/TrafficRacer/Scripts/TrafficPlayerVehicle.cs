@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 namespace CarsTrainer.TrafficRacer
 {
@@ -34,7 +35,27 @@ namespace CarsTrainer.TrafficRacer
         }
         void OnTriggerEnter(Collider other)
         {
-            if (other.GetComponent<TrafficVehicle>() != null) game.EndRun();
+            if (other.CompareTag("Finish"))
+            {
+                game.WonRun();
+            }
+            else if (other.CompareTag("Wall") || other.CompareTag("other"))
+            {
+                if (!isHit)
+                {
+                    stats.healt -= 5;
+                    isHit = true;
+                    StartCoroutine(hitCoolDown());
+                }
+                
+            }
+
+        }
+        bool isHit;
+        IEnumerator hitCoolDown()
+        {
+            yield return new WaitForSeconds(1);
+            isHit = false;
         }
         void OnCollisionEnter(Collision collision)
         {
