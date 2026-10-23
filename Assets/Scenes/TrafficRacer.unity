@@ -9518,7 +9518,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   game: {fileID: 300524473}
-  movement: {fileID: 0}
+  movement: {fileID: 737586248}
   stats: {fileID: 737586247}
   touchControls: {fileID: 285617548}
 --- !u!65 &737586245
