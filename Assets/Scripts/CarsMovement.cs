@@ -30,7 +30,7 @@ public class CarsMovement : MonoBehaviour
     #region Buttons
     public void RightButton()
     {
-        steer = -1;
+        steer = 1;
 
     }
     public void steerReset()
@@ -39,7 +39,7 @@ public class CarsMovement : MonoBehaviour
     }
     public void LeftButton()
     {
-        steer = 01;
+        steer = -1;
     }
     public void acceleratorReset()
     {
@@ -70,9 +70,9 @@ public class CarsMovement : MonoBehaviour
     
     private void OnEnable()
     {
-
+        GameManager.Instance.car = this.GetComponent<CarsMovement>();
         stats.setStats(this);
-        GameManager.Instance.car = this;
+       
 
         throttleAction.action.Enable();
         steerAction.action.Enable();
@@ -136,7 +136,7 @@ public class CarsMovement : MonoBehaviour
         frontRight.brakeTorque = braking;
         rearLeft.brakeTorque = braking;
         rearRight.brakeTorque = braking;
-        Debug.Log("acc:" + accelerator + " Breke:" + brake+"Breke tork"+braking);
+        Debug.Log(steer);
     }
 
     private void OnCollisionEnter(Collision collision)
