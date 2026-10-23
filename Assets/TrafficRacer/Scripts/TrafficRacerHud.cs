@@ -25,8 +25,11 @@ namespace CarsTrainer.TrafficRacer
         public void ShowGameOver(bool show)
         {
             gameOverPanel.SetActive(show);
+            game.player.GetComponent<Stats>().AddPot("Speed", (int)Mathf.Round((float)game.Distance / 1000f));
+           
             if (touchControls != null) touchControls.gameObject.SetActive(!show);
             if (show) finalDistanceLabel.SetText("Mesafe: {0:0} m", (float)game.Distance);
+            
         }
     }
 }

@@ -5,12 +5,31 @@ public class Stats : MonoBehaviour
 
     public float maxSpeed, torque, healt, grip, turbo;
     public Part maxSpeedPot, torquePot, healtPot, gripPot, turboPot;
-    
-    public void setStats(CarsMovement m)
+
+    public void setStats()
     {
+        CarsMovement m = GetComponent<CarsMovement>();
         m.maxSteerAngle = Mathf.Min(gripPot.pot, grip);
         m.maxSpeed = Mathf.Min(maxSpeedPot.pot, maxSpeed);
         m.motorTorque = Mathf.Min(torquePot.pot, torque);
-                     
+
+    }
+    public void AddPot(string pot,int value)
+    {
+        switch (pot)
+        {
+            case "Speed":
+                maxSpeed = Mathf.Min(maxSpeed + value, maxSpeedPot.pot);
+                break;
+            case "Torque":
+                torque = Mathf.Min(torque + value, torquePot.pot);
+                break;
+            case "Grip":
+                grip = Mathf.Min(grip + value, gripPot.pot);
+                break;
+            default:
+                break;
+        }
+        setStats();
     }
 }

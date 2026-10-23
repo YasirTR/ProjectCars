@@ -24,24 +24,24 @@ public class SlotCardScript : MonoBehaviour
     }
     public void Click()
     {
-        CarsMovement CM = GameManager.Instance.car;
+        Stats CM = GameManager.Instance.car.stats;
         if (part.isBought)
         {
             if (part.motor)
             {
-                CM.stats.maxSpeedPot = part;
+                CM.maxSpeedPot = part;
             }
             if (part.gearbox)
             {
-                CM.stats.torquePot = part;
+                CM.torquePot = part;
             }
             if (part.body)
             {
-                CM.stats.healtPot = part;
+                CM.healtPot = part;
             }
             if (part.tire)
             {
-                CM.stats.gripPot = part;
+                CM.gripPot = part;
             }
         }
         else
@@ -50,25 +50,25 @@ public class SlotCardScript : MonoBehaviour
             {
                 if (part.motor)
                 {
-                    CM.stats.maxSpeedPot = part;
+                    CM.maxSpeedPot = part;
                 }
                 if (part.gearbox)
                 {
-                    CM.stats.torquePot = part;
+                    CM.torquePot = part;
                 }
                 if (part.body)
                 {
-                    CM.stats.healtPot = part;
+                    CM.healtPot = part;
                 }
                 if (part.tire)
                 {
-                    CM.stats.gripPot = part;
+                    CM.gripPot = part;
                 }
                 part.isBought = true;
             }
         }
        
 
-        GameManager.Instance.car.stats.setStats(CM);
+        GameManager.Instance.car.stats.setStats();
     }
 }

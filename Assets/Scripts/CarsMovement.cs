@@ -73,7 +73,7 @@ public class CarsMovement : MonoBehaviour
     private void OnEnable()
     {
         GameManager.Instance.car = this.GetComponent<CarsMovement>();
-        stats.setStats(this);
+        stats.setStats();
        
 
         throttleAction.action.Enable();
