@@ -22,9 +22,7 @@ namespace CarsTrainer.TrafficRacer
         public IReadOnlyList<TrafficVehicle> Vehicles => pool;
         public int TotalSpawned { get; private set; }
         public float EffectiveSpacing => Mathf.Max(rowSpacing / Mathf.Max(0.25f, density),
-            Mathf.Max(0, game.player.maximumSpeed - runSpeed) *
-            (game.laneWidth * 3f / Mathf.Max(1, game.player.lateralSpeed) + reactionTime +
-             game.player.lateralSpeed / Mathf.Max(1, game.player.lateralAcceleration)) + 8f);
+            Mathf.Max(0, game.player.maximumSpeed - runSpeed) * (4f + reactionTime) + 8f);
         readonly List<TrafficVehicle> pool = new List<TrafficVehicle>();
         float runSpeed;
 

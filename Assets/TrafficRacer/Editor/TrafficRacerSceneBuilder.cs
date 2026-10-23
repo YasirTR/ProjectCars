@@ -40,11 +40,11 @@ namespace CarsTrainer.TrafficRacerEditor
                 Material("TrafficTeal", new Color(0.06f, 0.48f, 0.45f)) };
 
             var game = new GameObject("TrafficRacerGame").AddComponent<TrafficRacerGame>();
-            var playerGo = new GameObject("ArcadePlayer");
+            var playerGo = new GameObject("TrafficPlayer");
             playerGo.transform.position = new Vector3(-1.75f, 0.8f, 0);
             ConfigureBody(playerGo.AddComponent<Rigidbody>());
             playerGo.AddComponent<BoxCollider>().size = new Vector3(1.8f, 1.4f, 4.2f);
-            var player = playerGo.AddComponent<ArcadePlayerController>();
+            var player = playerGo.AddComponent<TrafficPlayerVehicle>();
             var visual = new GameObject("Visual").transform;
             visual.SetParent(playerGo.transform, false);
             Cube("Body", visual, Vector3.zero, new Vector3(1.8f, 0.8f, 4.2f), playerPaint);
@@ -55,9 +55,10 @@ namespace CarsTrainer.TrafficRacerEditor
                 for (int z = -1; z <= 1; z += 2)
                     Cube("Wheel", visual, new Vector3(x * 0.9f, -0.37f, z * 1.3f), new Vector3(0.25f, 0.6f, 0.8f), tire);
             }
-            player.visual = visual;
+
+            ConfigureVehicle(player);
             // Save an independent prefab before assigning scene-only references.
-            PrefabUtility.SaveAsPrefabAsset(playerGo, Root + "/Prefabs/ArcadePlayer.prefab");
+            PrefabUtility.SaveAsPrefabAsset(playerGo, Root + "/Prefabs/TrafficPlayer.prefab");
             game.player = player;
             player.game = game;
 
@@ -132,6 +133,74 @@ namespace CarsTrainer.TrafficRacerEditor
             Debug.Log("TrafficRacer ready: open Assets/Scenes/TrafficRacer.unity and press Play.");
         }
 
+        public static void MigrateToCarMovement()
+        {
+            var game = Object.FindFirstObjectByType<TrafficRacerGame>();
+            if (game == null || SceneManager.GetActiveScene().path != ScenePath)
+                throw new System.InvalidOperationException("Open TrafficRacer first.");
+            ConfigureVehicle(game.player);
+            foreach (var segment in game.road.segments)
+                foreach (Transform child in segment)
+                    if ((child.name == "Asphalt" || child.name == "Barrier") && child.GetComponent<BoxCollider>() == null)
+                        child.gameObject.AddComponent<BoxCollider>();
+            string oldPath = Root + "/Prefabs/ArcadePlayer.prefab";
+            string path = Root + "/Prefabs/TrafficPlayer.prefab";
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(oldPath) != null) AssetDatabase.MoveAsset(oldPath, path);
+            PrefabUtility.SaveAsPrefabAsset(game.player.gameObject, path);
+            EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+            EditorSceneManager.SaveScene(SceneManager.GetActiveScene());
+            AssetDatabase.SaveAssets();
+        }
+
+        static void ConfigureVehicle(TrafficPlayerVehicle player)
+        {
+            var go = player.gameObject;
+            go.name = "TrafficPlayer";
+            var stats = go.GetComponent<Stats>();
+            if (stats == null)
+            {
+                stats = go.AddComponent<Stats>();
+                stats.maxSpeed = 180; stats.torque = 1800; stats.grip = 25; stats.healt = 100;
+            }
+            var movement = go.GetComponent<CarsMovement>();
+            if (movement == null) movement = go.AddComponent<CarsMovement>();
+            movement.miniGameControls = true;
+            movement.stats = stats;
+            movement.rb = go.GetComponent<Rigidbody>();
+            var body = movement.rb;
+            body.isKinematic = false;
+            body.useGravity = true;
+            body.mass = 1200;
+            body.centerOfMass = new Vector3(0, -0.45f, 0);
+            body.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+            body.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+            body.interpolation = RigidbodyInterpolation.Interpolate;
+            go.GetComponent<BoxCollider>().size = new Vector3(1.8f, 0.8f, 4.2f);
+            movement.frontLeft = Wheel(go.transform, "FrontLeftCollider", -0.85f, 1.3f);
+            movement.frontRight = Wheel(go.transform, "FrontRightCollider", 0.85f, 1.3f);
+            movement.rearLeft = Wheel(go.transform, "RearLeftCollider", -0.85f, -1.3f);
+            movement.rearRight = Wheel(go.transform, "RearRightCollider", 0.85f, -1.3f);
+            player.movement = movement;
+            player.stats = stats;
+            EditorUtility.SetDirty(player);
+        }
+
+        static WheelCollider Wheel(Transform parent, string name, float x, float z)
+        {
+            var child = parent.Find(name);
+            if (child == null) { child = new GameObject(name).transform; child.SetParent(parent, false); }
+            child.localPosition = new Vector3(x, -0.25f, z);
+            var wheel = child.GetComponent<WheelCollider>();
+            if (wheel == null) wheel = child.gameObject.AddComponent<WheelCollider>();
+            wheel.radius = 0.35f;
+            wheel.suspensionDistance = 0.25f;
+            wheel.mass = 25;
+            var spring = wheel.suspensionSpring;
+            spring.spring = 35000; spring.damper = 4500; spring.targetPosition = 0.5f;
+            wheel.suspensionSpring = spring;
+            return wheel;
+        }
+
         static void ConfigureBody(Rigidbody body)
         {
             body.isKinematic = true;
@@ -186,7 +255,7 @@ namespace CarsTrainer.TrafficRacerEditor
             go.transform.localPosition = position;
             go.transform.localScale = scale;
             go.GetComponent<Renderer>().sharedMaterial = material;
-            Object.DestroyImmediate(go.GetComponent<Collider>());
+            if (name != "Asphalt" && name != "Barrier") Object.DestroyImmediate(go.GetComponent<Collider>());
             return go;
         }
 

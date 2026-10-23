@@ -7,7 +7,7 @@ namespace CarsTrainer.TrafficRacer
     public sealed class TrafficRacerGame : MonoBehaviour
     {
         [Min(3)] public float laneWidth = 3.5f;
-        public ArcadePlayerController player;
+        public TrafficPlayerVehicle player;
         public TrafficSpawner traffic;
         public EndlessRoad road;
         public TrafficFollowCamera followCamera;
