@@ -6,8 +6,8 @@ public class SlotCardScript : MonoBehaviour
 {
     public Image image,bar;
     public Sprite sprite;
-    public TextMeshProUGUI nameT, valueT;
-    public float value, max;
+    public TextMeshProUGUI nameT, valueT,potT;
+    public float value, max,pot;
     public Part part;
     void Start()
     {
@@ -18,29 +18,56 @@ public class SlotCardScript : MonoBehaviour
     {
         image.sprite = sprite;
         nameT.text = part.name;
-        valueT.text =  "potential"+part.pot.ToString("F1");
+        valueT.text = value.ToString();
         bar.fillAmount = value / max;
+        potT.text = "potential" + part.pot.ToString("F1");
     }
-
     public void Click()
     {
         CarsMovement CM = GameManager.Instance.car;
-        if (part.motor)
+        if (part.isBought)
         {
-            CM.stats.maxSpeedPot = part;
+            if (part.motor)
+            {
+                CM.stats.maxSpeedPot = part;
+            }
+            if (part.gearbox)
+            {
+                CM.stats.torquePot = part;
+            }
+            if (part.body)
+            {
+                CM.stats.healtPot = part;
+            }
+            if (part.tire)
+            {
+                CM.stats.gripPot = part;
+            }
         }
-        if (part.gearbox)
+        else
         {
-            CM.stats.torquePot = part;
+            if (GameManager.Instance.ChechGold(part.value))
+            {
+                if (part.motor)
+                {
+                    CM.stats.maxSpeedPot = part;
+                }
+                if (part.gearbox)
+                {
+                    CM.stats.torquePot = part;
+                }
+                if (part.body)
+                {
+                    CM.stats.healtPot = part;
+                }
+                if (part.tire)
+                {
+                    CM.stats.gripPot = part;
+                }
+                part.isBought = true;
+            }
         }
-        if (part.body)
-        {
-            CM.stats.healtPot = part;
-        }
-        if (part.tire)
-        {
-           CM.stats.gripPot = part;
-        }
+       
 
         GameManager.Instance.car.stats.setStats(CM);
     }

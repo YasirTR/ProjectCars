@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b17c90ca0bba58c89b9489a8181acfa0, type: 3}
-  m_Name: Motor1 3
+  m_Name: Nitro 4
   m_EditorClassIdentifier: 
-  pot: 200
-  motor: 1
+  pot: 15
+  motor: 0
   gearbox: 0
-  tire: 0
+  tire: 1
   body: 0

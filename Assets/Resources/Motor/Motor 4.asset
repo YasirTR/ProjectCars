@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b17c90ca0bba58c89b9489a8181acfa0, type: 3}
-  m_Name: Motor1 2
+  m_Name: Motor 4
   m_EditorClassIdentifier: 
-  pot: 150
+  pot: 250
   motor: 1
   gearbox: 0
   tire: 0

@@ -53,13 +53,14 @@ public class CarsMovement : MonoBehaviour
     public void BrakeButton()
     {
         brake = 1;
+        accelerator = -1;
 
     }
 
     #endregion
     #region kontroller 2
 
-  [Header("Input")]
+    [Header("Input")]
     public InputActionReference throttleAction;
     public InputActionReference steerAction;
     public InputActionReference brakeAction;
@@ -105,6 +106,7 @@ public class CarsMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+
         if (miniGameControls)
         {
             // Stats remain the single source of driving parameters, including live upgrades.
@@ -123,14 +125,38 @@ public class CarsMovement : MonoBehaviour
             rb.linearDamping = accelerator > 0 ? 0.01f : 0.12f;
             return;
         }
-        
-        if (gamepad)
+        else
+        {
+            if (gamepad)
         {
             accelerator = throttleAction.action.ReadValue<float>();
             steer = steerAction.action.ReadValue<float>();
             brake = brakeAction.action.ReadValue<float>();
+
+            
         }
 
+            motorTorque = Mathf.Max(0, stats.torque);
+            maxSpeed = Mathf.Max(0, stats.maxSpeed); // km/h
+            maxSteerAngle = Mathf.Clamp(stats.grip, 0, 45);
+            float forwardSpeed = Vector3.Dot(rb.linearVelocity, transform.forward);
+            float speedKmh = rb.linearVelocity.magnitude * 3.6f;
+            float torque = 0;
+            if (brake > 0 || speedKmh >= maxSpeed)
+            {
+                torque = accelerator * motorTorque;
+            }
+            
+            rearLeft.motorTorque = rearRight.motorTorque = torque;
+            float angle = steer * maxSteerAngle / (1 + Mathf.Abs(forwardSpeed) * 0.18f);
+            frontLeft.steerAngle = frontRight.steerAngle = angle;
+            float stopping = brake * brakeTorque;
+            if (speedKmh > maxSpeed + 1) stopping = Mathf.Max(stopping, brakeTorque);
+            frontLeft.brakeTorque = frontRight.brakeTorque = rearLeft.brakeTorque = rearRight.brakeTorque = stopping;
+            rb.linearDamping = accelerator > 0 ? 0.01f : 0.12f;
+        }
+        
+        
 
         if (brake > 0)
         {
@@ -152,21 +178,7 @@ public class CarsMovement : MonoBehaviour
             rb.linearDamping = 0;
 
         }
-        rearLeft.motorTorque = accelerator * motorTorque;
-        rearRight.motorTorque = accelerator * motorTorque;
-
-        // Ön tekerleklerle dönüş
-        frontLeft.steerAngle = steer * maxSteerAngle;
-        frontRight.steerAngle = steer * maxSteerAngle;
-
-        // Dört tekerleğe fren
-        float braking = brake * brakeTorque;
-
-        frontLeft.brakeTorque = braking;
-        frontRight.brakeTorque = braking;
-        rearLeft.brakeTorque = braking;
-        rearRight.brakeTorque = braking;
-        Debug.Log(steer);
+      
     }
 
     private void OnCollisionEnter(Collision collision)
