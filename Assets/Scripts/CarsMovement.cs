@@ -4,7 +4,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class CarMovement : MonoBehaviour
+public class CarsMovement : MonoBehaviour
 {
     [Header("Wheels")]
     public WheelCollider frontLeft;
@@ -13,6 +13,7 @@ public class CarMovement : MonoBehaviour
     public WheelCollider rearRight;
 
     public bool gamepad;
+    public bool miniGameControls;
 
     [Header("Car Settings")]
     public float motorTorque = 1500f;
@@ -89,9 +90,42 @@ public class CarMovement : MonoBehaviour
     }
 
     #endregion
+    
+    public void SetDriveInput(float throttle, float steering, float braking)
+    {
+        accelerator = Mathf.Clamp01(throttle);
+        steer = Mathf.Clamp(steering, -1, 1);
+        brake = Mathf.Clamp01(braking);
+    }
+
+    public void ClearDriveInput()
+    {
+        accelerator = steer = brake = 0;
+        foreach (var wheel in new[] { frontLeft, frontRight, rearLeft, rearRight })
+            if (wheel != null) { wheel.motorTorque = 0; wheel.brakeTorque = 0; wheel.steerAngle = 0; }
+    }
 
     private void FixedUpdate()
     {
+        if (miniGameControls)
+        {
+            // Stats remain the single source of driving parameters, including live upgrades.
+            motorTorque = Mathf.Max(0, stats.torque);
+            maxSpeed = Mathf.Max(0, stats.maxSpeed); // km/h
+            maxSteerAngle = Mathf.Clamp(stats.grip, 0, 45);
+            float forwardSpeed = Vector3.Dot(rb.linearVelocity, transform.forward);
+            float speedKmh = rb.linearVelocity.magnitude * 3.6f;
+            float torque = brake > 0 || speedKmh >= maxSpeed ? 0 : accelerator * motorTorque;
+            rearLeft.motorTorque = rearRight.motorTorque = torque;
+            float angle = steer * maxSteerAngle / (1 + Mathf.Abs(forwardSpeed) * 0.18f);
+            frontLeft.steerAngle = frontRight.steerAngle = angle;
+            float stopping = brake * brakeTorque;
+            if (forwardSpeed < -0.1f || speedKmh > maxSpeed + 1) stopping = Mathf.Max(stopping, brakeTorque);
+            frontLeft.brakeTorque = frontRight.brakeTorque = rearLeft.brakeTorque = rearRight.brakeTorque = stopping;
+            rb.linearDamping = accelerator > 0 ? 0.01f : 0.12f;
+            return;
+        }
+        
         if (gamepad)
         {
             accelerator = throttleAction.action.ReadValue<float>();
@@ -109,10 +143,6 @@ public class CarMovement : MonoBehaviour
             {
                 brake = 0;
 
-            }
-            else
-            {
-                
             }
         }
         if (accelerator == 0)

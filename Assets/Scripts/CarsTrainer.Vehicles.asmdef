@@ -1,0 +1,7 @@
+{
+  "name": "CarsTrainer.Vehicles",
+  "references": [
+    "Unity.InputSystem",
+    "Unity.TextMeshPro"
+  ]
+}

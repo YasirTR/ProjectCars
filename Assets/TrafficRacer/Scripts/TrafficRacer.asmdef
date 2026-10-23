@@ -1,5 +1,10 @@
 {
   "name": "CarsTrainer.TrafficRacer",
   "rootNamespace": "CarsTrainer.TrafficRacer",
-  "references": ["Unity.InputSystem", "Unity.TextMeshPro", "Unity.ugui"]
+  "references": [
+    "Unity.InputSystem",
+    "Unity.TextMeshPro",
+    "Unity.ugui",
+    "CarsTrainer.Vehicles"
+  ]
 }
