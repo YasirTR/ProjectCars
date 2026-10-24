@@ -7,6 +7,7 @@ public class GameManager : MonoBehaviour
     public CarsMovement car;
     private void Awake()
     {
+    
         if (Instance == null)
         {
             Instance = this;

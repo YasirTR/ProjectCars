@@ -33,11 +33,15 @@ public class CarsMovement : MonoBehaviour
     public CarHud hud;
     public int damage;
 
-     void Awake()
+    void Awake()
     {
         rb = gameObject.GetComponent<Rigidbody>();
         stats = gameObject.GetComponent<Stats>();
-        stats= save.Loadcar(stats);
+        stats = save.Loadcar(stats);
+    }
+    void Start()
+    {
+        GameManager.Instance.car = GetComponent<CarsMovement>();
     }
     #region Buttons
     public void RightButton()
@@ -78,7 +82,7 @@ public class CarsMovement : MonoBehaviour
 
     private void OnEnable()
     {
-        GameManager.Instance.car = GetComponent<CarsMovement>();
+        
         stats.setStats();
 
 
