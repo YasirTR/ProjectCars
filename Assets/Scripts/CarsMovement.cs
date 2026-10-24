@@ -14,7 +14,7 @@ public class CarsMovement : MonoBehaviour
     public WheelCollider rearRight;
     public Save save;
     public bool gamepad;
-    public bool miniGameControls;
+    public bool miniGameControls,minigame2;
     public int carNumber;
 
     [Header("Car Settings")]
@@ -22,7 +22,7 @@ public class CarsMovement : MonoBehaviour
     public float maxSpeed;
     public float brakeTorque = 3000f;
     public float maxSteerAngle = 30f;
-    float accelerator;
+    public float accelerator;
     float steer;
     float brake;
 
@@ -30,6 +30,7 @@ public class CarsMovement : MonoBehaviour
     public Stats stats;
     public Rigidbody rb;
     bool isHit;
+    public CarHud hud;
     public int damage;
 
      void Awake()
@@ -127,8 +128,9 @@ public class CarsMovement : MonoBehaviour
             if (forwardSpeed < -0.1f || speedKmh > maxSpeed + 1) stopping = Mathf.Max(stopping, brakeTorque);
             frontLeft.brakeTorque = frontRight.brakeTorque = rearLeft.brakeTorque = rearRight.brakeTorque = stopping;
             rb.linearDamping = accelerator > 0 ? 0.01f : 0.12f;
+            hud.updateHud(speedKmh);
             return;
-        }
+        }    
         else
         {
             if (gamepad)
@@ -172,7 +174,7 @@ public class CarsMovement : MonoBehaviour
             frontLeft.brakeTorque = frontRight.brakeTorque =
             rearLeft.brakeTorque = rearRight.brakeTorque = stopping;
             float ab = accelerator + brake;
-            rb.linearDamping = ab>0 ? 0.01f : 0.12f;
+            rb.linearDamping = ab > 0 ? 0.01f : 0.12f;
             return;
         }
 
@@ -228,7 +230,52 @@ public class CarsMovement : MonoBehaviour
         yield return new WaitForSeconds(1);
         isHit = false;
     }
+    bool atGarage;
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Garage"))
+        {
+
+            atGarage = true;
+            StartCoroutine(Repair());
+
+        }
+    }
+
+    void OnTriggerExit(Collider other)
+    {
+         if (other.CompareTag("Garage"))
+        {
+
+            atGarage = false;
+        }
+       
+    }
+    IEnumerator Repair()
+    {
+        while (atGarage)
+        {
+         
+
+            if (stats.health1 < stats.healthPot.pot)
+            {
+                stats.health1 += 1;
+            }
+            if (stats.health2 < stats.healthPot.pot)
+            {
+                stats.health2 += 1;
+            }
+            if (stats.health3 < stats.healthPot.pot)
+            {
+                stats.health3 += 1;
+            }
+            if (stats.health4 < stats.healthPot.pot)
+            {
+                stats.health4 += 1;
+            }
+            yield return new WaitForSeconds(1);
+        }
 
 
-
+    }
 }
