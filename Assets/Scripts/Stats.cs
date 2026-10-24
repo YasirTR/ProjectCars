@@ -3,8 +3,8 @@ using UnityEngine;
 public class Stats : MonoBehaviour
 {
 
-    public float maxSpeed, torque, healt, grip, turbo;
-    public Part maxSpeedPot, torquePot, healtPot, gripPot, turboPot;
+    public float maxSpeed, torque, grip, turbo,health1,health2,health3,health4,Gas;
+    public Part maxSpeedPot, torquePot, healthPot, gripPot, turboPot;
 
     public void setStats()
     {
@@ -26,6 +26,9 @@ public class Stats : MonoBehaviour
                 break;
             case "Grip":
                 grip = Mathf.Min(grip + value, gripPot.pot);
+                break;
+                case "Health":
+                healthPot.pot += value;
                 break;
             default:
                 break;

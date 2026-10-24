@@ -39,23 +39,7 @@ namespace CarsTrainer.TrafficRacer
             {
                 game.WonRun();
             }
-            else if (other.CompareTag("Wall") || other.CompareTag("other"))
-            {
-                if (!isHit)
-                {
-                    stats.healt -= 5;
-                    isHit = true;
-                    StartCoroutine(hitCoolDown());
-                }
-                
-            }
-
-        }
-        bool isHit;
-        IEnumerator hitCoolDown()
-        {
-            yield return new WaitForSeconds(1);
-            isHit = false;
+            
         }
         void OnCollisionEnter(Collision collision)
         {

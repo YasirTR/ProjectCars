@@ -3,6 +3,7 @@ using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class CarsMovement : MonoBehaviour
 {
@@ -11,9 +12,10 @@ public class CarsMovement : MonoBehaviour
     public WheelCollider frontRight;
     public WheelCollider rearLeft;
     public WheelCollider rearRight;
-
+    public Save save;
     public bool gamepad;
     public bool miniGameControls;
+    public int carNumber;
 
     [Header("Car Settings")]
     public float motorTorque = 1500f;
@@ -28,6 +30,14 @@ public class CarsMovement : MonoBehaviour
     public Stats stats;
     public Rigidbody rb;
     bool isHit;
+    public int damage;
+
+     void Awake()
+    {
+        rb = gameObject.GetComponent<Rigidbody>();
+        stats = gameObject.GetComponent<Stats>();
+        stats= save.Loadcar(stats);
+    }
     #region Buttons
     public void RightButton()
     {
@@ -45,6 +55,7 @@ public class CarsMovement : MonoBehaviour
     public void acceleratorReset()
     {
         accelerator = 0;
+        brake = 0;
     }
     public void ForwardButton()
     {
@@ -53,8 +64,6 @@ public class CarsMovement : MonoBehaviour
     public void BrakeButton()
     {
         brake = 1;
-        accelerator = -1;
-
     }
 
     #endregion
@@ -64,17 +73,13 @@ public class CarsMovement : MonoBehaviour
     public InputActionReference throttleAction;
     public InputActionReference steerAction;
     public InputActionReference brakeAction;
-    void Awake()
-    {
-        rb = gameObject.GetComponent<Rigidbody>();
-        stats=gameObject.GetComponent<Stats>();
-    }
-    
+   
+
     private void OnEnable()
     {
-        GameManager.Instance.car = this.GetComponent<CarsMovement>();
+        GameManager.Instance.car = GetComponent<CarsMovement>();
         stats.setStats();
-       
+
 
         throttleAction.action.Enable();
         steerAction.action.Enable();
@@ -89,7 +94,7 @@ public class CarsMovement : MonoBehaviour
     }
 
     #endregion
-    
+
     public void SetDriveInput(float throttle, float steering, float braking)
     {
         accelerator = Mathf.Clamp01(throttle);
@@ -109,7 +114,6 @@ public class CarsMovement : MonoBehaviour
 
         if (miniGameControls)
         {
-            // Stats remain the single source of driving parameters, including live upgrades.
             motorTorque = Mathf.Max(0, stats.torque);
             maxSpeed = Mathf.Max(0, stats.maxSpeed); // km/h
             maxSteerAngle = Mathf.Clamp(stats.grip, 0, 45);
@@ -128,77 +132,103 @@ public class CarsMovement : MonoBehaviour
         else
         {
             if (gamepad)
-        {
-            accelerator = throttleAction.action.ReadValue<float>();
-            steer = steerAction.action.ReadValue<float>();
-            brake = brakeAction.action.ReadValue<float>();
-
-            
-        }
-
+            {
+                accelerator = throttleAction.action.ReadValue<float>();
+                steer = steerAction.action.ReadValue<float>();
+                brake = brakeAction.action.ReadValue<float>();
+            }
             motorTorque = Mathf.Max(0, stats.torque);
-            maxSpeed = Mathf.Max(0, stats.maxSpeed); // km/h
+            maxSpeed = Mathf.Max(0, stats.maxSpeed);
             maxSteerAngle = Mathf.Clamp(stats.grip, 0, 45);
+
             float forwardSpeed = Vector3.Dot(rb.linearVelocity, transform.forward);
             float speedKmh = rb.linearVelocity.magnitude * 3.6f;
+
             float torque = 0;
-            if (brake > 0 || speedKmh >= maxSpeed)
+            float stopping = 0;
+
+            if (accelerator > 0)
             {
-                torque = accelerator * motorTorque;
+                if (forwardSpeed < -0.5f)
+                    stopping = accelerator * brakeTorque;
+                else if (speedKmh < maxSpeed)
+                    torque = accelerator * motorTorque;
             }
-            
+            else if (brake > 0)
+            {
+                if (forwardSpeed > 0.5f)
+                    stopping = brake * brakeTorque;
+                else if (speedKmh < maxSpeed * 0.4f)
+                    torque = -brake * motorTorque;
+            }
+
             rearLeft.motorTorque = rearRight.motorTorque = torque;
-            float angle = steer * maxSteerAngle / (1 + Mathf.Abs(forwardSpeed) * 0.18f);
+
+            float angle = steer * maxSteerAngle /
+            (1 + Mathf.Abs(forwardSpeed) * 0.18f);
+
             frontLeft.steerAngle = frontRight.steerAngle = angle;
-            float stopping = brake * brakeTorque;
-            if (speedKmh > maxSpeed + 1) stopping = Mathf.Max(stopping, brakeTorque);
-            frontLeft.brakeTorque = frontRight.brakeTorque = rearLeft.brakeTorque = rearRight.brakeTorque = stopping;
-            rb.linearDamping = accelerator > 0 ? 0.01f : 0.12f;
-        }
-        
-        
 
-        if (brake > 0)
-        {
-                     
-
-            accelerator = -.5f;
-            if (rearLeft.motorTorque <= 0)
-            {
-                brake = 0;
-
-            }
+            frontLeft.brakeTorque = frontRight.brakeTorque =
+            rearLeft.brakeTorque = rearRight.brakeTorque = stopping;
+            float ab = accelerator + brake;
+            rb.linearDamping = ab>0 ? 0.01f : 0.12f;
+            return;
         }
-        if (accelerator == 0)
-        {
-            rb.linearDamping = .2f;
-        }
-        else
-        {
-            rb.linearDamping = 0;
 
-        }
-      
+
+
+
+
     }
-
-    private void OnCollisionEnter(Collision collision)
+    void OnCollisionEnter(Collision collision)
     {
+
+       
         if (!isHit)
         {
+             Collider myCollider = collision.contacts[0].thisCollider;
             if (collision.gameObject.CompareTag("Wall"))
             {
-                stats.healt -= 5;
                 isHit = true;
+
+                switch (myCollider.name)
+                {
+                    case "rigth front colliler":
+                        stats.health1 -= damage;
+                        break;
+                    case "Left front colliler":
+                        stats.health2 -= damage;
+                        break;
+                    case "left back colliler":
+                        stats.health3 -= damage;
+                        break;
+                    case "rigth back colliler":
+                        stats.health4 -= damage;
+                        break;
+                }
                 StartCoroutine(hitCoolDown());
-                
             }
         }
-        
+
+        if(collision.gameObject.CompareTag("Race"))
+        {
+            if(stats.Gas>=10)
+            {
+
+                stats.Gas -= 10;
+                save.SaveCar(stats);
+                Debug.Log("yüklendi;");
+                SceneManager.LoadScene("Race");
+            }
+        }
     }
-    
     IEnumerator hitCoolDown()
     {
         yield return new WaitForSeconds(1);
         isHit = false;
     }
+
+
+
 }

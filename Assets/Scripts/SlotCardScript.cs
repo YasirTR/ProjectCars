@@ -37,7 +37,7 @@ public class SlotCardScript : MonoBehaviour
             }
             if (part.body)
             {
-                CM.healtPot = part;
+                CM.healthPot = part;
             }
             if (part.tire)
             {
@@ -58,7 +58,7 @@ public class SlotCardScript : MonoBehaviour
                 }
                 if (part.body)
                 {
-                    CM.healtPot = part;
+                    CM.healthPot = part;
                 }
                 if (part.tire)
                 {

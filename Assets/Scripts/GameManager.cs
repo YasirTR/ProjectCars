@@ -3,7 +3,6 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     public  int Gold;
-
     public static GameManager Instance;
     public CarsMovement car;
     private void Awake()
