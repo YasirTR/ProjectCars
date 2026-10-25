@@ -1684,7 +1684,7 @@ PrefabInstance:
       objectReference: {fileID: 2011994807}
     - target: {fileID: 8431744614682006892, guid: 0ab91f14b0f916cf7822c551fc78f8ed, type: 3}
       propertyPath: m_Name
-      value: Finiish  line.
+      value: Finiish  line
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
