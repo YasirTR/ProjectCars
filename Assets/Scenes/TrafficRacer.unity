@@ -9607,6 +9607,10 @@ MonoBehaviour:
   frontRight: {fileID: 1414504637}
   rearLeft: {fileID: 580766724}
   rearRight: {fileID: 1830702195}
+  fRWheelMesh: {fileID: 854329694}
+  fLWheelMesh: {fileID: 1963613169}
+  rRWheelMesh: {fileID: 1137887232}
+  rLWheelMesh: {fileID: 670962414}
   gamepad: 0
   miniGameControls: 1
   motorTorque: 1500

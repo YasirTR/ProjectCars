@@ -1,4 +1,5 @@
 
+using System;
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -11,11 +12,12 @@ public class CarsMovement : MonoBehaviour
     public WheelCollider frontRight;
     public WheelCollider rearLeft;
     public WheelCollider rearRight;
+    public Transform fRWheelMesh, fLWheelMesh, rRWheelMesh, rLWheelMesh;
 
     public bool gamepad;
     public bool miniGameControls;
 
-    [Header("Car Settings")]
+    [Header("Car Settings")] 
     public float motorTorque = 1500f;
     public float maxSpeed;
     public float brakeTorque = 3000f;
@@ -167,6 +169,19 @@ public class CarsMovement : MonoBehaviour
         rearLeft.brakeTorque = braking;
         rearRight.brakeTorque = braking;
         Debug.Log(steer);
+    }
+
+    private void Update()
+    {
+        frontLeft.GetWorldPose(out Vector3 fLPos, out Quaternion fLRot);
+        frontRight.GetWorldPose(out Vector3 fRPos, out Quaternion fRRot);
+        rearLeft.GetWorldPose(out Vector3 rLPos, out Quaternion rLRot);
+        rearRight.GetWorldPose(out Vector3 rRPos, out Quaternion rRRot);
+        
+        fLWheelMesh.SetPositionAndRotation(fLPos, fLRot);
+        fRWheelMesh.SetPositionAndRotation(fRPos, fRRot);
+        rLWheelMesh.SetPositionAndRotation(rLPos, rLRot);
+        rRWheelMesh.SetPositionAndRotation(rRPos, rRRot);
     }
 
     private void OnCollisionEnter(Collision collision)
