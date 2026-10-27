@@ -33,7 +33,7 @@ public class GameManager : MonoBehaviour
 
     public bool ChechGold(int Amount)
     {
-        if (Amount >= Gold)
+        if (Amount < Gold)
         {
             Gold -= Amount;
             return true;            

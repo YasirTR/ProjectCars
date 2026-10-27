@@ -9,6 +9,7 @@ TagManager:
   - Collider
   - Race
   - Garage
+  - Market
   layers:
   - Default
   - TransparentFX
