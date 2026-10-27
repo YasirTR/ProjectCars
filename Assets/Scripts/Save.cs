@@ -6,7 +6,8 @@ public class Save : MonoBehaviour
     [System.Serializable]
     public class CarStatsData
     {
-        public float maxSpeed, torque, grip, turbo, health1, health2, health3, health4, Gas;
+        public float maxSpeed, torque, grip, turbo, Gas;
+        public float[] health;
         public Part maxSpeedPot, torquePot, healthPot, gripPot, turboPot;
         public int Gold, carNumber;
 
@@ -48,10 +49,8 @@ public class Save : MonoBehaviour
         save.torque = stat.torque;
         save.grip = stat.grip;
         save.turbo = stat.turbo;
-        save.health1 = stat.health1;
-        save.health2 = stat.health2;
-        save.health3 = stat.health3;
-        save.health4 = stat.health4;
+        save.health = stat.health;
+       
 
         save.maxSpeedPot = stat.maxSpeedPot;
         save.torquePot = stat.torquePot;
@@ -78,10 +77,8 @@ public class Save : MonoBehaviour
             stat.torque = save.torque;
             stat.grip = save.grip;
             stat.turbo = save.turbo;
-            stat.health1 = save.health1;
-            stat.health2 = save.health2;
-            stat.health3 = save.health3;
-            stat.health4 = save.health4;
+            stat.health = save.health;
+           
 
             stat.maxSpeedPot = save.maxSpeedPot;
             stat.torquePot = save.torquePot;

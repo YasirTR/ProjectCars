@@ -3,7 +3,8 @@ using UnityEngine;
 public class Stats : MonoBehaviour
 {
 
-    public float maxSpeed, torque, grip, turbo,health1,health2,health3,health4,Gas;
+    public float maxSpeed, torque, grip, turbo, Gas;
+    public float[] health;
     public Part maxSpeedPot, torquePot, healthPot, gripPot, turboPot;
 
     public void setStats()

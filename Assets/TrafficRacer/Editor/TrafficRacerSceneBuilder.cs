@@ -160,7 +160,8 @@ namespace CarsTrainer.TrafficRacerEditor
             if (stats == null)
             {
                 stats = go.AddComponent<Stats>();
-                stats.maxSpeed = 180; stats.torque = 1800; stats.grip = 25; stats.health1 = 100;
+                stats.maxSpeed = 180; stats.torque = 1800; stats.grip = 25; stats.health = new float[4];
+                
             }
             var movement = go.GetComponent<CarsMovement>();
             if (movement == null) movement = go.AddComponent<CarsMovement>();

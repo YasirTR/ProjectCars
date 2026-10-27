@@ -12,33 +12,48 @@ public class CarsMovement : MonoBehaviour
     public WheelCollider frontRight;
     public WheelCollider rearLeft;
     public WheelCollider rearRight;
-    public Save save;
-    public bool gamepad;
-    public bool miniGameControls,minigame2;
-    public int carNumber;
-
+    
     [Header("Car Settings")]
     public float motorTorque = 1500f;
     public float maxSpeed;
     public float brakeTorque = 3000f;
     public float maxSteerAngle = 30f;
-    public float accelerator;
-    float steer;
-    float brake;
+    float accelerator,steer,brake,handBrake;
+    public int carNumber;
+
 
     [Header("Other")]
     public Stats stats;
     public Rigidbody rb;
     bool isHit;
+    public Save save;
+    public bool gamepad;
+    public bool miniGameControls;
+
     public CarHud hud;
     public int damage;
+
+    [Header("Panels")]
+    public GameObject garageHud;
+    public GameObject raceHud;
 
     void Awake()
     {
         rb = gameObject.GetComponent<Rigidbody>();
         stats = gameObject.GetComponent<Stats>();
         stats = save.Loadcar(stats);
+        if (SceneManager.GetActiveScene().name == "SampleScene")
+        {
+            raceHud.SetActive(false);
+            garageHud.SetActive(true);
+        }
+        else  if (SceneManager.GetActiveScene().name == "SampleScene")
+        {
+            raceHud.SetActive(true);
+            garageHud.SetActive(false);
+        }
     }
+    
     void Start()
     {
         GameManager.Instance.car = GetComponent<CarsMovement>();
@@ -61,6 +76,8 @@ public class CarsMovement : MonoBehaviour
     {
         accelerator = 0;
         brake = 0;
+        handBrake = 0;
+
     }
     public void ForwardButton()
     {
@@ -70,6 +87,12 @@ public class CarsMovement : MonoBehaviour
     {
         brake = 1;
     }
+
+    public void HanBrakeButton()
+    {
+        handBrake = 1;
+    }
+   
 
     #endregion
     #region kontroller 2
@@ -132,9 +155,9 @@ public class CarsMovement : MonoBehaviour
             if (forwardSpeed < -0.1f || speedKmh > maxSpeed + 1) stopping = Mathf.Max(stopping, brakeTorque);
             frontLeft.brakeTorque = frontRight.brakeTorque = rearLeft.brakeTorque = rearRight.brakeTorque = stopping;
             rb.linearDamping = accelerator > 0 ? 0.01f : 0.12f;
-            hud.updateHud(speedKmh);
+            hud.updateKMH(speedKmh);
             return;
-        }    
+        }
         else
         {
             if (gamepad)
@@ -149,7 +172,7 @@ public class CarsMovement : MonoBehaviour
 
             float forwardSpeed = Vector3.Dot(rb.linearVelocity, transform.forward);
             float speedKmh = rb.linearVelocity.magnitude * 3.6f;
-
+            hud.updateKMH(speedKmh);
             float torque = 0;
             float stopping = 0;
 
@@ -174,9 +197,9 @@ public class CarsMovement : MonoBehaviour
             (1 + Mathf.Abs(forwardSpeed) * 0.18f);
 
             frontLeft.steerAngle = frontRight.steerAngle = angle;
+           UpdateHandbrake(handBrake, stopping);
+            ApplyDriftRotation(speedKmh);
 
-            frontLeft.brakeTorque = frontRight.brakeTorque =
-            rearLeft.brakeTorque = rearRight.brakeTorque = stopping;
             float ab = accelerator + brake;
             rb.linearDamping = ab > 0 ? 0.01f : 0.12f;
             return;
@@ -186,6 +209,70 @@ public class CarsMovement : MonoBehaviour
 
 
 
+    }
+
+    void UpdateHandbrake(float handBrake, float stopping)
+    {
+        float handbrakeAmount = Mathf.Clamp01(handBrake);
+
+        // Ön tekerleklerde yalnızca normal fren
+        frontLeft.brakeTorque = stopping;
+        frontRight.brakeTorque = stopping;
+
+        // Arka tekerleklerde normal fren veya el freni
+        float rearBrake = Mathf.Max(
+            stopping,
+            handbrakeAmount * brakeTorque
+        );
+
+
+        rearLeft.brakeTorque = rearBrake;
+        rearRight.brakeTorque = rearBrake;
+
+        // Arka tekerleklerin yana tutuşunu azalt
+        float targetGrip = Mathf.Lerp(
+            normalGrip,
+            driftGrip,
+            handbrakeAmount
+        );
+
+        SetRearGrip(targetGrip);
+    }
+    
+    void ApplyDriftRotation(float speedKmh)
+{
+    if (handBrake <= 0.1f || speedKmh < 10)
+        return;
+
+    float driftAmount = Mathf.Clamp01(handBrake);
+
+    rb.AddTorque(
+        transform.up * steer * 3 * driftAmount,
+        ForceMode.Acceleration
+    );
+}
+[SerializeField] float normalGrip = 1.8f;
+[SerializeField] float driftGrip = 0.55f;
+[SerializeField] float driftTransitionSpeed = 8f;
+    void SetRearGrip(float targetGrip)
+    {
+        WheelFrictionCurve left = rearLeft.sidewaysFriction;
+        WheelFrictionCurve right = rearRight.sidewaysFriction;
+
+        left.stiffness = Mathf.MoveTowards(
+            left.stiffness,
+            targetGrip,
+            driftTransitionSpeed * Time.fixedDeltaTime
+        );
+
+        right.stiffness = Mathf.MoveTowards(
+            right.stiffness,
+            targetGrip,
+            driftTransitionSpeed * Time.fixedDeltaTime
+        );
+
+        rearLeft.sidewaysFriction = left;
+        rearRight.sidewaysFriction = right;
     }
     void OnCollisionEnter(Collision collision)
     {
@@ -201,18 +288,19 @@ public class CarsMovement : MonoBehaviour
                 switch (myCollider.name)
                 {
                     case "rigth front colliler":
-                        stats.health1 -= damage;
+                        stats.health[0] -= damage;
                         break;
                     case "Left front colliler":
-                        stats.health2 -= damage;
+                        stats.health[1] -= damage;
                         break;
                     case "left back colliler":
-                        stats.health3 -= damage;
+                        stats.health[2] -= damage;
                         break;
                     case "rigth back colliler":
-                        stats.health4 -= damage;
+                        stats.health[3] -= damage;
                         break;
                 }
+                hud.updateRaceHud();
                 StartCoroutine(hitCoolDown());
             }
         }
@@ -259,24 +347,17 @@ public class CarsMovement : MonoBehaviour
     {
         while (atGarage)
         {
-         
 
-            if (stats.health1 < stats.healthPot.pot)
+            for (int i = 0; i < stats.health.Length; i++)
             {
-                stats.health1 += 1;
+                if (stats.health[i] < stats.healthPot.pot)
+                {
+                    stats.health[i] += 1;
+                    hud.UpdateGarageHud();
+                }
             }
-            if (stats.health2 < stats.healthPot.pot)
-            {
-                stats.health2 += 1;
-            }
-            if (stats.health3 < stats.healthPot.pot)
-            {
-                stats.health3 += 1;
-            }
-            if (stats.health4 < stats.healthPot.pot)
-            {
-                stats.health4 += 1;
-            }
+           
+            
             yield return new WaitForSeconds(1);
         }
 
