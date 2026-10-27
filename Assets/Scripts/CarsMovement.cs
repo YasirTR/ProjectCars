@@ -30,6 +30,8 @@ public class CarsMovement : MonoBehaviour
     public Stats stats;
     public Rigidbody rb;
     bool isHit;
+    public float speed;
+    [SerializeField] private CarAudio carAudio;
     #region Buttons
     public void RightButton()
     {
@@ -69,10 +71,13 @@ public class CarsMovement : MonoBehaviour
     {
         rb = gameObject.GetComponent<Rigidbody>();
         stats=gameObject.GetComponent<Stats>();
+        if (carAudio == null) carAudio = GetComponent<CarAudio>();
+        if (carAudio != null) carAudio.SetEngineRunning(isActiveAndEnabled);
     }
     
     private void OnEnable()
     {
+        if (carAudio != null) carAudio.SetEngineRunning(true);
         GameManager.Instance.car = this.GetComponent<CarsMovement>();
         stats.setStats(this);
        
@@ -84,6 +89,7 @@ public class CarsMovement : MonoBehaviour
 
     private void OnDisable()
     {
+        if (carAudio != null) carAudio.SetEngineRunning(false);
         throttleAction.action.Disable();
         steerAction.action.Disable();
         brakeAction.action.Disable();
@@ -182,6 +188,14 @@ public class CarsMovement : MonoBehaviour
         fRWheelMesh.SetPositionAndRotation(fRPos, fRRot);
         rLWheelMesh.SetPositionAndRotation(rLPos, rLRot);
         rRWheelMesh.SetPositionAndRotation(rRPos, rRRot);
+        
+        speed = rb.linearVelocity.magnitude * 3.6f;
+        if (carAudio != null)
+        {
+            float forwardSpeedKmh = Mathf.Abs(Vector3.Dot(rb.linearVelocity, transform.forward)) * 3.6f;
+            float gasInput = brake > 0f ? 0f : Mathf.Clamp01(accelerator);
+            carAudio.SetInput(forwardSpeedKmh / Mathf.Max(1f, maxSpeed), gasInput);
+        }
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -193,7 +207,7 @@ public class CarsMovement : MonoBehaviour
                 stats.healt -= 5;
                 isHit = true;
                 StartCoroutine(hitCoolDown());
-                
+                carAudio.PlayCrashSound();
             }
         }
         
