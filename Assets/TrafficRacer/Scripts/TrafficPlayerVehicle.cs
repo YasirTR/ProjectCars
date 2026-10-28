@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 namespace CarsTrainer.TrafficRacer
 {
@@ -34,7 +35,11 @@ namespace CarsTrainer.TrafficRacer
         }
         void OnTriggerEnter(Collider other)
         {
-            if (other.GetComponent<TrafficVehicle>() != null) game.EndRun();
+            if (other.CompareTag("Finish"))
+            {
+                game.WonRun();
+            }
+            
         }
         void OnCollisionEnter(Collision collision)
         {

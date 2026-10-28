@@ -3,36 +3,37 @@ using UnityEngine;
 public class Stats : MonoBehaviour
 {
 
-    public float maxSpeed, torque, healt, grip, turbo;
-    public Part maxSpeedPot, torquePot, healtPot, gripPot, turboPot;
-    
-    public void setStats(CarsMovement m)
+    public float maxSpeed, torque, grip, turbo, Gas;
+    public float[] health;
+    public Part maxSpeedPot, torquePot, healthPot, gripPot, turboPot;
+
+    public void setStats()
     {
-        if (grip < gripPot.pot)
+        CarsMovement m = GetComponent<CarsMovement>();
+        m.maxSteerAngle = Mathf.Min(gripPot.pot, grip);
+        m.maxSpeed = Mathf.Min(maxSpeedPot.pot, maxSpeed);
+        m.motorTorque = Mathf.Min(torquePot.pot, torque);
+
+    }
+    public void AddPot(string pot,int value)
+    {
+        switch (pot)
         {
-            m.maxSteerAngle = grip;
+            case "Speed":
+                maxSpeed = Mathf.Min(maxSpeed + value, maxSpeedPot.pot);
+                break;
+            case "Torque":
+                torque = Mathf.Min(torque + value, torquePot.pot);
+                break;
+            case "Grip":
+                grip = Mathf.Min(grip + value, gripPot.pot);
+                break;
+                case "Health":
+                healthPot.pot += value;
+                break;
+            default:
+                break;
         }
-        else
-        {
-            m.maxSteerAngle = gripPot.pot;
-        }
-        if (maxSpeed < maxSpeedPot.pot)
-        {
-             m.maxSpeed = maxSpeed;
-        }
-        else
-        {
-             m.maxSpeed = maxSpeed;
-        }
-          if(torque<torquePot.pot)
-        {
-           m.motorTorque = torque;
-        }
-        else
-        {
-            m.motorTorque = torque;
-        }
-       
-        
+        setStats();
     }
 }

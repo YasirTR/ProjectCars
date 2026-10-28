@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Scenes/CircularTrack.unity.meta
 guid: 7cb8fc73b76ef40ba87696c94b34f47e
+========
+guid: fe5e68bba4dfe2e7fb9344c582c1ee05
+>>>>>>>> yasir2:Assets/Scenes/Race.unity.meta
 DefaultImporter:
   externalObjects: {}
   userData: 

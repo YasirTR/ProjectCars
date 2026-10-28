@@ -13,7 +13,7 @@ namespace CarsTrainer.TrafficRacer
         void LateUpdate()
         {
             transform.position = Vector3.SmoothDamp(transform.position, Desired, ref velocity, smoothTime);
-            transform.rotation = Quaternion.Euler(18, 0, 0);
+            transform.LookAt(target);
         }
         public void Snap() { velocity = Vector3.zero; transform.position = Desired; transform.rotation = Quaternion.Euler(18, 0, 0); }
         public void Shift(float distance) => transform.position -= Vector3.forward * distance;

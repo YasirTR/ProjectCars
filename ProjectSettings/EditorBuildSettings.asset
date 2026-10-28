@@ -6,8 +6,17 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Race.unity
+    guid: fe5e68bba4dfe2e7fb9344c582c1ee05
+  - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/TrafficRacer.unity
+    guid: a7ec8a08cc9cabe9a8adc2f62a4b9c79
+  - enabled: 1
+    path: Assets/Scenes/ZigZag racer.unity
+    guid: fa887a1da33a33d708d04edaf8e9dba6
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

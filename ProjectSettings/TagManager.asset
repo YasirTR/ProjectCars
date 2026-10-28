@@ -5,6 +5,11 @@ TagManager:
   serializedVersion: 3
   tags:
   - Wall
+  - Other
+  - Collider
+  - Race
+  - Garage
+  - Market
   layers:
   - Default
   - TransparentFX
@@ -12,8 +17,8 @@ TagManager:
   - 
   - Water
   - UI
-  - 
-  - 
+  - car
+  - collider
   - 
   - 
   - 
