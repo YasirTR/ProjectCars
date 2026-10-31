@@ -27,12 +27,16 @@ public class TimeRaceScripts : MonoBehaviour
        
     }
 
-    void OnTriggerEnter2D(Collider2D collision)
+    void OnTriggerEnter(Collider other)
     {
-        if(collision.CompareTag("Player"))
+        Debug.Log(other.gameObject.name);
+         if(other.CompareTag("Player") || other.CompareTag("Collider"))
         {
+            Debug.Log("player");
             winPanel.SetActive(true);
         }
     }
+
+   
 
 }

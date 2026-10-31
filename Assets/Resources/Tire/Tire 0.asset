@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b17c90ca0bba58c89b9489a8181acfa0, type: 3}
   m_Name: Tire 0
   m_EditorClassIdentifier: 
-  pot: 5
+  pot: 15
   value: 0
   motor: 0
   gearbox: 0

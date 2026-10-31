@@ -16,8 +16,7 @@ public class CarsMovement : MonoBehaviour
 
     public Transform fRWheelMesh, fLWheelMesh, rRWheelMesh, rLWheelMesh;
 
-    public bool gamepad;
-    public bool miniGameControls;
+
 
     [Header("Car Settings")]
 
@@ -44,34 +43,38 @@ public class CarsMovement : MonoBehaviour
 
     [Header("Panels")]
     public GameObject garageHud;
-    public GameObject raceHud;
+    public GameObject raceHud, marketPanel,everyWherePanel;
 
     void Awake()
     {
         rb = gameObject.GetComponent<Rigidbody>();
         stats = gameObject.GetComponent<Stats>();
-        stats = save.Loadcar(stats);
+      
         if (SceneManager.GetActiveScene().name == "SampleScene")
         {
             raceHud.SetActive(false);
             garageHud.SetActive(true);
         }
-        else if (SceneManager.GetActiveScene().name == "SampleScene")
+        else if (SceneManager.GetActiveScene().name == "CircularTrack")
         {
             raceHud.SetActive(true);
             garageHud.SetActive(false);
         }
+
+        if (carAudio == null) carAudio = GetComponent<CarAudio>();
+        if (carAudio != null) carAudio.SetEngineRunning(isActiveAndEnabled);
     }
 
     void Start()
     {
         GameManager.Instance.car = GetComponent<CarsMovement>();
+          stats = save.Loadcar(stats);
     }
     #region Buttons
     public void RightButton()
     {
         steer = 1;
-
+        Debug.Log("rigt");
     }
     public void steerReset()
     {
@@ -80,6 +83,7 @@ public class CarsMovement : MonoBehaviour
     public void LeftButton()
     {
         steer = -1;
+        Debug.Log("left");
     }
     public void acceleratorReset()
     {
@@ -91,6 +95,7 @@ public class CarsMovement : MonoBehaviour
     public void ForwardButton()
     {
         accelerator = 1;
+        Debug.Log("forward");
     }
     public void BrakeButton()
     {
@@ -110,20 +115,12 @@ public class CarsMovement : MonoBehaviour
     public InputActionReference throttleAction;
     public InputActionReference steerAction;
     public InputActionReference brakeAction;
-    void Awake()
-    {
-        rb = gameObject.GetComponent<Rigidbody>();
-        stats = gameObject.GetComponent<Stats>();
-        if (carAudio == null) carAudio = GetComponent<CarAudio>();
-        if (carAudio != null) carAudio.SetEngineRunning(isActiveAndEnabled);
-    }
+
 
     private void OnEnable()
     {
         if (carAudio != null) carAudio.SetEngineRunning(true);
         GameManager.Instance.car = this.GetComponent<CarsMovement>();
-        stats.setStats(this);
-
         stats.setStats();
         throttleAction.action.Enable();
         steerAction.action.Enable();
@@ -250,170 +247,206 @@ public class CarsMovement : MonoBehaviour
         }
     }
 
-    private void OnCollisionEnter(Collision collision)
+    void UpdateHandbrake(float handBrake, float stopping)
     {
+        float handbrakeAmount = Mathf.Clamp01(handBrake);
+
+        // Ön tekerleklerde yalnızca normal fren
+        frontLeft.brakeTorque = stopping;
+        frontRight.brakeTorque = stopping;
+
+        // Arka tekerleklerde normal fren veya el freni
+        float rearBrake = Mathf.Max(
+            stopping,
+            handbrakeAmount * brakeTorque
+        );
+
+
+        rearLeft.brakeTorque = rearBrake;
+        rearRight.brakeTorque = rearBrake;
+
+        // Arka tekerleklerin yana tutuşunu azalt
+        float targetGrip = Mathf.Lerp(
+            normalGrip,
+            driftGrip,
+            handbrakeAmount
+        );
+
+        SetRearGrip(targetGrip);
+    }
+
+    void ApplyDriftRotation(float speedKmh)
+    {
+        if (handBrake <= 0.1f || speedKmh < 10)
+            return;
+
+        float driftAmount = Mathf.Clamp01(handBrake);
+
+        rb.AddTorque(
+            transform.up * steer * 3 * driftAmount,
+            ForceMode.Acceleration
+        );
+    }
+    [SerializeField] float normalGrip = 1.8f;
+    [SerializeField] float driftGrip = 0.55f;
+    [SerializeField] float driftTransitionSpeed = 8f;
+    void SetRearGrip(float targetGrip)
+    {
+        WheelFrictionCurve left = rearLeft.sidewaysFriction;
+        WheelFrictionCurve right = rearRight.sidewaysFriction;
+
+        left.stiffness = Mathf.MoveTowards(
+            left.stiffness,
+            targetGrip,
+            driftTransitionSpeed * Time.fixedDeltaTime
+        );
+
+        right.stiffness = Mathf.MoveTowards(
+            right.stiffness,
+            targetGrip,
+            driftTransitionSpeed * Time.fixedDeltaTime
+        );
+
+        rearLeft.sidewaysFriction = left;
+        rearRight.sidewaysFriction = right;
+    }
+    void OnCollisionEnter(Collision collision)
+    {
+
+        carAudio.PlayCrashSound();
         if (!isHit)
         {
+            Collider myCollider = collision.contacts[0].thisCollider;
             if (collision.gameObject.CompareTag("Wall"))
             {
-                stats.healt -= 5;
                 isHit = true;
+
+                switch (myCollider.name)
+                {
+                    case "rigth front colliler":
+                        stats.health[0] -= damage;
+
+                        break;
+                    case "Left front colliler":
+                        stats.health[1] -= damage;
+                        break;
+                    case "left back colliler":
+                        stats.health[2] -= damage;
+                        break;
+                    case "rigth back colliler":
+                        stats.health[3] -= damage;
+                        break;
+                }
+                hud.updateRaceHud();
                 StartCoroutine(hitCoolDown());
-                carAudio.PlayCrashSound();
             }
         }
 
-        void UpdateHandbrake(float handBrake, float stopping)
+       
+    }
+    IEnumerator hitCoolDown()
+    {
+        yield return new WaitForSeconds(1);
+        isHit = false;
+    }
+    bool atGarage;
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("Race"))
         {
-            float handbrakeAmount = Mathf.Clamp01(handBrake);
-
-            // Ön tekerleklerde yalnızca normal fren
-            frontLeft.brakeTorque = stopping;
-            frontRight.brakeTorque = stopping;
-
-            // Arka tekerleklerde normal fren veya el freni
-            float rearBrake = Mathf.Max(
-                stopping,
-                handbrakeAmount * brakeTorque
-            );
-
-
-            rearLeft.brakeTorque = rearBrake;
-            rearRight.brakeTorque = rearBrake;
-
-            // Arka tekerleklerin yana tutuşunu azalt
-            float targetGrip = Mathf.Lerp(
-                normalGrip,
-                driftGrip,
-                handbrakeAmount
-            );
-
-            SetRearGrip(targetGrip);
-        }
-
-        void ApplyDriftRotation(float speedKmh)
-        {
-            if (handBrake <= 0.1f || speedKmh < 10)
-                return;
-
-            float driftAmount = Mathf.Clamp01(handBrake);
-
-            rb.AddTorque(
-                transform.up * steer * 3 * driftAmount,
-                ForceMode.Acceleration
-            );
-        }
-        [SerializeField] float normalGrip = 1.8f;
-        [SerializeField] float driftGrip = 0.55f;
-        [SerializeField] float driftTransitionSpeed = 8f;
-        void SetRearGrip(float targetGrip)
-        {
-            WheelFrictionCurve left = rearLeft.sidewaysFriction;
-            WheelFrictionCurve right = rearRight.sidewaysFriction;
-
-            left.stiffness = Mathf.MoveTowards(
-                left.stiffness,
-                targetGrip,
-                driftTransitionSpeed * Time.fixedDeltaTime
-            );
-
-            right.stiffness = Mathf.MoveTowards(
-                right.stiffness,
-                targetGrip,
-                driftTransitionSpeed * Time.fixedDeltaTime
-            );
-
-            rearLeft.sidewaysFriction = left;
-            rearRight.sidewaysFriction = right;
-        }
-        void OnCollisionEnter(Collision collision)
-        {
-
-
-            if (!isHit)
-            {
-                Collider myCollider = collision.contacts[0].thisCollider;
-                if (collision.gameObject.CompareTag("Wall"))
-                {
-                    isHit = true;
-
-                    switch (myCollider.name)
-                    {
-                        case "rigth front colliler":
-                            stats.health[0] -= damage;
-                            break;
-                        case "Left front colliler":
-                            stats.health[1] -= damage;
-                            break;
-                        case "left back colliler":
-                            stats.health[2] -= damage;
-                            break;
-                        case "rigth back colliler":
-                            stats.health[3] -= damage;
-                            break;
-                    }
-                    hud.updateRaceHud();
-                    StartCoroutine(hitCoolDown());
-                }
-            }
-
-            if (collision.gameObject.CompareTag("Race"))
-            {
-                if (stats.Gas >= 10)
-                {
-
-                    stats.Gas -= 10;
-                    save.SaveCar(stats);
-                    Debug.Log("yüklendi;");
-                    SceneManager.LoadScene("Race");
-                }
-            }
-        }
-        IEnumerator hitCoolDown()
-        {
-            yield return new WaitForSeconds(1);
-            isHit = false;
-        }
-        bool atGarage;
-        void OnTriggerEnter(Collider other)
-        {
-            if (other.CompareTag("Garage"))
+            if (stats.Gas >= 10)
             {
 
-                atGarage = true;
-                StartCoroutine(Repair());
-
+                stats.Gas -= 10;
+                save.SaveCar(stats);
+                SceneManager.LoadScene("CircularTrack");
             }
         }
-
-        void OnTriggerExit(Collider other)
+        if (other.gameObject.name == "CircularTrack")
         {
-            if (other.CompareTag("Garage"))
+            if (stats.Gas >= 10)
             {
 
-                atGarage = false;
+                stats.Gas -= 1;
+                save.SaveCar(stats);
+
+                SceneManager.LoadScene("CircularTrack");
             }
+        }
+        if (other.gameObject.name == "Refleks pist")
+        {
+            if (stats.Gas >= 1)
+            {
+
+                stats.Gas -= 1;
+                save.SaveCar(stats);
+
+                SceneManager.LoadScene("Refleks pist");
+            }
+        }
+             if (other.gameObject.name=="TrafficRacer")
+        {
+            if (stats.Gas >= 1)
+            {
+
+                stats.Gas -= 1;
+                save.SaveCar(stats);
+               
+                SceneManager.LoadScene("TrafficRacer");
+            }
+        }
+        if (other.CompareTag("Garage"))
+        {
+
+            atGarage = true;
+            StartCoroutine(Repair());
 
         }
-        IEnumerator Repair()
+        if (other.CompareTag("Market"))
         {
-            while (atGarage)
-            {
-
-                for (int i = 0; i < stats.health.Length; i++)
-                {
-                    if (stats.health[i] < stats.healthPot.pot)
-                    {
-                        stats.health[i] += 1;
-                        hud.UpdateGarageHud();
-                    }
-                }
-
-
-                yield return new WaitForSeconds(1);
-            }
+            marketPanel.SetActive(true);
+            everyWherePanel.SetActive(false);
 
 
         }
     }
+
+    void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Garage"))
+        {
+
+            atGarage = false;
+        }
+
+
+        if (other.CompareTag("Market"))
+        {
+            marketPanel.SetActive(false);
+            everyWherePanel.SetActive(true);
+
+
+        }
+    }
+    IEnumerator Repair()
+    {
+        while (atGarage)
+        {
+
+            for (int i = 0; i < stats.health.Length; i++)
+            {
+                if (stats.health[i] < stats.healthPot.pot)
+                {
+                    stats.health[i] += 1;
+                    hud.UpdateGarageHud();
+                }
+            }
+
+
+            yield return new WaitForSeconds(1);
+        }
+
+
+    }
 }
+

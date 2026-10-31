@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using System.Collections;
 using UnityEngine.UI;
 
 public class SlotCardScript : MonoBehaviour
@@ -46,8 +47,16 @@ public class SlotCardScript : MonoBehaviour
 
     void OnEnable()
     {
+        StartCoroutine(wait());
 
-        image.sprite = part.sprite;
+
+
+    }
+    
+    IEnumerator wait()
+    {
+        yield return new WaitForEndOfFrame();
+         image.sprite = part.sprite;
         nameT.text = part.name;
         potT.text = "potential" + part.pot.ToString("F1");
         bar.fillAmount = pot / max;
@@ -56,8 +65,6 @@ public class SlotCardScript : MonoBehaviour
 
             valueT.text = value.ToString();
         }
-
-
 
     }
    
@@ -86,7 +93,6 @@ public class SlotCardScript : MonoBehaviour
         }
         else
         {
-            Debug.Log(GameManager.Instance.ChechGold(part.value));
             if (GameManager.Instance.ChechGold(part.value))
             {
                 if (part.motor)
@@ -109,8 +115,10 @@ public class SlotCardScript : MonoBehaviour
                 marketScript.updateCard();
             }
         }
-       
+
 
         GameManager.Instance.car.stats.setStats();
+        marketScript.updateCard();
+
     }
 }

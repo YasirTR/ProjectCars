@@ -51,31 +51,35 @@ public class MarketScript : MonoBehaviour
 
   public void updateCard()
   {
-    for (int i = 5; i < 8; i++)
+    for (int i = 5; i < 9; i++)
     {
       SlotCardScript slot = slots[i];
-
+      Debug.Log(slot.part);
       if (slot.isCar)
       {
         if (slot.name == "Motor")
         {
           slot.part = slot.stat.maxSpeedPot;
           slot.pot = slot.stat.maxSpeed;
+          Debug.Log("motor");
         }
         if (slot.name == "Gearbox")
         {
           slot.part = slot.stat.torquePot;
           slot.pot = slot.stat.torque;
+          Debug.Log("gearbox");
         }
         if (slot.name == "Body")
         {
           slot.part = slot.stat.healthPot;
           slot.pot = slot.stat.healthPot.pot;
+          Debug.Log("body");
         }
         if (slot.name == "Tire")
         {
           slot.part = slot.stat.gripPot;
           slot.pot = slot.stat.grip;
+          Debug.Log("tire");
         }
 
         slot.max = slot.part.pot;

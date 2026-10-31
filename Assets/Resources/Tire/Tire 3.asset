@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b17c90ca0bba58c89b9489a8181acfa0, type: 3}
   m_Name: Tire 3
   m_EditorClassIdentifier: 
-  pot: 15
+  pot: 25
   value: 0
   motor: 0
   gearbox: 0
   tire: 1
   body: 0
   sprite: {fileID: 21300000, guid: 624cd398f156f9f4faf981832dfa5809, type: 3}
-  isBought: 0
+  isBought: 1

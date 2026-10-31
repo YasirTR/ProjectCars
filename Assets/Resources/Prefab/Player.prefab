@@ -26,7 +26,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 267477895277229962}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0.000027656555}
   m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -36,7 +36,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: -880, y: 460}
+  m_AnchoredPosition: {x: 50, y: -50}
   m_SizeDelta: {x: 330, y: 92}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &5152370876013404574
@@ -1074,7 +1074,7 @@ GameObject:
   - component: {fileID: 1758881024323413202}
   - component: {fileID: 1725743081516831269}
   m_Layer: 0
-  m_Name: Wheel
+  m_Name: left back
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1160,7 +1160,7 @@ GameObject:
   - component: {fileID: 8312603241728253297}
   - component: {fileID: 8769772768773815778}
   m_Layer: 0
-  m_Name: Wheel
+  m_Name: right back
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1246,7 +1246,7 @@ GameObject:
   - component: {fileID: 3704260417097058424}
   - component: {fileID: 6019880544039339972}
   m_Layer: 0
-  m_Name: Wheel
+  m_Name: left front
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1863,6 +1863,8 @@ GameObject:
   - component: {fileID: 4917544447633387324}
   - component: {fileID: 7645191592748654472}
   - component: {fileID: 6061134763127370820}
+  - component: {fileID: 7210670576696098868}
+  - component: {fileID: -3813662271249892552}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -1927,7 +1929,11 @@ MonoBehaviour:
   grip: 15
   turbo: 0
   Gas: 20
-  health: []
+  health:
+  - 0
+  - 0
+  - 0
+  - 0
   maxSpeedPot: {fileID: 11400000, guid: bec24b7d1ec993982bc21f459b6f5fe5, type: 2}
   torquePot: {fileID: 11400000, guid: 166f7466fc202c3cd99cb9e99b8223bd, type: 2}
   healthPot: {fileID: 0}
@@ -1958,7 +1964,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 1
-  m_Constraints: 80
+  m_Constraints: 0
   m_CollisionDetection: 3
 --- !u!114 &6061134763127370820
 MonoBehaviour:
@@ -1976,6 +1982,10 @@ MonoBehaviour:
   frontRight: {fileID: 3125364764930637377}
   rearLeft: {fileID: 2272191924024559114}
   rearRight: {fileID: 6214024525276375196}
+  fRWheelMesh: {fileID: 5003165565684785904}
+  fLWheelMesh: {fileID: 7332798433905317108}
+  rRWheelMesh: {fileID: 1944111895319200083}
+  rLWheelMesh: {fileID: 5839148465240482696}
   motorTorque: 1500
   maxSpeed: 0
   brakeTorque: 3000
@@ -1983,6 +1993,8 @@ MonoBehaviour:
   carNumber: 0
   stats: {fileID: 4917544447633387324}
   rb: {fileID: 7645191592748654472}
+  speed: 0
+  carAudio: {fileID: -3813662271249892552}
   save: {fileID: 0}
   gamepad: 0
   miniGameControls: 0
@@ -1990,12 +2002,132 @@ MonoBehaviour:
   damage: 5
   garageHud: {fileID: 3806619908413101647}
   raceHud: {fileID: 3501799833193076824}
+  marketPanel: {fileID: 0}
+  everyWherePanel: {fileID: 3370992098672861166}
   throttleAction: {fileID: 7941540161885916139, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   steerAction: {fileID: -7673874038885942529, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   brakeAction: {fileID: 3750484937427654914, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   normalGrip: 1.8
   driftGrip: 0.1
   driftTransitionSpeed: 8
+--- !u!82 &7210670576696098868
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4183505243483004919}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 6543309697722215293, guid: ef568f936cd08c3238cbf93b875a2c84, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: caf21a066ef472541b74cc6f46cb4d79, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 0
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 0
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &-3813662271249892552
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4183505243483004919}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b39800c872ae07079d4dc4e8e9d116b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  engineClip: {fileID: 8300000, guid: 8e6fc4fb9e7f6e64b8fca9d593cf9f32, type: 3}
+  crashClip: {fileID: 8300000, guid: eb3cb15f8ddd1ed65a28fe1465808dee, type: 3}
+  idleVolume: 0.08
+  drivingVolume: 0.35
+  minimumPitch: 0.6
+  maximumPitch: 1.2
+  throttlePitchBoost: 0.08
+  smoothingTime: 0.12
+  crashSource: {fileID: 7210670576696098868}
 --- !u!1 &4196346778484451787
 GameObject:
   m_ObjectHideFlags: 0
@@ -3114,7 +3246,7 @@ GameObject:
   - component: {fileID: 1803725548634519085}
   - component: {fileID: 5039970171114464326}
   m_Layer: 0
-  m_Name: Wheel
+  m_Name: right front
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
