@@ -314,15 +314,15 @@ public class CarsMovement : MonoBehaviour
     }
     void OnCollisionEnter(Collision collision)
     {
-
-        carAudio.PlayCrashSound();
+        
         if (!isHit)
         {
             Collider myCollider = collision.contacts[0].thisCollider;
             if (collision.gameObject.CompareTag("Wall"))
             {
                 isHit = true;
-
+                carAudio.PlayCrashSound();
+                
                 switch (myCollider.name)
                 {
                     case "rigth front colliler":

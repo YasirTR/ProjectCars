@@ -147361,6 +147361,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: healthPot
+      value: 
+      objectReference: {fileID: 11400000, guid: ef635edaf4d8891e0a33495173a64f8b, type: 2}
+    - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: 'health.Array.data[0]'
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: 'health.Array.data[1]'
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: 'health.Array.data[2]'
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: 'health.Array.data[3]'
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 5225237112707731453, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: -600
