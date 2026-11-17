@@ -120,9 +120,9 @@ public class CarsMovement : MonoBehaviour
 
     private void OnEnable()
     {
+                stats.setStats();
         if (carAudio != null) carAudio.SetEngineRunning(true);
         GameManager.Instance.car = this.GetComponent<CarsMovement>();
-        stats.setStats();
         throttleAction.action.Enable();
         steerAction.action.Enable();
         brakeAction.action.Enable();

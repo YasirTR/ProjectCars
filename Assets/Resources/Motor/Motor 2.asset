@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b17c90ca0bba58c89b9489a8181acfa0, type: 3}
   m_Name: Motor 2
   m_EditorClassIdentifier: 
-  pot: 150
+  pot: 120
   value: 0
   motor: 1
   gearbox: 0

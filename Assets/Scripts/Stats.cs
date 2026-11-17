@@ -13,6 +13,7 @@ public class Stats : MonoBehaviour
         m.maxSteerAngle = Mathf.Min(gripPot.pot, grip);
         m.maxSpeed = Mathf.Min(maxSpeedPot.pot, maxSpeed);
         m.motorTorque = Mathf.Min(torquePot.pot, torque);
+        m.save.SaveCar(this);
 
     }
     public void AddPot(string pot,int value)

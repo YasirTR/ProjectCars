@@ -31,7 +31,7 @@ public class OpponentAI : MonoBehaviour
             offset = new Vector3(Random.Range(-1f, 1f), 0f, Random.Range(-1f, 1f));
             if (destinationIndex < points.Length - 1)
             {
-                
+
                 destinationIndex += 1;
                 currentDestination = points[destinationIndex];
                 car.SetDestination(currentDestination.position + offset);
@@ -42,7 +42,7 @@ public class OpponentAI : MonoBehaviour
                 currentDestination = points[destinationIndex];
                 car.SetDestination(currentDestination.position + offset);
             }
-            
+
         }
     }
 }

@@ -5939,11 +5939,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: Gas
-      value: 0
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: grip
-      value: 13
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: torque
@@ -5952,7 +5952,7 @@ PrefabInstance:
     - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: gripPot
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 11400000, guid: 2af6e65df714bbf8081a31e794e32608, type: 2}
     - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: health1
       value: 100
@@ -5971,12 +5971,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: maxSpeed
-      value: 85
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: turboPot
       value: 
-      objectReference: {fileID: 11400000, guid: 2af6e65df714bbf8081a31e794e32608, type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: healthPot
       value: 
@@ -5987,19 +5987,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: 'health.Array.data[0]'
-      value: 100
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: 'health.Array.data[1]'
-      value: 100
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: 'health.Array.data[2]'
-      value: 100
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: 'health.Array.data[3]'
-      value: 100
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: save

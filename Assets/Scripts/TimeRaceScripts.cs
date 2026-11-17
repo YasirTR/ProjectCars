@@ -3,14 +3,18 @@ using TMPro;
 public class TimeRaceScripts : MonoBehaviour
 {
     public float maxTime, time;
-    public GameObject losePanel, winPanel;
+    public GameObject losePanel, winPanel,OtherObj;
     public TextMeshProUGUI TimeT;
+    public  int place,Turn;
+    public bool isOneTurn;
+    public Zigzag zig;
+        public Stats stats;
+
     void Start()
     {
         
     }
 
-    // Update is called once per frame
     void Update()
     {
 
@@ -26,13 +30,75 @@ public class TimeRaceScripts : MonoBehaviour
         }
        
     }
-
+    bool isFirst = false;
     void OnTriggerEnter(Collider other)
     {
-      
-         if(other.CompareTag("Player") || other.CompareTag("Collider"))
+        Debug.Log(other.name);
+        if (other.CompareTag("Player") || other.CompareTag("Collider"))
         {
-            winPanel.SetActive(true);
+
+            if (isOneTurn)
+            {
+              
+                if (place > 0)
+                {
+                    winPanel.SetActive(true);
+                    if (zig != null)
+                    {
+                        zig.inTime();
+                        GetComponent<BoxCollider>().enabled = false;
+                    }
+                    else
+                    {
+                        stats.AddPot("Speed", 1);
+                        GetComponent<BoxCollider>().enabled = false;
+
+                    }
+                    Time.timeScale = 0.1f;
+
+                }
+                else
+                {
+                     losePanel.SetActive(true);
+                    Time.timeScale = 0.1f;
+                }
+            }
+            else
+            {
+                OtherObj.SetActive(true);
+                if (Turn <= 0)
+                {
+                    if (place > 0)
+                    {
+                        winPanel.SetActive(true);
+                        if (zig != null)
+                        {
+                            zig.inTime();
+                            GetComponent<BoxCollider>().enabled = false;
+
+                        }
+                        else
+                        {
+                            stats.AddPot("MaxSpeed", 1);
+                            GetComponent<BoxCollider>().enabled = false;
+
+                        }
+                        Time.timeScale = 0.1f;
+                    }
+                    else
+                    {
+                        losePanel.SetActive(true);
+                        Time.timeScale = 0.1f;
+                    }
+                }
+
+            }
+            
+           
+        }
+        if(other.CompareTag("oppement"))
+        {
+            place--;
         }
     }
 

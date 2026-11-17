@@ -1,4 +1,4 @@
-using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 using Random = UnityEngine.Random;
@@ -6,6 +6,7 @@ using Random = UnityEngine.Random;
 public class OpponentStats : MonoBehaviour
 {
     private NavMeshAgent car;
+    public Stats stat;
     void Awake()
     {
         car = GetComponent<NavMeshAgent>();
@@ -13,8 +14,15 @@ public class OpponentStats : MonoBehaviour
 
     private void Start()
     {
-        car.speed = Random.Range(10f, 15f);
-        car.angularSpeed = Random.Range(150f, 180f);
+        StartCoroutine(wait());  
+    }
+
+    IEnumerator wait()
+    {
+        yield return new WaitForSeconds(.25f);
+         float speed = Random.Range(0.2f, 0.29f);
+        car.speed = stat.maxSpeed * speed;
+        car.angularSpeed = Random.Range(100f, 160f);
         car.acceleration = Random.Range(6f, 15f);
     }
 }

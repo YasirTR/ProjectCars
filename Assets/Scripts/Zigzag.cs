@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Zigzag : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public Stats stats;
     void Start()
     {
         
@@ -11,6 +11,12 @@ public class Zigzag : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+
+    }
+
+    
+    public void inTime()
+    {
+        stats.AddPot("Grip",1);
     }
 }
