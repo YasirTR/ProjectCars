@@ -106,6 +106,15 @@
                     "initialStateCheck": true
                 },
                 {
+                    "name": "Break1",
+                    "type": "Value",
+                    "id": "90cdd4f8-1b95-420f-bbfe-370291ce4706",
+                    "expectedControlType": "Axis",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
                     "name": "Direction",
                     "type": "Button",
                     "id": "6ba499e0-5499-464d-8fa6-55bbeba9b6a8",
@@ -602,6 +611,105 @@
                 },
                 {
                     "name": "1D Axis",
+                    "id": "5ef82af4-bef6-4e24-a17d-7a7b10181f07",
+                    "path": "1DAxis(whichSideWins=1)",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Break",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "Negative",
+                    "id": "f7d1bc21-0892-4055-86a0-e1989e86e637",
+                    "path": "<Keyboard>/s",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Break",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "Positive",
+                    "id": "78c018e4-af95-431f-94c1-107ab21e07a7",
+                    "path": "<Keyboard>/s",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Break",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "1D Axis",
+                    "id": "ccd4d6a4-0580-4284-8eb9-f26d69020c3d",
+                    "path": "1DAxis(whichSideWins=1)",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Break1",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "Negative",
+                    "id": "387ddb84-fbdb-4201-b1f5-4c44e2d0310d",
+                    "path": "<Gamepad>/buttonSouth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Break1",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "Positive",
+                    "id": "92d28344-aa18-4188-9d16-cd15b516f62d",
+                    "path": "<Gamepad>/buttonWest",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Break1",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "1D Axis",
+                    "id": "9c70e5c3-07b2-43a0-a4ef-40c703e7b405",
+                    "path": "1DAxis(whichSideWins=1)",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Break1",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "Negative",
+                    "id": "f3b11ee8-80b9-422b-a011-a1b431eebadb",
+                    "path": "<Keyboard>/shift",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Break1",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "Positive",
+                    "id": "ef38a640-15a8-40cb-b236-6276200ec81b",
+                    "path": "<Keyboard>/shift",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Break1",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "1D Axis",
                     "id": "1c19280a-e876-4b67-831d-7f9650cf5c7c",
                     "path": "1DAxis",
                     "interactions": "",
@@ -612,7 +720,7 @@
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "Positive",
+                    "name": "Negative",
                     "id": "ecdffe35-637e-4df3-a573-c0f6a8bb6451",
                     "path": "<Gamepad>/leftStick/left",
                     "interactions": "",
@@ -623,9 +731,42 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "Negative",
+                    "name": "Positive",
                     "id": "a5b90de7-e8a1-4699-83f1-a54182951c00",
                     "path": "<Gamepad>/leftStick/right",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Direction",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "1D Axis",
+                    "id": "edcebf6a-765e-4f43-861e-d29f8a893617",
+                    "path": "1DAxis",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Direction",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "negative",
+                    "id": "2277000b-ba07-4117-9e8b-f25c83a44ef7",
+                    "path": "<Keyboard>/a",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Direction",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "positive",
+                    "id": "50674dd1-cf0e-4c86-90ed-5d74df9219bf",
+                    "path": "<Keyboard>/d",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

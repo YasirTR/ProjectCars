@@ -432,7 +432,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1214676690727087011}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -0}
   m_LocalScale: {x: 1.8, y: 1.8, z: 1.8}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -440,7 +440,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 827.24, y: -100}
+  m_AnchoredPosition: {x: -6, y: -375}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8719352353196249460
@@ -907,7 +907,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -798.94, y: -376}
+  m_AnchoredPosition: {x: -798.94, y: -375}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3135895895837963469
@@ -2007,8 +2007,9 @@ MonoBehaviour:
   throttleAction: {fileID: 7941540161885916139, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   steerAction: {fileID: -7673874038885942529, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   brakeAction: {fileID: 3750484937427654914, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  handBrakeAction: {fileID: -8975956146998499785, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   normalGrip: 1.8
-  driftGrip: 0.1
+  driftGrip: 0.5
   driftTransitionSpeed: 8
 --- !u!82 &7210670576696098868
 AudioSource:

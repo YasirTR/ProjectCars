@@ -29,10 +29,9 @@ public class TimeRaceScripts : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        Debug.Log(other.gameObject.name);
+      
          if(other.CompareTag("Player") || other.CompareTag("Collider"))
         {
-            Debug.Log("player");
             winPanel.SetActive(true);
         }
     }

@@ -115,6 +115,7 @@ public class CarsMovement : MonoBehaviour
     public InputActionReference throttleAction;
     public InputActionReference steerAction;
     public InputActionReference brakeAction;
+    public InputActionReference handBrakeAction;
 
 
     private void OnEnable()
@@ -180,6 +181,7 @@ public class CarsMovement : MonoBehaviour
                 accelerator = throttleAction.action.ReadValue<float>();
                 steer = steerAction.action.ReadValue<float>();
                 brake = brakeAction.action.ReadValue<float>();
+                handBrake = handBrakeAction.action.ReadValue<float>();
             }
             motorTorque = Mathf.Max(0, stats.torque);
             maxSpeed = Mathf.Max(0, stats.maxSpeed);
