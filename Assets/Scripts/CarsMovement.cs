@@ -120,7 +120,7 @@ public class CarsMovement : MonoBehaviour
 
     private void OnEnable()
     {
-                stats.setStats();
+        stats.setStats();
         if (carAudio != null) carAudio.SetEngineRunning(true);
         GameManager.Instance.car = this.GetComponent<CarsMovement>();
         throttleAction.action.Enable();
@@ -357,47 +357,52 @@ public class CarsMovement : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Race"))
         {
-            if (stats.Gas >= 10)
+            if (other.name == "Race")
             {
+                if (stats.Gas >= 10)
+                {
 
-                stats.Gas -= 10;
-                save.SaveCar(stats);
-                SceneManager.LoadScene("CircularTrack");
+                    stats.Gas -= 10;
+                    save.SaveCar(stats);
+                    SceneManager.LoadScene("CircularTrack");
+                }
             }
-        }
-        if (other.gameObject.name == "CircularTrack")
-        {
-            if (stats.Gas >= 10)
+            if (other.gameObject.name == "CircularTrack")
             {
+                if (stats.Gas >= 10)
+                {
 
-                stats.Gas -= 1;
-                save.SaveCar(stats);
+                    stats.Gas -= 1;
+                    save.SaveCar(stats);
 
-                SceneManager.LoadScene("CircularTrack");
+                    SceneManager.LoadScene("CircularTrack");
+                }
             }
-        }
-        if (other.gameObject.name == "Refleks pist")
-        {
-            if (stats.Gas >= 1)
+            if (other.gameObject.name == "Refleks pist")
             {
+                if (stats.Gas >= 1)
+                {
 
-                stats.Gas -= 1;
-                save.SaveCar(stats);
+                    stats.Gas -= 1;
+                    save.SaveCar(stats);
 
-                SceneManager.LoadScene("Refleks pist");
+                    SceneManager.LoadScene("Refleks pist");
+                }
             }
-        }
-             if (other.gameObject.name=="TrafficRacer")
-        {
-            if (stats.Gas >= 1)
+            if (other.gameObject.name == "TrafficRacer")
             {
+                if (stats.Gas >= 1)
+                {
 
-                stats.Gas -= 1;
-                save.SaveCar(stats);
-               
-                SceneManager.LoadScene("TrafficRacer");
+                    stats.Gas -= 1;
+                    save.SaveCar(stats);
+
+                    SceneManager.LoadScene("TrafficRacer");
+                }
             }
+
         }
+       
         if (other.CompareTag("Garage"))
         {
 
@@ -451,5 +456,6 @@ public class CarsMovement : MonoBehaviour
 
 
     }
+    
 }
 

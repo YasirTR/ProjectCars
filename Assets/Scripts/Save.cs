@@ -2,7 +2,7 @@ using UnityEngine;
 using System.IO;
 public class Save : MonoBehaviour
 {
-    string saveFilePath;
+    public string saveFilePath;
     [System.Serializable]
     public class CarStatsData
     {

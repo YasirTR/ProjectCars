@@ -9,12 +9,15 @@ public class StopAreaCar : MonoBehaviour
     public bool isActive;
     public float percent;
     public StopArea stop;
-    public GameObject Panel;
     public Stats stats;
-    public TextMeshProUGUI scoreT;
+    public LoseWinScripts lose, win;
+    
+
     void Start()
     {
-        rb.AddForce(Vector3.forward* stats.torque * 1000);
+        stats.torque = 1000;
+        stats.maxSpeed = 200;
+        rb.AddForce(Vector3.forward* stats.torque * 10000);
 
         StartCoroutine(start2());
     }
@@ -22,34 +25,36 @@ public class StopAreaCar : MonoBehaviour
     {
         yield return new WaitForSeconds(1);
         isActive = true;
-        scoreT.text = $"The car was within {percent.ToString("F1")}% of the area" + "     Grip +1";
+        
     }
   
     
     // Update is called once per frame
     void Update()
     {
-        if (check())
-        {
-            Panel.SetActive(true);
-        }
+        check();
     }
 
     public bool check()
     {
         if (isActive)
         {
-            Debug.Log(rb.linearVelocity.z < 0.1f);
             if (rb.linearVelocity.z < 0.1f)
             {
                 percent = stop.GetOverlapPercent();
                 isActive = false;
 
-                scoreT.text = $"The car was within {percent}% of the area";
+                
                 if (percent >= 80)
                 {
-                    stats.grip += (int)(percent / 80);
-                    scoreT.text = $"The car was within {percent.ToString("F1")}% of the area" + " Grip +1";
+                    stats.AddPot("Grip", (int)(percent / 80));
+                    win.gameObject.SetActive(true);
+                    win.placeText.text = $"The car was within {percent.ToString("F1")}% of the area" + "\n Grip +1";
+                }
+                else
+                {
+                    lose.gameObject.SetActive(true);
+                    lose.placeText.text = $"The car was within {percent}% of the area";
                 }
                 return true;
             }
@@ -58,13 +63,5 @@ public class StopAreaCar : MonoBehaviour
 
         return false;
     }
-    public void Again()
-    {
-        SceneManager.LoadScene("Refleks pist");
-    }
-
-    public void GoBack()
-    {
-        SceneManager.LoadScene(1);
-    }
+   
 }

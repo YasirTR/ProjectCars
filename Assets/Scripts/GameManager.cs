@@ -3,22 +3,31 @@ using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
+    private static GameManager _instance;
+    public static GameManager Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                _instance = FindFirstObjectByType<GameManager>();
+            }
+            return _instance;
+        }
+    }
     public  int Gold;
-    public static GameManager Instance;
     public CarsMovement car;
     private void Awake()
     {
-
-        if (Instance == null)
+        if (_instance == null)
         {
-            Instance = this;
+            _instance = this;
+            DontDestroyOnLoad(gameObject);
         }
-        else
+        else if (_instance != this)
         {
             Destroy(gameObject);
         }
-      
-        
     }
 
     public void WatchAd()

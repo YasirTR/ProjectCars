@@ -1,39 +1,44 @@
 using UnityEngine;
 using TMPro;
-public class TimeRaceScripts : MonoBehaviour
+public class RaceScripts : MonoBehaviour
 {
     public float maxTime, time;
     public GameObject losePanel, winPanel,OtherObj;
     public TextMeshProUGUI TimeT;
-    public  int place,Turn;
-    public bool isOneTurn;
+    public  int place,Turn,numberOfRAcer;
+    public bool isOneTurn,isTime;
     public Zigzag zig;
-        public Stats stats;
-
+    public Stats stats;
+    public LoseWinScripts lose,win;
     void Start()
     {
-        
+        int a = place;
+        place = numberOfRAcer * Turn;
+        place += a;
     }
 
     void Update()
     {
+        if (isTime)
+        {
+            if (time >= maxTime)
+            {
+                losePanel.SetActive(true);
+                lose.placeText.text = "You was not fast enough";
+                Time.timeScale = 0.1f;
+            }
+            else
+            {
+                time += Time.deltaTime;
+                TimeT.text = time.ToString("F2") + "s /" + maxTime + "s";
+            }
 
-        if (time >= maxTime)
-        {
-            losePanel.SetActive(true);
-            Time.timeScale = 0.1f;
-        }
-        else
-        {
-            time += Time.deltaTime;
-            TimeT.text = time.ToString("F2") + "s /" + maxTime + "s";
         }
        
+       
     }
-    bool isFirst = false;
     void OnTriggerEnter(Collider other)
     {
-        Debug.Log(other.name);
         if (other.CompareTag("Player") || other.CompareTag("Collider"))
         {
 
@@ -47,19 +52,21 @@ public class TimeRaceScripts : MonoBehaviour
                     {
                         zig.inTime();
                         GetComponent<BoxCollider>().enabled = false;
+                        win.placeText.text = "+1 Grip";
                     }
                     else
                     {
                         stats.AddPot("Speed", 1);
                         GetComponent<BoxCollider>().enabled = false;
-
+                        win.placeText.text = "Your place:" + (numberOfRAcer - place) + "th \n +1 Max Speed";
                     }
                     Time.timeScale = 0.1f;
 
                 }
                 else
                 {
-                     losePanel.SetActive(true);
+                    losePanel.SetActive(true);
+                     lose.placeText.text = "Your place:" + (numberOfRAcer - place) + "th";
                     Time.timeScale = 0.1f;
                 }
             }
@@ -75,12 +82,13 @@ public class TimeRaceScripts : MonoBehaviour
                         {
                             zig.inTime();
                             GetComponent<BoxCollider>().enabled = false;
-
+                            win.placeText.text = "+1 Grip";
                         }
                         else
                         {
                             stats.AddPot("MaxSpeed", 1);
                             GetComponent<BoxCollider>().enabled = false;
+                            win.placeText.text = "Your place:" + (numberOfRAcer - place) + "th\n +1 Max Speed";
 
                         }
                         Time.timeScale = 0.1f;
@@ -88,6 +96,7 @@ public class TimeRaceScripts : MonoBehaviour
                     else
                     {
                         losePanel.SetActive(true);
+                        lose.placeText.text = "Your place:" + (numberOfRAcer - place) + "th";
                         Time.timeScale = 0.1f;
                     }
                 }

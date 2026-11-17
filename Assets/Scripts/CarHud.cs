@@ -13,6 +13,7 @@ public class CarHud : MonoBehaviour
     void Start()
     {
         updateRaceHud();
+        UpdateGarageHud();
     }
 
     // Update is called once per frame
@@ -37,7 +38,7 @@ public class CarHud : MonoBehaviour
 
     public void UpdateGarageHud()
     {
-        gasT.text = (stat.Gas / 50).ToString();
+        gasT.text = (50 +"/"+ stat.Gas).ToString();
         GasImage.fillAmount = Mathf.Clamp01(stat.Gas / 50);
         
     }

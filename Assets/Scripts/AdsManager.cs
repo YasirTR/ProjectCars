@@ -3,7 +3,6 @@ using System;
 using UnityEngine;
 using GoogleMobileAds.Api;
 using GoogleMobileAds.Common;
-using Codice.Client.Common;
 
 public class AdsManager : MonoBehaviour
 {
