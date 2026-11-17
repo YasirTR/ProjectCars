@@ -12,7 +12,7 @@ public class CarHud : MonoBehaviour
     public Stats stat;
     void Start()
     {
-        
+        updateRaceHud();
     }
 
     // Update is called once per frame
@@ -27,11 +27,12 @@ public class CarHud : MonoBehaviour
         for (int i = 0; i < healthImages.Length; i++)
         {
             healthImages[i].color = gradient.Evaluate(Mathf.Clamp01(stat.health[i] / stat.healthPot.pot));
+            healthImages[i].color = new Color(healthImages[i].color.r, healthImages[i].color.g, healthImages[i].color.b, (0.75f));
         }
     }
     public void updateKMH(float km)
     {
-           KmT.text = km.ToString("F0");
+           KmT.text = km.ToString("F0")+"Km/h";
     }
 
     public void UpdateGarageHud()

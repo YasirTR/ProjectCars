@@ -315,7 +315,7 @@ public class CarsMovement : MonoBehaviour
     void OnCollisionEnter(Collision collision)
     {
 
-        carAudio.PlayCrashSound();
+        
         if (!isHit)
         {
             Collider myCollider = collision.contacts[0].thisCollider;
@@ -339,6 +339,7 @@ public class CarsMovement : MonoBehaviour
                         stats.health[3] -= damage;
                         break;
                 }
+                carAudio.PlayCrashSound();
                 hud.updateRaceHud();
                 StartCoroutine(hitCoolDown());
             }
