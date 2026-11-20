@@ -12,7 +12,6 @@ namespace CarsTrainer.TrafficRacer
         public TrafficRacerGame game;
         public CarsMovement movement;
         public Stats stats;
-        public TouchDrivingControls touchControls;
         public Rigidbody Body { get; private set; }
         public float Speed => Body == null ? 0 : Body.linearVelocity.magnitude;
         public float maximumSpeed => Mathf.Max(0, stats.maxSpeed) / 3.6f;
@@ -25,12 +24,7 @@ namespace CarsTrainer.TrafficRacer
             float brake = k != null && (k.sKey.isPressed || k.downArrowKey.isPressed) ? 1 : 0;
             float steer = k == null ? 0 : ((k.dKey.isPressed || k.rightArrowKey.isPressed) ? 1 : 0)
                 - ((k.aKey.isPressed || k.leftArrowKey.isPressed) ? 1 : 0);
-            if (touchControls != null)
-            {
-                if (touchControls.Throttle) throttle = 1;
-                if (touchControls.Brake) brake = 1;
-                steer = Mathf.Clamp(steer + touchControls.Steering, -1, 1);
-            }
+           
             movement.SetDriveInput(throttle, steer, brake);
         }
         void OnTriggerEnter(Collider other)
@@ -62,7 +56,6 @@ namespace CarsTrainer.TrafficRacer
             transform.rotation = Quaternion.identity;
             Teleport(new Vector3(-game.laneWidth * 0.5f, 0.85f, 0));
             movement.ClearDriveInput();
-            if (touchControls != null) touchControls.ReleaseAll();
             movement.enabled = true;
         }
         public void StopVehicle()
@@ -70,7 +63,6 @@ namespace CarsTrainer.TrafficRacer
             movement.enabled = false;
             Body.linearVelocity = Body.angularVelocity = Vector3.zero;
             Body.isKinematic = true;
-            if (touchControls != null) touchControls.ReleaseAll();
         }
     }
 }

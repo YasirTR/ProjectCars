@@ -29,6 +29,6 @@ public class LoseWinScripts : MonoBehaviour
     }
     public void GoBack()
     {
-        SceneManager.LoadScene(1);
+        SceneManager.LoadScene(0);
     }
 }

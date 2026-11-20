@@ -10,7 +10,6 @@ namespace CarsTrainer.TrafficRacer
         public TrafficPlayerVehicle player;
         public TrafficSpawner traffic;
         public EndlessRoad road;
-        public TrafficFollowCamera followCamera;
         public TrafficRacerHud hud;
         public bool IsRunning { get; private set; }
         public double Distance => travelledOrigin + Mathf.Max(0, player.Body.position.z);
@@ -30,7 +29,6 @@ namespace CarsTrainer.TrafficRacer
             player.Teleport(player.Body.position - Vector3.forward * shift);
             traffic.Shift(shift);
             road.Shift(shift);
-            followCamera.Shift(shift);
             Physics.SyncTransforms();
         }
         public void EndRun()
@@ -55,9 +53,9 @@ namespace CarsTrainer.TrafficRacer
             road.ResetRoad();
             traffic.ResetTraffic();
             Physics.SyncTransforms();
-            followCamera.Snap();
             hud.ShowGameOver(false);
             IsRunning = true;
+            Debug.Log(IsRunning);
         }
     }
 }

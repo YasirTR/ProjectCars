@@ -12912,7 +12912,7 @@ PrefabInstance:
       objectReference: {fileID: 55011008}
     - target: {fileID: 7586786713539275604, guid: 40e6953962ee11b3284e66d8a72df7ac, type: 3}
       propertyPath: scene
-      value: 5
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 7586786713539275604, guid: 40e6953962ee11b3284e66d8a72df7ac, type: 3}
       propertyPath: timeRace
@@ -12924,7 +12924,7 @@ PrefabInstance:
       objectReference: {fileID: 55011008}
     - target: {fileID: 7666895553798429330, guid: 40e6953962ee11b3284e66d8a72df7ac, type: 3}
       propertyPath: scene
-      value: 5
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 7666895553798429330, guid: 40e6953962ee11b3284e66d8a72df7ac, type: 3}
       propertyPath: timeRace
@@ -23082,8 +23082,8 @@ GameObject:
   - component: {fileID: 2098784191}
   - component: {fileID: 2098784190}
   - component: {fileID: 2098784189}
-  - component: {fileID: 2098784188}
   - component: {fileID: 2098784192}
+  - component: {fileID: 2098784193}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -23091,22 +23091,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &2098784188
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2098784187}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c132790a0ecc11defa97dd63e3cfaa7f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  target: {fileID: 55011010}
-  offset: {x: 0, y: 6.5, z: -11}
-  lateralFollow: 0.45
-  smoothTime: 0.16
 --- !u!81 &2098784189
 AudioListener:
   m_ObjectHideFlags: 0
@@ -23225,6 +23209,28 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
+--- !u!114 &2098784193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2098784187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 840eda1c009c896c0902b88b6c6ef0d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  target: {fileID: 55011010}
+  targetRb: {fileID: 55011007}
+  offset: {x: 0, y: 3.5, z: -7}
+  positionSmooth: 8
+  rotationSmooth: 6
+  cam: {fileID: 0}
+  minFOV: 60
+  maxFOV: 75
+  maxSpeed: 160
+  fovSmooth: 3
 --- !u!1 &2106993790
 GameObject:
   m_ObjectHideFlags: 0

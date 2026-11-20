@@ -14,7 +14,7 @@ namespace CarsTrainer.TrafficRacer
         public void Spawn(int lane, float laneWidth, float z, float speed, Material material)
         {
             Lane = lane;
-            Speed = speed;
+            Speed = speed *Random.Range(0.5f, 1.2f);
             // Activate first: enabling a pooled Rigidbody restores its transform pose.
             gameObject.SetActive(true);
             Body.position = new Vector3((lane - 1.5f) * laneWidth, 0.85f, z);

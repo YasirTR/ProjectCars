@@ -18,6 +18,7 @@ namespace CarsTrainer.TrafficRacer
         [Min(4)] public int poolSize = 24;
         [Tooltip("Additional reaction time between groups, after allowing a full road crossing.")]
         [Min(0.5f)] public float reactionTime = 0.8f;
+        public Stats stats;
 
         public IReadOnlyList<TrafficVehicle> Vehicles => pool;
         public int TotalSpawned { get; private set; }
@@ -28,11 +29,11 @@ namespace CarsTrainer.TrafficRacer
 
         public void ResetTraffic()
         {
-            // A common speed preserves group spacing forever: no catching up or merging into walls.
             runSpeed = Mathf.Clamp(trafficSpeed, 1, Mathf.Max(1, game.player.maximumSpeed - 5));
             while (pool.Count < poolSize)
             {
                 var vehicle = Instantiate(vehiclePrefab, transform);
+            
                 vehicle.gameObject.SetActive(false);
                 pool.Add(vehicle);
             }

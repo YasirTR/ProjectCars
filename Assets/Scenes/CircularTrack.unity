@@ -3394,7 +3394,7 @@ PrefabInstance:
       objectReference: {fileID: 637553910}
     - target: {fileID: 7586786713539275604, guid: 40e6953962ee11b3284e66d8a72df7ac, type: 3}
       propertyPath: scene
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7586786713539275604, guid: 40e6953962ee11b3284e66d8a72df7ac, type: 3}
       propertyPath: timeRace
@@ -3406,7 +3406,7 @@ PrefabInstance:
       objectReference: {fileID: 637553910}
     - target: {fileID: 7666895553798429330, guid: 40e6953962ee11b3284e66d8a72df7ac, type: 3}
       propertyPath: scene
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7666895553798429330, guid: 40e6953962ee11b3284e66d8a72df7ac, type: 3}
       propertyPath: timeRace

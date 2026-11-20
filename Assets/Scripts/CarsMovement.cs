@@ -74,7 +74,6 @@ public class CarsMovement : MonoBehaviour
     public void RightButton()
     {
         steer = 1;
-        Debug.Log("rigt");
     }
     public void steerReset()
     {
@@ -83,7 +82,6 @@ public class CarsMovement : MonoBehaviour
     public void LeftButton()
     {
         steer = -1;
-        Debug.Log("left");
     }
     public void acceleratorReset()
     {
@@ -145,7 +143,13 @@ public class CarsMovement : MonoBehaviour
         steer = Mathf.Clamp(steering, -1, 1);
         brake = Mathf.Clamp01(braking);
     }
-
+    public void UpdateSpeed(int speed)
+    {
+        stats.maxSpeed += speed;
+        stats.torque += 10 * speed;
+        Debug.Log("jhasbvdjhasdbj");
+    }
+    float travelledOrigin;
     public void ClearDriveInput()
     {
         accelerator = steer = brake = 0;
@@ -155,15 +159,29 @@ public class CarsMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-
+          if (gamepad)
+            {
+                accelerator = throttleAction.action.ReadValue<float>();
+                steer = steerAction.action.ReadValue<float>();
+                brake = brakeAction.action.ReadValue<float>();
+                handBrake = handBrakeAction.action.ReadValue<float>();
+            }
         if (miniGameControls)
         {
+            if(20<= Mathf.Abs(travelledOrigin-transform.position.z))
+            {
+                travelledOrigin = transform.position.z;
+                UpdateSpeed(3);
+
+            }
             motorTorque = Mathf.Max(0, stats.torque);
-            maxSpeed = Mathf.Max(0, stats.maxSpeed); // km/h
+           
+            maxSpeed = Mathf.Max(0, stats.maxSpeed);
             maxSteerAngle = Mathf.Clamp(stats.grip, 0, 45);
             float forwardSpeed = Vector3.Dot(rb.linearVelocity, transform.forward);
             float speedKmh = rb.linearVelocity.magnitude * 3.6f;
             float torque = brake > 0 || speedKmh >= maxSpeed ? 0 : accelerator * motorTorque;
+             if (brake <= 0) torque = stats.torque/2 ;
             rearLeft.motorTorque = rearRight.motorTorque = torque;
             float angle = steer * maxSteerAngle / (1 + Mathf.Abs(forwardSpeed) * 0.18f);
             frontLeft.steerAngle = frontRight.steerAngle = angle;
@@ -172,17 +190,12 @@ public class CarsMovement : MonoBehaviour
             frontLeft.brakeTorque = frontRight.brakeTorque = rearLeft.brakeTorque = rearRight.brakeTorque = stopping;
             rb.linearDamping = accelerator > 0 ? 0.01f : 0.12f;
             hud.updateKMH(speedKmh);
+           
             return;
         }
         else
         {
-            if (gamepad)
-            {
-                accelerator = throttleAction.action.ReadValue<float>();
-                steer = steerAction.action.ReadValue<float>();
-                brake = brakeAction.action.ReadValue<float>();
-                handBrake = handBrakeAction.action.ReadValue<float>();
-            }
+          
             motorTorque = Mathf.Max(0, stats.torque);
             maxSpeed = Mathf.Max(0, stats.maxSpeed);
             maxSteerAngle = Mathf.Clamp(stats.grip, 0, 45);
@@ -230,6 +243,7 @@ public class CarsMovement : MonoBehaviour
 
     private void Update()
     {
+       
         frontLeft.GetWorldPose(out Vector3 fLPos, out Quaternion fLRot);
         frontRight.GetWorldPose(out Vector3 fRPos, out Quaternion fRRot);
         rearLeft.GetWorldPose(out Vector3 rLPos, out Quaternion rLRot);

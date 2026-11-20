@@ -6,10 +6,9 @@ namespace CarsTrainer.TrafficRacer
     public sealed class TrafficRacerHud : MonoBehaviour
     {
         public TrafficRacerGame game;
-        public TMP_Text speedLabel, distanceLabel, finalDistanceLabel;
+        public TMP_Text speedLabel, distanceLabel, finalDistanceLabelWin,finalDistanceLabellose;
         public GameObject gameOverPanel,gameWonpanel;
         public UnityEngine.UI.Button restartButton;
-        public TouchDrivingControls touchControls;
         public GameObject keyboardHint;
         void Start()
         {
@@ -25,20 +24,27 @@ namespace CarsTrainer.TrafficRacer
         public void ShowGameOver(bool show)
         {
             gameOverPanel.SetActive(show);
-            game.player.GetComponent<Stats>().AddPot("Speed", (int)Mathf.Round((float)game.Distance / 1000f));
+            int minPot = Mathf.Min((int)Mathf.Round((float)game.Distance /1600f), 3);
+            int minPot2 = Mathf.Min((int)Mathf.Round((float)game.Distance / 400f), 10);
+            game.player.GetComponent<Stats>().AddPot("Speed", minPot);
+            game.player.GetComponent<Stats>().AddPot("Torque", minPot);
 
-            if (touchControls != null) touchControls.gameObject.SetActive(!show);
-            if (show) finalDistanceLabel.SetText("Mesafe: {0:0} m", (float)game.Distance);
+
+            if (show) finalDistanceLabellose.SetText("Mesafe: {0:0} m", (float)game.Distance);
+
+            if (show) finalDistanceLabelWin.SetText("Mesafe: {0:0} m", (float)game.Distance);
+            if (minPot >= 1) finalDistanceLabellose.text += "\nMaxSpeed +" +minPot;
+            if (minPot2 >= 1) finalDistanceLabellose.text += "\nTorque +"+minPot2;
 
         }
         
          public void ShowGameWon(bool show)
         {
             gameWonpanel.SetActive(show);
-            game.player.GetComponent<Stats>().AddPot("Grip", (int)Mathf.Round((float)game.Distance / 1000f));
+              int minPot = Mathf.Min((int)Mathf.Round((float)game.Distance / 1600f), 10);
+            game.player.GetComponent<Stats>().AddPot("Torque", minPot);
            
-            if (touchControls != null) touchControls.gameObject.SetActive(!show);
-            if (show) finalDistanceLabel.SetText("Mesafe: {0:0} m", (float)game.Distance);
+            if (show) finalDistanceLabelWin.SetText("Mesafe: {0:0} m", (float)game.Distance);
             
         }
     }
