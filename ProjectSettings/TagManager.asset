@@ -11,7 +11,10 @@ TagManager:
   - Garage
   - Market
   - oppement
-  layers:
+  - CarGarage
+  - CarControlButtons
+  - AtEverywhere
+ layers:
   - Default
   - TransparentFX
   - Ignore Raycast

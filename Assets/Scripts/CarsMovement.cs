@@ -43,7 +43,7 @@ public class CarsMovement : MonoBehaviour
 
     [Header("Panels")]
     public GameObject garageHud;
-    public GameObject raceHud, marketPanel,everyWherePanel;
+    public GameObject raceHud, marketPanel,everyWherePanel, garagePanel;
 
     void Awake()
     {
@@ -330,7 +330,6 @@ public class CarsMovement : MonoBehaviour
     }
     void OnCollisionEnter(Collision collision)
     {
-
         
         if (!isHit)
         {
@@ -338,7 +337,8 @@ public class CarsMovement : MonoBehaviour
             if (collision.gameObject.CompareTag("Wall"))
             {
                 isHit = true;
-
+                carAudio.PlayCrashSound();
+                
                 switch (myCollider.name)
                 {
                     case "rigth front colliler":
@@ -406,6 +406,8 @@ public class CarsMovement : MonoBehaviour
                 }
             }
             if (other.gameObject.name == "TrafficRacer")
+        {
+            if (stats.Gas >= 1)
             {
                 if (stats.Gas >= 1)
                 {
@@ -418,6 +420,9 @@ public class CarsMovement : MonoBehaviour
             }
 
         }
+
+        }
+       
        
         if (other.CompareTag("Garage"))
         {
@@ -451,6 +456,7 @@ public class CarsMovement : MonoBehaviour
 
 
         }
+
     }
     IEnumerator Repair()
     {
