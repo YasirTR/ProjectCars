@@ -1514,7 +1514,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 1
+  m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
 --- !u!23 &1204730736
@@ -2589,6 +2589,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3806619908413101647, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4066918883329610373, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: gasT
       value: 
@@ -2607,11 +2611,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: torque
-      value: 10000
+      value: 500
       objectReference: {fileID: 0}
     - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: maxSpeed
-      value: 500
+      value: 55
       objectReference: {fileID: 0}
     - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: healthPot
@@ -2621,6 +2625,22 @@ PrefabInstance:
       propertyPath: maxSpeedPot
       value: 
       objectReference: {fileID: 11400000, guid: 325094a3a45edf6be87ea0bc58c31243, type: 2}
+    - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: 'health.Array.data[0]'
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: 'health.Array.data[1]'
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: 'health.Array.data[2]'
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: 'health.Array.data[3]'
+      value: 60
+      objectReference: {fileID: 0}
     - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: save
       value: 

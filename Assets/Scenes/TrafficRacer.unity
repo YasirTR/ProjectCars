@@ -3269,8 +3269,6 @@ GameObject:
   m_Component:
   - component: {fileID: 300524474}
   - component: {fileID: 300524473}
-  - component: {fileID: 300524475}
-  - component: {fileID: 300524476}
   m_Layer: 0
   m_Name: TrafficRacerGame
   m_TagString: Untagged
@@ -3311,33 +3309,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &300524475
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 300524472}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9b0f3c0bf96d518708c602fd69dc0edb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  saveFilePath: 
---- !u!114 &300524476
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 300524472}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 69295e0475bc6ea7ab622545217e4f18, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Gold: 0
-  car: {fileID: 1607225530}
 --- !u!1 &304507540
 GameObject:
   m_ObjectHideFlags: 0
@@ -8646,9 +8617,17 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7586786713539275604, guid: 40e6953962ee11b3284e66d8a72df7ac, type: 3}
+      propertyPath: stat
+      value: 
+      objectReference: {fileID: 1607225531}
+    - target: {fileID: 7586786713539275604, guid: 40e6953962ee11b3284e66d8a72df7ac, type: 3}
       propertyPath: scene
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 7666895553798429330, guid: 40e6953962ee11b3284e66d8a72df7ac, type: 3}
+      propertyPath: stat
+      value: 
+      objectReference: {fileID: 1607225531}
     - target: {fileID: 7666895553798429330, guid: 40e6953962ee11b3284e66d8a72df7ac, type: 3}
       propertyPath: scene
       value: 2
@@ -9145,6 +9124,52 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 791698454}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &792640719
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 792640721}
+  - component: {fileID: 792640720}
+  m_Layer: 0
+  m_Name: GAme Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &792640720
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 792640719}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69295e0475bc6ea7ab622545217e4f18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Gold: 0
+  car: {fileID: 1607225530}
+--- !u!4 &792640721
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 792640719}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -227.56017, y: -49.415264, z: 83.40197}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &800104384
 GameObject:
   m_ObjectHideFlags: 0
@@ -11621,6 +11646,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   game: {fileID: 300524473}
+  stats: {fileID: 1607225531}
   speedLabel: {fileID: 1607225523}
   distanceLabel: {fileID: 1607225522}
   finalDistanceLabelWin: {fileID: 637922615}
@@ -11629,6 +11655,8 @@ MonoBehaviour:
   gameWonpanel: {fileID: 762569929}
   restartButton: {fileID: 762569928}
   keyboardHint: {fileID: 0}
+  maxspeed: 0
+  torque: 0
 --- !u!114 &999882681
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14509,7 +14537,7 @@ MonoBehaviour:
   - {fileID: 2100000, guid: 0fe01dd6ad5d48d509d14d4f4f88ba3d, type: 2}
   - {fileID: 2100000, guid: 08ebc279da70b4d7c969abc34a093f10, type: 2}
   density: 2
-  trafficSpeed: 20
+  trafficSpeed: 30
   spawnAhead: 260
   despawnBehind: 45
   rowSpacing: 72
@@ -18404,6 +18432,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3806619908413101647, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4183505243483004919, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_Name
       value: Player
@@ -18431,7 +18463,7 @@ PrefabInstance:
     - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: save
       value: 
-      objectReference: {fileID: 300524475}
+      objectReference: {fileID: 1607225532}
     - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: miniGameControls
       value: 1
@@ -18491,6 +18523,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4183505243483004919, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1607225521}
+    - targetCorrespondingSourceObject: {fileID: 4183505243483004919, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1607225532}
   m_SourcePrefab: {fileID: 100100000, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
 --- !u!1 &1607225520 stripped
 GameObject:
@@ -18566,6 +18601,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc6786995f9f7a632b3a37a942e13ae9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1607225532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1607225520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b0f3c0bf96d518708c602fd69dc0edb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  saveFilePath: 
 --- !u!1 &1609399440
 GameObject:
   m_ObjectHideFlags: 0
@@ -24781,3 +24829,4 @@ SceneRoots:
   - {fileID: 999882684}
   - {fileID: 407125550}
   - {fileID: 1607225519}
+  - {fileID: 792640721}

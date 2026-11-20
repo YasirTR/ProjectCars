@@ -14,9 +14,27 @@ public class Zigzag : MonoBehaviour
 
     }
 
-    
-    public void inTime()
+
+    public void inTime(float time)
     {
-        stats.AddPot("Grip",1);
+        int a = 0;
+
+        if (time >= 50f)
+        {
+            a = 3;
+        }
+        else if (time >= 25)
+        {
+            a = 2;
+        }
+        else
+        {
+            a = 1;
+        }
+     
+    }
+    public void addPoint(int a)
+    {   stats.AddPot("Grip", a);
+        
     }
 }

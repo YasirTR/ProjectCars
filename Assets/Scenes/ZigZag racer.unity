@@ -17504,8 +17504,7 @@ MonoBehaviour:
   player: {fileID: 0}
   traffic: {fileID: 1239349942}
   road: {fileID: 0}
-  followCamera: {fileID: 0}
-  hud: {fileID: 999882680}
+  hud: {fileID: 0}
   isZigzag: 1
 --- !u!4 &300524474
 Transform:
@@ -56755,7 +56754,6 @@ GameObject:
   - component: {fileID: 999882683}
   - component: {fileID: 999882682}
   - component: {fileID: 999882681}
-  - component: {fileID: 999882680}
   m_Layer: 0
   m_Name: TrafficRacerHUD
   m_TagString: Untagged
@@ -56763,27 +56761,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &999882680
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 999882679}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: de7a6af7f166aad19a959f7d92c8a3a8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  game: {fileID: 300524473}
-  speedLabel: {fileID: 0}
-  distanceLabel: {fileID: 0}
-  finalDistanceLabel: {fileID: 0}
-  gameOverPanel: {fileID: 0}
-  gameWonpanel: {fileID: 0}
-  restartButton: {fileID: 0}
-  touchControls: {fileID: 0}
-  keyboardHint: {fileID: 0}
 --- !u!114 &999882681
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70749,7 +70726,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1239349941}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c4bc9e0c0d7dd3e8fa7e01390aa651dc, type: 3}
   m_Name: 
@@ -70761,13 +70738,14 @@ MonoBehaviour:
   - {fileID: 2100000, guid: 91caa2f03d2cdc84aa838a9babb1e86b, type: 2}
   - {fileID: 2100000, guid: 0fe01dd6ad5d48d509d14d4f4f88ba3d, type: 2}
   - {fileID: 2100000, guid: 08ebc279da70b4d7c969abc34a093f10, type: 2}
-  density: 1
+  density: 2
   trafficSpeed: 20
   spawnAhead: 260
   despawnBehind: 45
   rowSpacing: 72
   poolSize: 24
   reactionTime: 0.8
+  stats: {fileID: 2025505889}
 --- !u!4 &1239349943
 Transform:
   m_ObjectHideFlags: 0
@@ -90596,7 +90574,8 @@ MonoBehaviour:
   TimeT: {fileID: 1134220478}
   place: 1
   Turn: 0
-  numberOfRAcer: 1
+  numberOfRAcer: 2
+  th: 1
   isOneTurn: 1
   isTime: 1
   zig: {fileID: 1611937756}
@@ -111710,6 +111689,14 @@ PrefabInstance:
     - target: {fileID: 4183505243483004919, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: torque
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: maxSpeed
+      value: 55
       objectReference: {fileID: 0}
     - target: {fileID: 5225237112707731453, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_AnchoredPosition.x

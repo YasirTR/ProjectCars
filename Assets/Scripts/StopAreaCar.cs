@@ -11,7 +11,8 @@ public class StopAreaCar : MonoBehaviour
     public StopArea stop;
     public Stats stats;
     public LoseWinScripts lose, win;
-    
+    public TextMeshProUGUI distanceT;
+    public GameObject area;
 
     void Start()
     {
@@ -19,6 +20,7 @@ public class StopAreaCar : MonoBehaviour
         stats.maxSpeed = 200;
         rb.AddForce(Vector3.forward* stats.torque * 10000);
 
+        area = stop.gameObject;
         StartCoroutine(start2());
     }
     IEnumerator start2()
@@ -37,6 +39,7 @@ public class StopAreaCar : MonoBehaviour
 
     public bool check()
     {
+        distanceT.text = Vector3.Distance(transform.position, area.transform.position).ToString("F1") +"M";
         if (isActive)
         {
             if (rb.linearVelocity.z < 0.1f)

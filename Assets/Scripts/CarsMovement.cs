@@ -68,7 +68,8 @@ public class CarsMovement : MonoBehaviour
     void Start()
     {
         GameManager.Instance.car = GetComponent<CarsMovement>();
-          stats = save.Loadcar(stats);
+        stats = save.Loadcar(stats);
+        Time.timeScale = 1;
     }
     #region Buttons
     public void RightButton()
@@ -168,12 +169,13 @@ public class CarsMovement : MonoBehaviour
             }
         if (miniGameControls)
         {
-            if(20<= Mathf.Abs(travelledOrigin-transform.position.z))
+            if (200 <= Mathf.Abs(travelledOrigin - transform.position.z))
             {
                 travelledOrigin = transform.position.z;
                 UpdateSpeed(3);
 
             }
+             if (brake <= 0) accelerator = 0.5f ;
             motorTorque = Mathf.Max(0, stats.torque);
            
             maxSpeed = Mathf.Max(0, stats.maxSpeed);
@@ -181,7 +183,7 @@ public class CarsMovement : MonoBehaviour
             float forwardSpeed = Vector3.Dot(rb.linearVelocity, transform.forward);
             float speedKmh = rb.linearVelocity.magnitude * 3.6f;
             float torque = brake > 0 || speedKmh >= maxSpeed ? 0 : accelerator * motorTorque;
-             if (brake <= 0) torque = stats.torque/2 ;
+            
             rearLeft.motorTorque = rearRight.motorTorque = torque;
             float angle = steer * maxSteerAngle / (1 + Mathf.Abs(forwardSpeed) * 0.18f);
             frontLeft.steerAngle = frontRight.steerAngle = angle;
