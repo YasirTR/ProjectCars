@@ -1,8 +1,6 @@
+using System;
 using UnityEngine;
 
-namespace CarsTrainer.TrafficRacer
-{
-    
 using UnityEngine;
 
 public class CarCamera : MonoBehaviour
@@ -27,6 +25,11 @@ public class CarCamera : MonoBehaviour
     {
         if (cam == null)
             cam = GetComponent<Camera>();
+    }
+
+    private void Start()
+    {
+        SetTarget(GameObject.FindGameObjectWithTag("Player").transform);
     }
 
     private void LateUpdate()
@@ -95,6 +98,4 @@ public class CarCamera : MonoBehaviour
             ? newTarget.GetComponent<Rigidbody>()
             : null;
     }
-}
-
 }

@@ -1331,7 +1331,7 @@ GameObject:
   - component: {fileID: 7865712102006309775}
   m_Layer: 6
   m_Name: AtEverywhere
-  m_TagString: Untagged
+  m_TagString: CarControlButtons
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2004,6 +2004,7 @@ MonoBehaviour:
   raceHud: {fileID: 3501799833193076824}
   marketPanel: {fileID: 0}
   everyWherePanel: {fileID: 3370992098672861166}
+  garagePanel: {fileID: 0}
   throttleAction: {fileID: 7941540161885916139, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   steerAction: {fileID: -7673874038885942529, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   brakeAction: {fileID: 3750484937427654914, guid: 052faaac586de48259a63d0c4782560b, type: 3}

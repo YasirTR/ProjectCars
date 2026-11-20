@@ -43,7 +43,7 @@ public class CarsMovement : MonoBehaviour
 
     [Header("Panels")]
     public GameObject garageHud;
-    public GameObject raceHud, marketPanel,everyWherePanel;
+    public GameObject raceHud, marketPanel,everyWherePanel, garagePanel;
 
     void Awake()
     {
@@ -386,7 +386,7 @@ public class CarsMovement : MonoBehaviour
                 SceneManager.LoadScene("Refleks pist");
             }
         }
-             if (other.gameObject.name=="TrafficRacer")
+        if (other.gameObject.name=="TrafficRacer")
         {
             if (stats.Gas >= 1)
             {
@@ -396,38 +396,6 @@ public class CarsMovement : MonoBehaviour
                
                 SceneManager.LoadScene("TrafficRacer");
             }
-        }
-        if (other.CompareTag("Garage"))
-        {
-
-            atGarage = true;
-            StartCoroutine(Repair());
-
-        }
-        if (other.CompareTag("Market"))
-        {
-            marketPanel.SetActive(true);
-            everyWherePanel.SetActive(false);
-
-
-        }
-    }
-
-    void OnTriggerExit(Collider other)
-    {
-        if (other.CompareTag("Garage"))
-        {
-
-            atGarage = false;
-        }
-
-
-        if (other.CompareTag("Market"))
-        {
-            marketPanel.SetActive(false);
-            everyWherePanel.SetActive(true);
-
-
         }
     }
     IEnumerator Repair()
