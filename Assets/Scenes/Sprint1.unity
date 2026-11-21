@@ -491,6 +491,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b0f3c0bf96d518708c602fd69dc0edb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  saveFilePath: 
 --- !u!114 &73114996
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1636,7 +1637,13 @@ MonoBehaviour:
   targetRb: {fileID: 0}
   offset: {x: 0, y: 3.5, z: -7}
   positionSmooth: 8
-  rotationSmooth: 6
+  rotationSmooth: 100
+  horizontalDragSensitivity: 0.2
+  verticalDragSensitivity: 0.12
+  minPitch: -20
+  maxPitch: 35
+  recenterDelay: 0.75
+  recenterSpeed: 100
   cam: {fileID: 330585545}
   minFOV: 60
   maxFOV: 75
@@ -2102,6 +2109,14 @@ PrefabInstance:
     - target: {fileID: 4183505243483004919, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: gamepad
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: gasPedalSpeed
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 9204359860732290185, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3581,7 +3596,18 @@ MonoBehaviour:
   time: 0
   losePanel: {fileID: 2011994807}
   winPanel: {fileID: 2011994807}
+  OtherObj: {fileID: 0}
   TimeT: {fileID: 0}
+  place: 0
+  Turn: 0
+  numberOfRAcer: 0
+  th: 0
+  isOneTurn: 0
+  isTime: 0
+  zig: {fileID: 0}
+  stats: {fileID: 0}
+  lose: {fileID: 0}
+  win: {fileID: 0}
 --- !u!65 &927641503
 BoxCollider:
   m_ObjectHideFlags: 0
