@@ -165,13 +165,13 @@ public class CarsMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-          if (gamepad)
-            {
-                accelerator = throttleAction.action.ReadValue<float>();
-                steer = steerAction.action.ReadValue<float>();
-                brake = brakeAction.action.ReadValue<float>();
-                handBrake = handBrakeAction.action.ReadValue<float>();
-            }
+        if (gamepad)
+        {
+            accelerator = throttleAction.action.ReadValue<float>();
+            steer = steerAction.action.ReadValue<float>();
+            brake = brakeAction.action.ReadValue<float>();
+            handBrake = handBrakeAction.action.ReadValue<float>();
+        }
         if (miniGameControls)
         {
             if (200 <= Mathf.Abs(travelledOrigin - transform.position.z))

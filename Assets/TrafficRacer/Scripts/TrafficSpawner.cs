@@ -12,7 +12,7 @@ namespace CarsTrainer.TrafficRacer
         [Header("Traffic")]
         [Range(0.25f, 2f)] public float density = 1f;
         [Min(1)] public float trafficSpeed = 20f;
-        [Min(80)] public float spawnAhead = 260f;
+        public float spawnAhead = 260f;
         [Min(20)] public float despawnBehind = 45f;
         [Min(30)] public float rowSpacing = 72f;
         [Min(4)] public int poolSize = 24;
