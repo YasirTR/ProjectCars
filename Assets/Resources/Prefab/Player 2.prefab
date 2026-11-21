@@ -1924,11 +1924,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc6786995f9f7a632b3a37a942e13ae9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxSpeed: 100
-  torque: 1000
-  grip: 15
-  turbo: 0
-  Gas: 20
+  maxSpeed: 60
+  torque: 850
+  grip: 22
+  turbo: 1
+  Gas: 16
   health:
   - 0
   - 0
