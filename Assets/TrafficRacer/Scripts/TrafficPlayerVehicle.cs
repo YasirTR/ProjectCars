@@ -4,6 +4,11 @@ using System.Collections;
 
 namespace CarsTrainer.TrafficRacer
 {
+     public struct PlayerDamagedEvent
+    {
+        public int DamageAmount;
+        public int CurrentHealth;
+    }
     // Input/lifecycle bridge only. CarMovement owns all driving forces and wheel steering.
     [DefaultExecutionOrder(-10)]
     [RequireComponent(typeof(Rigidbody), typeof(BoxCollider))]
@@ -29,6 +34,8 @@ namespace CarsTrainer.TrafficRacer
         }
         void OnTriggerEnter(Collider other)
         {
+            game.WonRun();
+            Debug.Log("kıjsdfbjksab");
             if (other.CompareTag("Finish"))
             {
                 game.WonRun();
@@ -37,7 +44,14 @@ namespace CarsTrainer.TrafficRacer
         }
         void OnCollisionEnter(Collision collision)
         {
-            if (collision.gameObject.name == "Barrier") game.EndRun();
+
+
+            EventBus.Publish(new PlayerDamagedEvent
+            {
+                DamageAmount = 0,
+                CurrentHealth = 0
+                            });
+
         }
         public void Teleport(Vector3 position)
         {

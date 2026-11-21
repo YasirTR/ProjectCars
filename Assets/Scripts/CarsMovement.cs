@@ -8,6 +8,11 @@ using UnityEngine.SceneManagement;
 
 public class CarsMovement : MonoBehaviour
 {
+    public struct PlayerDamagedEvent
+    {
+        public int DamageAmount;
+        public int CurrentHealth;
+    }
     [Header("Wheels")]
     public WheelCollider frontLeft;
     public WheelCollider frontRight;
@@ -119,13 +124,13 @@ public class CarsMovement : MonoBehaviour
 
     private void OnEnable()
     {
-        stats.setStats();
+      
         if (carAudio != null) carAudio.SetEngineRunning(true);
         GameManager.Instance.car = this.GetComponent<CarsMovement>();
         throttleAction.action.Enable();
         steerAction.action.Enable();
         brakeAction.action.Enable();
-
+        stats.setStats();
     }
 
     private void OnDisable()
@@ -330,7 +335,7 @@ public class CarsMovement : MonoBehaviour
     }
     void OnCollisionEnter(Collision collision)
     {
-        
+
         if (!isHit)
         {
             Collider myCollider = collision.contacts[0].thisCollider;
@@ -338,21 +343,36 @@ public class CarsMovement : MonoBehaviour
             {
                 isHit = true;
                 carAudio.PlayCrashSound();
-                
+
                 switch (myCollider.name)
                 {
                     case "rigth front colliler":
                         stats.health[0] -= damage;
-
+                        if (stats.health[0] <= 0)
+                        {
+                            PublishDead();
+                        }
                         break;
                     case "Left front colliler":
                         stats.health[1] -= damage;
+                        if (stats.health[1] <= 0)
+                        {
+                            PublishDead();
+                        }
                         break;
                     case "left back colliler":
                         stats.health[2] -= damage;
+                        if (stats.health[2] <= 0)
+                        {
+                            PublishDead();
+                        }
                         break;
                     case "rigth back colliler":
                         stats.health[3] -= damage;
+                        if (stats.health[3] <= 0)
+                        {
+                            PublishDead();
+                        }
                         break;
                 }
                 carAudio.PlayCrashSound();
@@ -361,7 +381,15 @@ public class CarsMovement : MonoBehaviour
             }
         }
 
-       
+
+    }
+    public void PublishDead()
+    {
+         EventBus.Publish(new PlayerDamagedEvent
+                        {
+                            DamageAmount = damage,
+                            CurrentHealth = damage
+                        });
     }
     IEnumerator hitCoolDown()
     {

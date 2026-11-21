@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 using UnityEngine.InputSystem;
 
 namespace CarsTrainer.TrafficRacer
@@ -16,7 +17,13 @@ namespace CarsTrainer.TrafficRacer
         double travelledOrigin;
         public bool isZigzag;
 
-        void Start() => RestartRun();
+        void Start() => StartCoroutine(waitStart());
+        IEnumerator waitStart()
+        {
+            yield return new WaitForSeconds(0.1f);
+            RestartRun();
+        }
+
         void Update()
         {
             if (!IsRunning && Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame) RestartRun();
@@ -31,7 +38,23 @@ namespace CarsTrainer.TrafficRacer
             road.Shift(shift);
             Physics.SyncTransforms();
         }
-        public void EndRun()
+         public struct PlayerDamagedEvent
+    {
+        public int DamageAmount;
+        public int CurrentHealth;
+    }
+        private void OnEnable()
+{
+    EventBus.Subscribe<PlayerDamagedEvent>(EndRun);
+}
+
+private void OnDisable()
+{
+    // Obje kapandığında veya yok olduğunda abonelikten mutlaka çıkılmalı!
+    EventBus.Unsubscribe<PlayerDamagedEvent>(EndRun);
+}
+
+        public void EndRun(PlayerDamagedEvent e)
         {
             if (!IsRunning) return;
             IsRunning = false;
@@ -40,6 +63,7 @@ namespace CarsTrainer.TrafficRacer
         }
         public void WonRun()
         {
+            Debug.Log("ğylğpığ");
             if (!IsRunning) return;
             IsRunning = false;
             player.StopVehicle();

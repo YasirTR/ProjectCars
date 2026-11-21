@@ -491,6 +491,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b0f3c0bf96d518708c602fd69dc0edb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  saveFilePath: 
 --- !u!114 &73114996
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3676,7 +3677,18 @@ MonoBehaviour:
   time: 0
   losePanel: {fileID: 2011994807}
   winPanel: {fileID: 2011994807}
+  OtherObj: {fileID: 0}
   TimeT: {fileID: 130301835}
+  place: 0
+  Turn: 0
+  numberOfRAcer: 0
+  th: 0
+  isOneTurn: 0
+  isTime: 0
+  zig: {fileID: 0}
+  stats: {fileID: 0}
+  lose: {fileID: 0}
+  win: {fileID: 0}
 --- !u!65 &927641503
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6928,7 +6940,7 @@ PrefabInstance:
     - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: gripPot
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 11400000, guid: 2af6e65df714bbf8081a31e794e32608, type: 2}
     - target: {fileID: 4917544447633387324, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: health1
       value: 100
@@ -6989,6 +7001,10 @@ PrefabInstance:
       propertyPath: carAudio
       value: 
       objectReference: {fileID: 73114997}
+    - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: carNumber
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: garageHud
       value: 

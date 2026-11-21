@@ -49,7 +49,8 @@ namespace CarsTrainer.TrafficRacer
             gameWonpanel.SetActive(show);
               int minPot = Mathf.Min((int)Mathf.Round((float)game.Distance / 1600f), 10);
             game.player.GetComponent<Stats>().AddPot("Torque", minPot);
-           
+            stats.gameObject.GetComponent<Save>().SaveCar(stats);
+               Debug.Log("ğylğpığ");
             if (show) finalDistanceLabelWin.SetText("Mesafe: {0:0} m", (float)game.Distance);
             
         }

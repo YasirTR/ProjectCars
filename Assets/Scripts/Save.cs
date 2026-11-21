@@ -50,7 +50,7 @@ public class Save : MonoBehaviour
         save.grip = stat.grip;
         save.turbo = stat.turbo;
         save.health = stat.health;
-       
+       Debug.Log(stat.maxSpeedPot.name);
 
         save.maxSpeedPot = stat.maxSpeedPot;
         save.torquePot = stat.torquePot;
@@ -78,8 +78,8 @@ public class Save : MonoBehaviour
             stat.grip = save.grip;
             stat.turbo = save.turbo;
             stat.health = save.health;
-           
 
+            Debug.Log(save.maxSpeedPot.name);
             stat.maxSpeedPot = save.maxSpeedPot;
             stat.torquePot = save.torquePot;
             stat.healthPot = save.healthPot;

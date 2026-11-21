@@ -18465,6 +18465,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1607225532}
     - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: carNumber
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: miniGameControls
       value: 1
       objectReference: {fileID: 0}
@@ -18539,7 +18543,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1607225520}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 122979a248aa1852fa2a02499b110ad9, type: 3}
   m_Name: 
