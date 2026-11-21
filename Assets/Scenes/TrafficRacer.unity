@@ -1655,9 +1655,33 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 1851821416171086970, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1886913934923798678, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_Layer
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2562706393320585063, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: car
+      value: 
+      objectReference: {fileID: 1607225530}
+    - target: {fileID: 3062196640336712439, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3062196640336712439, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: m_Color.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3062196640336712439, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: m_Color.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3062196640336712439, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3806619908413101647, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_IsActive
@@ -1701,7 +1725,7 @@ PrefabInstance:
       objectReference: {fileID: 1607225532}
     - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: gamepad
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: carNumber
@@ -1709,7 +1733,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: miniGameControls
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6670446867902285164, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_Layer
@@ -1719,9 +1743,73 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7059548093896671927, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7059548093896671927, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7059548093896671927, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7059548093896671927, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7059548093896671927, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7059548093896671927, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7133235834193860781, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8216390869147234260, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: isSteer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8216390869147234260, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: tiltSensitivity
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 8322684447626799546, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8717632780240091665, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8776014748451958907, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: car
+      value: 
+      objectReference: {fileID: 1607225530}
+    - target: {fileID: 8776014748451958907, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: isTurnig
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8776014748451958907, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 2098784190}
+    - target: {fileID: 8776014748451958907, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: rectTransform
+      value: 
+      objectReference: {fileID: 1975540752}
+    - target: {fileID: 8961331314199236243, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9011215111052818089, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9204359860732290185, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2117,6 +2205,11 @@ MonoBehaviour:
   stat: {fileID: 1607225531}
   number: 0
   damage: 0
+--- !u!224 &1975540752 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 7059548093896671927, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+  m_PrefabInstance: {fileID: 1607225519}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2098784187
 GameObject:
   m_ObjectHideFlags: 0

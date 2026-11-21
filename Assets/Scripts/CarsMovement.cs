@@ -145,9 +145,12 @@ public class CarsMovement : MonoBehaviour
 
     public void SetDriveInput(float throttle, float steering, float braking)
     {
-        accelerator = Mathf.Clamp01(throttle);
-        steer = Mathf.Clamp(steering, -1, 1);
-        brake = Mathf.Clamp01(braking);
+        if (throttle != 0) { accelerator = Mathf.Clamp01(throttle); }
+
+        if (steering != 0) { steer = Mathf.Clamp(steering, -1, 1); }
+
+        if (braking != 0) { brake = Mathf.Clamp01(braking); }
+        Debug.Log("a" + steering + "b" + steer);
     }
     public void UpdateSpeed(int speed)
     {
