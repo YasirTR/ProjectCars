@@ -74,6 +74,7 @@ public class CarsMovement : MonoBehaviour
 
     void Start()
     {
+        save = GameManager.Instance.gameObject.GetComponent<Save>();
         GameManager.Instance.car = GetComponent<CarsMovement>();
         stats = save.Loadcar(stats);
         Time.timeScale = 1;
@@ -150,6 +151,9 @@ public class CarsMovement : MonoBehaviour
     public void SetDriveInput(float throttle, float steering, float braking)
     {
         usesExternalDriveInput = true;
+        if (throttle != 0) { accelerator = throttle; }
+        if (steering != 0) { steer = steering; }
+        if(braking!=0){ brake = braking; }
         targetAccelerator = Mathf.Clamp01(throttle);
         targetSteer = Mathf.Clamp(steering, -1, 1);
         targetBrake = Mathf.Clamp01(braking);

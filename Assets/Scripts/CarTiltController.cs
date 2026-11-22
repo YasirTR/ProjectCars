@@ -63,16 +63,8 @@ public class CarTiltController : MonoBehaviour
             float moveAmount = -tiltInput * tiltSensitivity * Time.fixedDeltaTime;
 
 
-            if (moveAmount > 0)
-            {
-
-                car.SetDriveInput(moveAmount, 0, 0);
-            }
-            else
-            {
-                car.SetDriveInput(-1, 0, Mathf.Abs(moveAmount));
-            }
-
+            
+            car.SetDriveInput(moveAmount, 0, moveAmount > 0 ? 0 : Mathf.Abs(moveAmount));
         }
        
     }
