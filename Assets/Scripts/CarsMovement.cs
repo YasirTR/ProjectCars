@@ -8,11 +8,6 @@ using UnityEngine.SceneManagement;
 
 public class CarsMovement : MonoBehaviour
 {
-    public struct PlayerDamagedEvent
-    {
-        public int DamageAmount;
-        public int CurrentHealth;
-    }
     [Header("Wheels")]
     public WheelCollider frontLeft;
     public WheelCollider frontRight;
@@ -29,6 +24,10 @@ public class CarsMovement : MonoBehaviour
     public float maxSpeed;
     public float brakeTorque = 3000f;
     public float maxSteerAngle = 30f;
+    public float steeringSpeed = 2f, unSteeringSpeed = 3f, gasPedalSpeed = 1f, brakePedalSpeed = 1f, handBrakeSpeed = 10f;
+    // Targets belong to the active input source. The values below them are the
+    // smoothed values that are actually applied to the WheelColliders.
+    float targetAccelerator, targetSteer, targetBrake, targetHandBrake;
     float accelerator, steer, brake, handBrake;
     public int carNumber;
 
@@ -42,6 +41,9 @@ public class CarsMovement : MonoBehaviour
     public Save save;
     public bool gamepad;
     public bool miniGameControls;
+    private int steerInput;
+    private bool pressedGas, pressedBrake, pressedHandbrake;
+    private bool usesExternalDriveInput;
 
     public CarHud hud;
     public int damage;
@@ -79,36 +81,36 @@ public class CarsMovement : MonoBehaviour
     #region Buttons
     public void RightButton()
     {
-        steer = 1;
+        steerInput = 1;
     }
     public void steerReset()
     {
-        steer = 0;
+        steerInput = 0;
     }
     public void LeftButton()
     {
-        steer = -1;
+        steerInput = -1;
     }
     public void acceleratorReset()
     {
-        accelerator = 0;
-        brake = 0;
-        handBrake = 0;
+        pressedGas = false;
+        pressedBrake = false;
+        pressedHandbrake = false;
 
     }
     public void ForwardButton()
     {
-        accelerator = 1;
+        pressedGas = true;
         Debug.Log("forward");
     }
     public void BrakeButton()
     {
-        brake = 1;
+        pressedBrake = true;
     }
 
     public void HanBrakeButton()
     {
-        handBrake = 1;
+        pressedHandbrake = true;
     }
 
 
@@ -124,12 +126,13 @@ public class CarsMovement : MonoBehaviour
 
     private void OnEnable()
     {
-      
+        stats.setStats();
         if (carAudio != null) carAudio.SetEngineRunning(true);
         GameManager.Instance.car = this.GetComponent<CarsMovement>();
         throttleAction.action.Enable();
         steerAction.action.Enable();
         brakeAction.action.Enable();
+        handBrakeAction.action.Enable();
         stats.setStats();
     }
 
@@ -139,18 +142,18 @@ public class CarsMovement : MonoBehaviour
         throttleAction.action.Disable();
         steerAction.action.Disable();
         brakeAction.action.Disable();
+        handBrakeAction.action.Disable();
     }
 
     #endregion
 
     public void SetDriveInput(float throttle, float steering, float braking)
     {
-        if (throttle != 0) { accelerator = Mathf.Clamp01(throttle); }
-
-        if (steering != 0) { steer = Mathf.Clamp(steering, -1, 1); }
-
-        if (braking != 0) { brake = Mathf.Clamp01(braking); }
-        Debug.Log("a" + steering + "b" + steer);
+        usesExternalDriveInput = true;
+        targetAccelerator = Mathf.Clamp01(throttle);
+        targetSteer = Mathf.Clamp(steering, -1, 1);
+        targetBrake = Mathf.Clamp01(braking);
+        targetHandBrake = 0;
     }
     public void UpdateSpeed(int speed)
     {
@@ -161,20 +164,20 @@ public class CarsMovement : MonoBehaviour
     float travelledOrigin;
     public void ClearDriveInput()
     {
-        accelerator = steer = brake = 0;
+        usesExternalDriveInput = false;
+        pressedGas = pressedBrake = pressedHandbrake = false;
+        steerInput = 0;
+        targetAccelerator = targetSteer = targetBrake = targetHandBrake = 0;
+        accelerator = steer = brake = handBrake = 0;
         foreach (var wheel in new[] { frontLeft, frontRight, rearLeft, rearRight })
             if (wheel != null) { wheel.motorTorque = 0; wheel.brakeTorque = 0; wheel.steerAngle = 0; }
     }
 
     private void FixedUpdate()
     {
-        if (gamepad)
-        {
-            accelerator = throttleAction.action.ReadValue<float>();
-            steer = steerAction.action.ReadValue<float>();
-            brake = brakeAction.action.ReadValue<float>();
-            handBrake = handBrakeAction.action.ReadValue<float>();
-        }
+        ReadInputTargets();
+        SmoothInput();
+
         if (miniGameControls)
         {
             if (200 <= Mathf.Abs(travelledOrigin - transform.position.z))
@@ -183,7 +186,6 @@ public class CarsMovement : MonoBehaviour
                 UpdateSpeed(3);
 
             }
-             if (brake <= 0) accelerator = 0.5f ;
             motorTorque = Mathf.Max(0, stats.torque);
            
             maxSpeed = Mathf.Max(0, stats.maxSpeed);
@@ -273,6 +275,46 @@ public class CarsMovement : MonoBehaviour
         }
     }
 
+    void ReadInputTargets()
+    {
+        if (gamepad)
+        {
+            targetAccelerator = Mathf.Clamp01(throttleAction.action.ReadValue<float>());
+            targetSteer = Mathf.Clamp(steerAction.action.ReadValue<float>(), -1, 1);
+            targetBrake = Mathf.Clamp01(brakeAction.action.ReadValue<float>());
+            targetHandBrake = Mathf.Clamp01(handBrakeAction.action.ReadValue<float>());
+            return;
+        }
+
+        if (usesExternalDriveInput)
+        {
+            return;
+        }
+
+        targetSteer = steerInput;
+        targetAccelerator = pressedGas ? 1f : 0f;
+        targetBrake = pressedBrake ? 1f : 0f;
+        targetHandBrake = pressedHandbrake ? 1f : 0f;
+
+        // This mode supplies automatic throttle, but still allows the mobile
+        // brake button to override it.
+        if (miniGameControls && targetBrake <= 0f)
+        {
+            targetAccelerator = 0.5f;
+        }
+    }
+
+    void SmoothInput()
+    {
+        float steerRate = Mathf.Approximately(targetSteer, 0f) ? unSteeringSpeed : steeringSpeed;
+
+        steer = Mathf.Lerp(steer, targetSteer, steerRate * Time.fixedDeltaTime);
+        accelerator = Mathf.MoveTowards(accelerator, targetAccelerator, 
+            (targetAccelerator > accelerator ? gasPedalSpeed : gasPedalSpeed * 5f) * Time.fixedDeltaTime);
+        brake = Mathf.MoveTowards(brake, targetBrake, (targetBrake > brake ? brakePedalSpeed : brakePedalSpeed * 5f) * Time.fixedDeltaTime);
+        handBrake = Mathf.MoveTowards(handBrake, targetHandBrake, handBrakeSpeed * Time.fixedDeltaTime);
+    }
+
     void UpdateHandbrake(float handBrake, float stopping)
     {
         float handbrakeAmount = Mathf.Clamp01(handBrake);
@@ -338,7 +380,7 @@ public class CarsMovement : MonoBehaviour
     }
     void OnCollisionEnter(Collision collision)
     {
-
+        
         if (!isHit)
         {
             Collider myCollider = collision.contacts[0].thisCollider;
@@ -346,36 +388,21 @@ public class CarsMovement : MonoBehaviour
             {
                 isHit = true;
                 carAudio.PlayCrashSound();
-
+                
                 switch (myCollider.name)
                 {
                     case "rigth front colliler":
                         stats.health[0] -= damage;
-                        if (stats.health[0] <= 0)
-                        {
-                            PublishDead();
-                        }
+
                         break;
                     case "Left front colliler":
                         stats.health[1] -= damage;
-                        if (stats.health[1] <= 0)
-                        {
-                            PublishDead();
-                        }
                         break;
                     case "left back colliler":
                         stats.health[2] -= damage;
-                        if (stats.health[2] <= 0)
-                        {
-                            PublishDead();
-                        }
                         break;
                     case "rigth back colliler":
                         stats.health[3] -= damage;
-                        if (stats.health[3] <= 0)
-                        {
-                            PublishDead();
-                        }
                         break;
                 }
                 carAudio.PlayCrashSound();
@@ -384,15 +411,7 @@ public class CarsMovement : MonoBehaviour
             }
         }
 
-
-    }
-    public void PublishDead()
-    {
-         EventBus.Publish(new PlayerDamagedEvent
-                        {
-                            DamageAmount = damage,
-                            CurrentHealth = damage
-                        });
+       
     }
     IEnumerator hitCoolDown()
     {
