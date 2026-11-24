@@ -705,7 +705,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   saveFilePath: 
-  contiune: {fileID: 0}
+  contiune: {fileID: 1654034914}
 --- !u!114 &73114996
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -713,7 +713,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 73114992}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 699c8b26dc39903d4bb48770db882fd6, type: 3}
   m_Name: 
@@ -5794,6 +5794,7 @@ MonoBehaviour:
   stats: {fileID: 0}
   lose: {fileID: 0}
   win: {fileID: 0}
+  adsManager: {fileID: 0}
 --- !u!65 &927641503
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8261,6 +8262,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1214676690727087011, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1851821416171086970, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2552603365009578493, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: offset.x
       value: 0
@@ -8309,10 +8318,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 5225237112707731453, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: race
+      value: 
+      objectReference: {fileID: 927641502}
     - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: save
       value: 
       objectReference: {fileID: 73114995}
+    - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: garagePanel
+      value: 
+      objectReference: {fileID: 72225275}
+    - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: marketPanel
+      value: 
+      objectReference: {fileID: 524590417}
     - target: {fileID: 7058281145229763197, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: offset.x
       value: 200
@@ -8343,6 +8368,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8806764674707056521, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: sensibility
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8961331314199236243, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9129548046129948991, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
@@ -9872,6 +9901,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1618483767}
   m_CullTransparentMesh: 1
+--- !u!114 &1654034914 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2203784322873695506, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+  m_PrefabInstance: {fileID: 1337034318}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 623da972fdc5a54f1966c6890c85e603, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1668856348
 GameObject:
   m_ObjectHideFlags: 0

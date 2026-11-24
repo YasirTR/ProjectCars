@@ -42,7 +42,7 @@ public class CarsMovement : MonoBehaviour
     public bool gamepad;
     public bool miniGameControls;
     private int steerInput;
-    private bool pressedGas, pressedBrake, pressedHandbrake;
+    public bool pressedGas, pressedBrake, pressedHandbrake;
     private bool usesExternalDriveInput;
 
     public CarHud hud;
@@ -57,7 +57,7 @@ public class CarsMovement : MonoBehaviour
     void Awake()
     {
         rb = gameObject.GetComponent<Rigidbody>();
-        stats = save.Loadcar(stats);
+        
       
         if (SceneManager.GetActiveScene().name == "SampleScene")
         {
@@ -78,7 +78,7 @@ public class CarsMovement : MonoBehaviour
     void Start()
     {
         GameManager.Instance.car = GetComponent<CarsMovement>();
-        
+        stats = save.Loadcar(stats);
         Time.timeScale = 1;
     }
     #region Buttons
@@ -152,13 +152,14 @@ public class CarsMovement : MonoBehaviour
     public void SetDriveInput(float throttle, float steering, float braking)
     {
         usesExternalDriveInput = true;
-        if (throttle != 0) { accelerator = throttle; }
-        if (steering != 0) { steer = steering; }
-        if(braking!=0){ brake = braking; }
-        targetAccelerator = Mathf.Clamp01(throttle);
-        targetSteer = Mathf.Clamp(steering, -1, 1);
-        targetBrake = Mathf.Clamp01(braking);
-        targetHandBrake = 0;
+        if (throttle != 0) { accelerator = throttle; targetAccelerator = 0; }
+        if (steering != 0) { steer = steering;  targetSteer = 0; }
+        if (braking != 0) { brake = braking; targetBrake = 0; }
+        Debug.Log("Acc" + accelerator + "Steer" + steer + "braking" + brake);
+        Debug.Log("Acc2" + targetAccelerator + "Steer2" + targetSteer + "braking2" + targetBrake);
+
+       
+        targetHandBrake = pressedHandbrake ? 1f : 0f;
     }
     public void UpdateSpeed(int speed)
     {
@@ -258,6 +259,7 @@ public class CarsMovement : MonoBehaviour
 
     private void Update()
     {
+        
         stats.Gas += Time.deltaTime / 60;
         frontLeft.GetWorldPose(out Vector3 fLPos, out Quaternion fLRot);
         frontRight.GetWorldPose(out Vector3 fRPos, out Quaternion fRRot);
@@ -289,18 +291,14 @@ public class CarsMovement : MonoBehaviour
             return;
         }
 
-        if (usesExternalDriveInput)
-        {
-            return;
-        }
+        
 
         targetSteer = steerInput;
         targetAccelerator = pressedGas ? 1f : 0f;
         targetBrake = pressedBrake ? 1f : 0f;
         targetHandBrake = pressedHandbrake ? 1f : 0f;
 
-        // This mode supplies automatic throttle, but still allows the mobile
-        // brake button to override it.
+        
         if (miniGameControls && targetBrake <= 0f)
         {
             targetAccelerator = 0.5f;
@@ -310,11 +308,30 @@ public class CarsMovement : MonoBehaviour
     void SmoothInput()
     {
         float steerRate = Mathf.Approximately(targetSteer, 0f) ? unSteeringSpeed : steeringSpeed;
-
-        steer = Mathf.Lerp(steer, targetSteer, steerRate * Time.fixedDeltaTime);
-        accelerator = Mathf.MoveTowards(accelerator, targetAccelerator, 
-            (targetAccelerator > accelerator ? gasPedalSpeed : gasPedalSpeed * 5f) * Time.fixedDeltaTime);
-        brake = Mathf.MoveTowards(brake, targetBrake, (targetBrake > brake ? brakePedalSpeed : brakePedalSpeed * 5f) * Time.fixedDeltaTime);
+        if (targetSteer != 0)
+        {
+            steer = Mathf.Lerp(steer, targetSteer, steerRate * Time.fixedDeltaTime);
+        }
+       
+        if (pressedGas)
+        {
+            accelerator = Mathf.MoveTowards(accelerator, targetAccelerator,
+           (targetAccelerator > accelerator ? gasPedalSpeed : gasPedalSpeed * 5f) * Time.fixedDeltaTime);
+        }
+        else
+        {
+           accelerator = Mathf.MoveTowards(accelerator, 0,
+           (0 > accelerator ? gasPedalSpeed : gasPedalSpeed * 5f) * Time.fixedDeltaTime);
+        }
+        if (pressedBrake)
+        {
+            brake = Mathf.MoveTowards(brake, targetBrake, (targetBrake > brake ? brakePedalSpeed : brakePedalSpeed * 5f) * Time.fixedDeltaTime);
+        }
+        else
+        {
+            brake = Mathf.MoveTowards(brake, 0, (0 > brake ? brakePedalSpeed : brakePedalSpeed * 5f) * Time.fixedDeltaTime);
+        }
+        
         handBrake = Mathf.MoveTowards(handBrake, targetHandBrake, handBrakeSpeed * Time.fixedDeltaTime);
     }
 
