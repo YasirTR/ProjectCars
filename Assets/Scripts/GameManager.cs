@@ -30,13 +30,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void WatchAd()
-    {
-        AdsManager.Instance.ShowRewarded(() =>
-        {
-            ChechGold(-50);
-        });
-    }
+   
 
    
 

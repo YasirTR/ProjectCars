@@ -463,7 +463,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Gold: 0
-  car: {fileID: 0}
+  car: {fileID: 1073800277}
 --- !u!4 &73114994
 Transform:
   m_ObjectHideFlags: 0
@@ -492,6 +492,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   saveFilePath: 
+  contiune: {fileID: 1889020475}
 --- !u!114 &73114996
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -499,7 +500,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 73114992}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 699c8b26dc39903d4bb48770db882fd6, type: 3}
   m_Name: 
@@ -1011,17 +1012,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 115669093}
   m_CullTransparentMesh: 1
---- !u!114 &130301835 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1159655021451286760, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
-  m_PrefabInstance: {fileID: 3244969333897713824}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &183412245 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7332798433905317108, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
@@ -1654,6 +1644,12 @@ MonoBehaviour:
   offset: {x: 0, y: 3.5, z: -7}
   positionSmooth: 8
   rotationSmooth: 6
+  horizontalDragSensitivity: 0.2
+  verticalDragSensitivity: 0.12
+  minPitch: -20
+  maxPitch: 35
+  recenterDelay: 0.75
+  recenterSpeed: 5
   cam: {fileID: 330585545}
   minFOV: 60
   maxFOV: 75
@@ -3641,143 +3637,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 922234785}
   m_CullTransparentMesh: 1
---- !u!1 &927641501
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 927641506}
-  - component: {fileID: 927641505}
-  - component: {fileID: 927641504}
-  - component: {fileID: 927641503}
-  - component: {fileID: 927641502}
-  m_Layer: 0
-  m_Name: Finiish  line
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!114 &927641502
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 927641501}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 027b76386453e3b34862a63cd55944e5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxTime: 100
-  time: 0
-  losePanel: {fileID: 2011994807}
-  winPanel: {fileID: 2011994807}
-  OtherObj: {fileID: 0}
-  TimeT: {fileID: 130301835}
-  place: 0
-  Turn: 0
-  numberOfRAcer: 0
-  th: 0
-  isOneTurn: 0
-  isTime: 0
-  zig: {fileID: 0}
-  stats: {fileID: 0}
-  lose: {fileID: 0}
-  win: {fileID: 0}
---- !u!65 &927641503
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 927641501}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!23 &927641504
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 927641501}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: f84f53bde20d9b14cb1ae3b4cea089ca, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &927641505
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 927641501}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!4 &927641506
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 927641501}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -1.01, z: 33.6}
-  m_LocalScale: {x: 15, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &954703045
 GameObject:
   m_ObjectHideFlags: 0
@@ -5251,6 +5110,16 @@ MonoBehaviour:
   - {fileID: 4183505243483004919, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
   - {fileID: 4183505243483004919, guid: d673b2fcf502110d5a87acc562253e8f, type: 3}
   carPanel: {fileID: 724834130}
+  mainCamera: {fileID: 0}
+  garageCamera: {fileID: 0}
+  standPos: {fileID: 0}
+  speedText: {fileID: 0}
+  turboText: {fileID: 0}
+  healthText: {fileID: 0}
+  gripText: {fileID: 0}
+  torqueText: {fileID: 0}
+  gasText: {fileID: 0}
+  healthT: []
 --- !u!1 &1517147033
 GameObject:
   m_ObjectHideFlags: 0
@@ -6212,6 +6081,17 @@ Rigidbody:
   m_CorrespondingSourceObject: {fileID: 7645191592748654472, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
   m_PrefabInstance: {fileID: 3244969333897713824}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1889020475 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2203784322873695506, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+  m_PrefabInstance: {fileID: 3244969333897713824}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 623da972fdc5a54f1966c6890c85e603, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1909227313
 GameObject:
   m_ObjectHideFlags: 0
@@ -6825,6 +6705,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CarGarage
       objectReference: {fileID: 0}
+    - target: {fileID: 5988016470416933019, guid: 4848a0adf5da914299d2a2a142c3f327, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7032080115516733989, guid: 4848a0adf5da914299d2a2a142c3f327, type: 3}
       propertyPath: m_LocalPosition.x
       value: 27.9
@@ -6888,6 +6772,18 @@ PrefabInstance:
     - target: {fileID: 2641201770860270653, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_Name
       value: right back
+      objectReference: {fileID: 0}
+    - target: {fileID: 2755676064971061617, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: m_Color.b
+      value: 0.5566038
+      objectReference: {fileID: 0}
+    - target: {fileID: 2755676064971061617, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: m_Color.g
+      value: 0.5566038
+      objectReference: {fileID: 0}
+    - target: {fileID: 2755676064971061617, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: m_Color.r
+      value: 0.5566038
       objectReference: {fileID: 0}
     - target: {fileID: 3294127716096190628, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_Name
@@ -7092,13 +6988,174 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8709818329177950399, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3244969333897713832}
+    - targetCorrespondingSourceObject: {fileID: 6526414216391693098, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3244969333897713831}
   m_SourcePrefab: {fileID: 100100000, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
 --- !u!1 &3244969333897713825 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3370992098672861166, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
   m_PrefabInstance: {fileID: 3244969333897713824}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &3244969333897713826 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6526414216391693098, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+  m_PrefabInstance: {fileID: 3244969333897713824}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3244969333897713827 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2755676064971061617, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+  m_PrefabInstance: {fileID: 3244969333897713824}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3244969333897713826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1 &3244969333897713828 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8709818329177950399, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+  m_PrefabInstance: {fileID: 3244969333897713824}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3244969333897713829 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7184398402417522000, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+  m_PrefabInstance: {fileID: 3244969333897713824}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3244969333897713828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &3244969333897713830 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4066918883329610373, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+  m_PrefabInstance: {fileID: 3244969333897713824}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dd1ea659101bf75b8825316934bb4bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &3244969333897713831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3244969333897713826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 3244969333897713827}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3244969333897713830}
+        m_TargetAssemblyTypeName: CarHud, CarsTrainer.Vehicles
+        m_MethodName: Ads
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 1
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &3244969333897713832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3244969333897713828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 3244969333897713829}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3244969333897713830}
+        m_TargetAssemblyTypeName: CarHud, CarsTrainer.Vehicles
+        m_MethodName: Ads
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1001 &3907025762384598464
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7237,7 +7294,6 @@ SceneRoots:
   - {fileID: 73114994}
   - {fileID: 733716543}
   - {fileID: 438184414}
-  - {fileID: 927641506}
   - {fileID: 330585546}
   - {fileID: 6038027570025583831}
   - {fileID: 1075656259004849561}

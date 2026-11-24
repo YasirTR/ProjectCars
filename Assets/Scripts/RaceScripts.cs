@@ -3,21 +3,31 @@ using TMPro;
 public class RaceScripts : MonoBehaviour
 {
     public float maxTime, time;
-    public GameObject losePanel, winPanel,OtherObj;
+    public GameObject losePanel, winPanel, OtherObj;
     public TextMeshProUGUI TimeT;
-    public  int place,Turn,numberOfRAcer,th;
-    public bool isOneTurn,isTime;
+    public int place, Turn, numberOfRAcer, th;
+    public bool isOneTurn, isTime;
     public Zigzag zig;
     public Stats stats;
-    public LoseWinScripts lose,win;
+    public LoseWinScripts lose, win;
+    public AdsManager adsManager;
+
     void Start()
     {
         int a = place;
         place = numberOfRAcer * Turn;
         place += a;
-        if(!isTime)
+        if (!isTime)
         {
             TimeT.transform.parent.gameObject.SetActive(false);
+        }
+        for (int i = 0; i < stats.health.Length; i++)
+        {
+            if(stats.health[i]<=1)
+            {
+                StopForHealth();
+                break;
+            }
         }
     }
 
@@ -38,9 +48,18 @@ public class RaceScripts : MonoBehaviour
             }
 
         }
-       
-       
+
+
     }
+
+    public void StopForHealth()
+    {
+        losePanel.SetActive(true);
+        lose.placeText.text = "Your car's health is dangerously low for contuine race";
+        Time.timeScale = 0.1f;
+        isHealthLow = true;
+    }
+    bool isHealthLow;
     void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player") || other.CompareTag("Collider"))
@@ -78,6 +97,8 @@ public class RaceScripts : MonoBehaviour
                             a = 1;
                         }
                         stats.AddPot("Speed", a);
+                        GameManager.Instance.Gold += a * 10;
+
                         GetComponent<BoxCollider>().enabled = false;
                         win.placeText.text = "Your place:" + (numberOfRAcer - place) + "th \n +1 Max Speed";
                     }
@@ -111,20 +132,21 @@ public class RaceScripts : MonoBehaviour
                             {
                                 a = 2;
                             }
-                            else if(b==0)
+                            else if (b == 0)
                             {
                                 a = 3;
                             }
-                           
+                            GameManager.Instance.Gold += a * 10;
+
                             zig.addPoint(a);
                             GetComponent<BoxCollider>().enabled = false;
                             win.placeText.text = "+1 Grip";
                         }
                         else
                         {
-                             int a = 0;
+                            int a = 0;
                             int b = place - th;
-                            if (b == 2) 
+                            if (b == 2)
                             {
                                 a = 1;
                             }
@@ -132,11 +154,12 @@ public class RaceScripts : MonoBehaviour
                             {
                                 a = 2;
                             }
-                            else if(b==0)
+                            else if (b == 0)
                             {
                                 a = 3;
                             }
                             stats.AddPot("MaxSpeed", a);
+                            GameManager.Instance.Gold += a * 10;
                             GetComponent<BoxCollider>().enabled = false;
                             win.placeText.text = "Your place:" + (numberOfRAcer - place) + "th\n +1 Max Speed";
 
@@ -152,15 +175,45 @@ public class RaceScripts : MonoBehaviour
                 }
 
             }
-            
-           stats.save();
+
+            stats.save();
         }
-        if(other.CompareTag("oppement"))
+        if (other.CompareTag("oppement"))
         {
             place--;
         }
     }
 
-   
+    public void AddTime()
+    {
+        Time.timeScale = 1;
+        maxTime += 60;
+        losePanel.SetActive(false);
+    }
+
+ public void watchAds()
+    {
+        if (adsManager == null)
+        {
+            adsManager = GameManager.Instance.GetComponent<AdsManager>();
+
+        }
+        if (adsManager == null) return;
+        if (isTime && time>= maxTime)
+        {
+            adsManager.ShowRewarded(AddTime);
+
+        }
+        else if(isHealthLow)
+        {
+            adsManager.ShowRewarded(addHealth);
+        }
+        
+
+    }
+    public void addHealth()
+    {
+        stats.addHealth(25);
+    }
 
 }

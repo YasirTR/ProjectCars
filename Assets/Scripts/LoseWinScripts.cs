@@ -12,13 +12,7 @@ public class LoseWinScripts : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
-    {
-
-    }
-    void OnEnable()
-    {
-    }
+    
     public void PlayAgain(int amount)
     {
         if(stat.Gas>=amount)
@@ -31,4 +25,8 @@ public class LoseWinScripts : MonoBehaviour
     {
         SceneManager.LoadScene(0);
     }
+
+   
+
+    
 }

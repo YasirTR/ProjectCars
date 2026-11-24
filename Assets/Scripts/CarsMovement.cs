@@ -50,12 +50,14 @@ public class CarsMovement : MonoBehaviour
 
     [Header("Panels")]
     public GameObject garageHud;
-    public GameObject raceHud, marketPanel,everyWherePanel, garagePanel;
+    public GameObject raceHud, marketPanel, everyWherePanel, garagePanel;
+
+    public RaceScripts race;
 
     void Awake()
     {
         rb = gameObject.GetComponent<Rigidbody>();
-        stats = gameObject.GetComponent<Stats>();
+        stats = save.Loadcar(stats);
       
         if (SceneManager.GetActiveScene().name == "SampleScene")
         {
@@ -70,13 +72,13 @@ public class CarsMovement : MonoBehaviour
 
         if (carAudio == null) carAudio = GetComponent<CarAudio>();
         if (carAudio != null) carAudio.SetEngineRunning(isActiveAndEnabled);
+        
     }
 
     void Start()
     {
-        save = GameManager.Instance.gameObject.GetComponent<Save>();
         GameManager.Instance.car = GetComponent<CarsMovement>();
-        stats = save.Loadcar(stats);
+        
         Time.timeScale = 1;
     }
     #region Buttons
@@ -102,7 +104,6 @@ public class CarsMovement : MonoBehaviour
     public void ForwardButton()
     {
         pressedGas = true;
-        Debug.Log("forward");
     }
     public void BrakeButton()
     {
@@ -163,7 +164,6 @@ public class CarsMovement : MonoBehaviour
     {
         stats.maxSpeed += speed;
         stats.torque += 10 * speed;
-        Debug.Log("jhasbvdjhasdbj");
     }
     float travelledOrigin;
     public void ClearDriveInput()
@@ -236,7 +236,6 @@ public class CarsMovement : MonoBehaviour
                 else if (speedKmh < maxSpeed * 0.4f)
                     torque = -brake * motorTorque;
             }
-
             rearLeft.motorTorque = rearRight.motorTorque = torque;
 
             float angle = steer * maxSteerAngle /
@@ -259,7 +258,7 @@ public class CarsMovement : MonoBehaviour
 
     private void Update()
     {
-       
+        stats.Gas += Time.deltaTime / 60;
         frontLeft.GetWorldPose(out Vector3 fLPos, out Quaternion fLRot);
         frontRight.GetWorldPose(out Vector3 fRPos, out Quaternion fRRot);
         rearLeft.GetWorldPose(out Vector3 rLPos, out Quaternion rLRot);
@@ -397,16 +396,31 @@ public class CarsMovement : MonoBehaviour
                 {
                     case "rigth front colliler":
                         stats.health[0] -= damage;
-
+                        if(stats.health[0]<=0)
+                        {
+                            race.StopForHealth();
+                        }
                         break;
                     case "Left front colliler":
                         stats.health[1] -= damage;
+                         if(stats.health[1]<=0)
+                        {
+                            race.StopForHealth();
+                        }
                         break;
                     case "left back colliler":
                         stats.health[2] -= damage;
+                         if(stats.health[2]<=0)
+                        {
+                            race.StopForHealth();
+                        }
                         break;
                     case "rigth back colliler":
                         stats.health[3] -= damage;
+                         if(stats.health[3]<=0)
+                        {
+                            race.StopForHealth();
+                        }
                         break;
                 }
                 carAudio.PlayCrashSound();
@@ -422,7 +436,7 @@ public class CarsMovement : MonoBehaviour
         yield return new WaitForSeconds(1);
         isHit = false;
     }
-    bool atGarage;
+    public bool atGarage;
     void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Race"))
@@ -439,7 +453,7 @@ public class CarsMovement : MonoBehaviour
             }
             if (other.gameObject.name == "CircularTrack")
             {
-                if (stats.Gas >= 10)
+                if (stats.Gas >= 1)
                 {
 
                     stats.Gas -= 1;
@@ -482,7 +496,7 @@ public class CarsMovement : MonoBehaviour
         {
 
             atGarage = true;
-            StartCoroutine(Repair());
+            StartCoroutine(Repair(other.GetComponent<CarChanger>()));
 
         }
         if (other.CompareTag("Market"))
@@ -500,6 +514,7 @@ public class CarsMovement : MonoBehaviour
         {
 
             atGarage = false;
+            StopAllCoroutines();
         }
 
 
@@ -512,7 +527,7 @@ public class CarsMovement : MonoBehaviour
         }
 
     }
-    IEnumerator Repair()
+    IEnumerator Repair(CarChanger car)
     {
         while (atGarage)
         {
@@ -522,12 +537,14 @@ public class CarsMovement : MonoBehaviour
                 if (stats.health[i] < stats.healthPot.pot)
                 {
                     stats.health[i] += 1;
-                    hud.UpdateGarageHud();
+
                 }
+                
             }
+            hud.UpdateGarageHud();
+            car.UpdateHealth(stats);
 
-
-            yield return new WaitForSeconds(1);
+            yield return new WaitForSeconds(60);
         }
 
 

@@ -257,7 +257,6 @@ public class AdsManager : MonoBehaviour
             {
                 if (this == null) return;
 
-                GameManager.Instance.ChechGold(-10);
 
                 onReward?.Invoke();
             });

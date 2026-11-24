@@ -1,14 +1,15 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class CarHud : MonoBehaviour
 {
-    public TextMeshProUGUI KmT, gasT;
+    public TextMeshProUGUI KmT, gasT,MoneyT;
     public Image GasImage;
     public Image[] healthImages;
     public Gradient gradient;
-
+    AdsManager adsManager;
     public Stats stat;
     void Start()
     {
@@ -38,12 +39,50 @@ public class CarHud : MonoBehaviour
 
     public void UpdateGarageHud()
     {
-        gasT.text = (50 +"/"+ stat.Gas).ToString();
+        gasT.text = 50 +"/"+ (int)stat.Gas;
         GasImage.fillAmount = Mathf.Clamp01(stat.Gas / 50);
-        
+        MoneyT.text = GameManager.Instance.Gold.ToString();
     }
     public void updateHud()
     {
-        
+
+    }
+
+    public void Ads(int ads)
+    {
+        if (adsManager == null)
+        {
+            adsManager = GameManager.Instance.GetComponent<AdsManager>();
+
+        }
+        if (adsManager == null) return;
+        switch (ads)
+        {
+            case 0:
+                adsManager.ShowRewarded(AddGas);
+
+                break;
+                
+                 case 1:
+                adsManager.ShowRewarded(AddGold);
+
+                break;
+            default:
+                break;
+        }
+       
+    }
+
+
+    public void AddGas()
+    {
+        stat.Gas += 15;
+        stat.Gas = Mathf.Clamp(stat.Gas,0, 50);
+        UpdateGarageHud();
+    }
+    public void AddGold()
+    {
+        GameManager.Instance.Gold += 25;
+        UpdateGarageHud();
     }
 }

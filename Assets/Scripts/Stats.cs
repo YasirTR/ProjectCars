@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Stats : MonoBehaviour
@@ -13,6 +14,22 @@ public class Stats : MonoBehaviour
         m.maxSteerAngle = Mathf.Min(gripPot.pot, grip);
         m.maxSpeed = Mathf.Min(maxSpeedPot.pot, maxSpeed);
         m.motorTorque = Mathf.Min(torquePot.pot, torque);
+        health[0] = MathF.Min(healthPot.pot, health[0]);
+        health[1] = MathF.Min(healthPot.pot, health[1]);
+        health[2] = MathF.Min(healthPot.pot, health[2]);
+        health[3] = MathF.Min(healthPot.pot, health[3]);
+    }
+    
+    public void addHealth(int amount)
+    {
+        for (int i = 0; i < health.Length; i++)
+        {
+            health[i] += amount;
+        }
+        health[0] = MathF.Min(healthPot.pot, health[0]);
+        health[1] = MathF.Min(healthPot.pot, health[1]);
+        health[2] = MathF.Min(healthPot.pot, health[2]);
+        health[3] = MathF.Min(healthPot.pot, health[3]);
 
     }
    public void save()
