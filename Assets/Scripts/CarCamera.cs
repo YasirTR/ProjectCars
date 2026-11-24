@@ -46,7 +46,11 @@ public class CarCamera : MonoBehaviour
 
     private void Start()
     {
-        SetTarget(GameObject.FindGameObjectWithTag("Player").transform);
+        if (target == null)
+        {
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            if (player != null) SetTarget(player.transform);
+        }
     }
 
     private void LateUpdate()
@@ -182,5 +186,16 @@ public class CarCamera : MonoBehaviour
         targetRb = newTarget != null
             ? newTarget.GetComponent<Rigidbody>()
             : null;
+    }
+
+    // Menünün geçiş hedefi, sürüş kamerasının Inspector ayarlarını kullanır.
+    public void GetDrivingPose(out Vector3 position, out Quaternion rotation, out float fieldOfView)
+    {
+        position = target != null ? target.position + target.rotation * offset : transform.position;
+        Vector3 direction = target != null
+            ? target.position + Vector3.up * 1.2f - position
+            : transform.forward;
+        rotation = Quaternion.LookRotation(direction, Vector3.up);
+        fieldOfView = minFOV;
     }
 }

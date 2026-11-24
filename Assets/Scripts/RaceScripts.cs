@@ -9,6 +9,9 @@ public class RaceScripts : MonoBehaviour
     public bool isOneTurn,isTime;
     public Zigzag zig;
     public Stats stats;
+    public RaceRanking ranking;
+    private int finishPosition;
+    private bool rankingFinishHandled;
     public LoseWinScripts lose,win;
     void Start()
     {
@@ -43,6 +46,17 @@ public class RaceScripts : MonoBehaviour
     }
     void OnTriggerEnter(Collider other)
     {
+        if (ranking != null)
+        {
+            int position = ranking.RegisterFinish(other.transform);
+            if (position == 0) return;
+            if (!other.CompareTag("Player") && !other.CompareTag("Collider")) return;
+            if (rankingFinishHandled) return;
+            rankingFinishHandled = true;
+            finishPosition = position;
+            numberOfRAcer = ranking.RacerCount;
+            place = numberOfRAcer - position;
+        }
         if (other.CompareTag("Player") || other.CompareTag("Collider"))
         {
 
@@ -79,7 +93,7 @@ public class RaceScripts : MonoBehaviour
                         }
                         stats.AddPot("Speed", a);
                         GetComponent<BoxCollider>().enabled = false;
-                        win.placeText.text = "Your place:" + (numberOfRAcer - place) + "th \n +1 Max Speed";
+                        win.placeText.text = "Your place:" + (ranking != null ? finishPosition + "/" + numberOfRAcer : (numberOfRAcer - place) + "th") + " \n +1 Max Speed";
                     }
                     Time.timeScale = 0.1f;
 
@@ -87,7 +101,7 @@ public class RaceScripts : MonoBehaviour
                 else
                 {
                     losePanel.SetActive(true);
-                    lose.placeText.text = "Your place:" + (numberOfRAcer - place) + "th";
+                    lose.placeText.text = "Your place:" + (ranking != null ? finishPosition + "/" + numberOfRAcer : (numberOfRAcer - place) + "th");
                     Time.timeScale = 0.1f;
                 }
             }
@@ -138,7 +152,7 @@ public class RaceScripts : MonoBehaviour
                             }
                             stats.AddPot("MaxSpeed", a);
                             GetComponent<BoxCollider>().enabled = false;
-                            win.placeText.text = "Your place:" + (numberOfRAcer - place) + "th\n +1 Max Speed";
+                            win.placeText.text = "Your place:" + (ranking != null ? finishPosition + "/" + numberOfRAcer : (numberOfRAcer - place) + "th") + "\n +1 Max Speed";
 
                         }
                         Time.timeScale = 0.1f;
@@ -146,7 +160,7 @@ public class RaceScripts : MonoBehaviour
                     else
                     {
                         losePanel.SetActive(true);
-                        lose.placeText.text = "Your place:" + (numberOfRAcer - place) + "th";
+                        lose.placeText.text = "Your place:" + (ranking != null ? finishPosition + "/" + numberOfRAcer : (numberOfRAcer - place) + "th");
                         Time.timeScale = 0.1f;
                     }
                 }

@@ -44,6 +44,13 @@ public class CarsMovement : MonoBehaviour
     private int steerInput;
     private bool pressedGas, pressedBrake, pressedHandbrake;
     private bool usesExternalDriveInput;
+    public bool DrivingLocked { get; private set; }
+
+    public void SetDrivingLocked(bool locked)
+    {
+        DrivingLocked = locked;
+        ClearDriveInput();
+    }
 
     public CarHud hud;
     public int damage;
@@ -179,6 +186,7 @@ public class CarsMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (DrivingLocked && !usesExternalDriveInput) return;
         ReadInputTargets();
         SmoothInput();
 
@@ -281,17 +289,15 @@ public class CarsMovement : MonoBehaviour
 
     void ReadInputTargets()
     {
+        // Garaj çıkışı gibi kontrollü sürüşler oyuncu girdisinden önceliklidir.
+        if (usesExternalDriveInput) return;
+
         if (gamepad)
         {
             targetAccelerator = Mathf.Clamp01(throttleAction.action.ReadValue<float>());
             targetSteer = Mathf.Clamp(steerAction.action.ReadValue<float>(), -1, 1);
             targetBrake = Mathf.Clamp01(brakeAction.action.ReadValue<float>());
             targetHandBrake = Mathf.Clamp01(handBrakeAction.action.ReadValue<float>());
-            return;
-        }
-
-        if (usesExternalDriveInput)
-        {
             return;
         }
 
@@ -422,7 +428,23 @@ public class CarsMovement : MonoBehaviour
         yield return new WaitForSeconds(1);
         isHit = false;
     }
-    bool atGarage;
+    [Header("Repair Garage")]
+    public bool atGarage;
+    private Coroutine repairRoutine;
+
+    public void SetAtGarage(bool value)
+    {
+        atGarage = value;
+        if (value)
+        {
+            if (repairRoutine == null) repairRoutine = StartCoroutine(Repair());
+        }
+        else if (repairRoutine != null)
+        {
+            StopCoroutine(repairRoutine);
+            repairRoutine = null;
+        }
+    }
     void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Race"))
@@ -481,8 +503,7 @@ public class CarsMovement : MonoBehaviour
         if (other.CompareTag("Garage"))
         {
 
-            atGarage = true;
-            StartCoroutine(Repair());
+            SetAtGarage(true);
 
         }
         if (other.CompareTag("Market"))
@@ -499,7 +520,7 @@ public class CarsMovement : MonoBehaviour
         if (other.CompareTag("Garage"))
         {
 
-            atGarage = false;
+            SetAtGarage(false);
         }
 
 
@@ -517,7 +538,7 @@ public class CarsMovement : MonoBehaviour
         while (atGarage)
         {
 
-            for (int i = 0; i < stats.health.Length; i++)
+            for (int i = 0; stats.healthPot != null && i < stats.health.Length; i++)
             {
                 if (stats.health[i] < stats.healthPot.pot)
                 {
