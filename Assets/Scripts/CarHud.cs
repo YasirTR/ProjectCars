@@ -28,7 +28,11 @@ public class CarHud : MonoBehaviour
      
         for (int i = 0; i < healthImages.Length; i++)
         {
-            healthImages[i].color = gradient.Evaluate(Mathf.Clamp01(stat.health[i] / stat.healthPot.pot));
+            // Henüz gövde parçası atanmamış araçlar da garajdan seçilebilir.
+            float durability = stat.healthPot != null && stat.healthPot.pot > 0
+                ? Mathf.Clamp01(stat.health[i] / stat.healthPot.pot)
+                : 0f;
+            healthImages[i].color = gradient.Evaluate(durability);
             healthImages[i].color = new Color(healthImages[i].color.r, healthImages[i].color.g, healthImages[i].color.b, (0.75f));
         }
     }
