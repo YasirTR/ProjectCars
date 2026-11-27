@@ -825,6 +825,8 @@ PlayerSettings:
   webWasm2023: 0
   scriptingDefineSymbols:
     Android: 
+    Server: 
+    Standalone: 
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend:

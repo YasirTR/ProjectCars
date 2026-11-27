@@ -874,9 +874,17 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: race
+      value: 
+      objectReference: {fileID: 927641502}
+    - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: save
       value: 
       objectReference: {fileID: 73114995}
+    - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: gamepad
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 9204359860732290185, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_LocalPosition.x
       value: -31.25
@@ -1734,7 +1742,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 027b76386453e3b34862a63cd55944e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxTime: 10
+  maxTime: 500
   time: 0
   losePanel: {fileID: 296928566}
   winPanel: {fileID: 296928565}
@@ -1751,6 +1759,7 @@ MonoBehaviour:
   lose: {fileID: 296928564}
   win: {fileID: 296928563}
   adsManager: {fileID: 0}
+  ranking: {fileID: 0}
 --- !u!65 &927641503
 BoxCollider:
   m_ObjectHideFlags: 0

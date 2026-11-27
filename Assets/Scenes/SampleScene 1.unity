@@ -2449,44 +2449,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 301166843}
   m_CullTransparentMesh: 1
---- !u!1 &305035436 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5686175056923693834, guid: e7d997096366b3652b0096a31ef560a6, type: 3}
-  m_PrefabInstance: {fileID: 6038027570025583831}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &305035440 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7371423950310484596, guid: e7d997096366b3652b0096a31ef560a6, type: 3}
   m_PrefabInstance: {fileID: 6038027570025583831}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &305035441
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 305035436}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 667d94a0aab3dd62699e89bf6ddb74f0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  availableCars: []
-  carPanel: {fileID: 72225275}
-  mainCamera: {fileID: 330585543}
-  garageCamera: {fileID: 1430018282}
-  standPos: {fileID: 714621567}
-  speedText: {fileID: 1947719561}
-  turboText: {fileID: 1148980654}
-  healthText: {fileID: 4410931}
-  gripText: {fileID: 1520973937}
-  torqueText: {fileID: 167991958}
-  gasText: {fileID: 2063754279}
-  healthT:
-  - {fileID: 4410931}
-  - {fileID: 462723746}
-  - {fileID: 1130988765}
-  - {fileID: 1993658377}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -5795,6 +5762,7 @@ MonoBehaviour:
   lose: {fileID: 0}
   win: {fileID: 0}
   adsManager: {fileID: 0}
+  ranking: {fileID: 0}
 --- !u!65 &927641503
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8331,6 +8299,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 73114995}
     - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: gamepad
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: garagePanel
       value: 
       objectReference: {fileID: 72225275}
@@ -8642,7 +8614,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1430018283
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8785,6 +8757,11 @@ MonoBehaviour:
   mainCamera: {fileID: 330585543}
   garageCamera: {fileID: 1301394152}
   standPos: {fileID: 1816201535}
+  isRepairGarage: 0
+  entryTransitionDuration: 1.5
+  exitPos: {fileID: 0}
+  transitionDuration: 1.5
+  exitSpeed: 4.5
   speedText: {fileID: 964078290}
   turboText: {fileID: 1324008647}
   healthText: {fileID: 289082172}
@@ -12676,10 +12653,7 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7371423950310484596, guid: e7d997096366b3652b0096a31ef560a6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 714621567}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5686175056923693834, guid: e7d997096366b3652b0096a31ef560a6, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 305035441}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e7d997096366b3652b0096a31ef560a6, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

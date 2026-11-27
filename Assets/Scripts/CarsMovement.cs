@@ -162,8 +162,7 @@ public class CarsMovement : MonoBehaviour
         if (throttle != 0) { accelerator = throttle; targetAccelerator = 0; }
         if (steering != 0) { steer = steering;  targetSteer = 0; }
         if (braking != 0) { brake = braking; targetBrake = 0; }
-        Debug.Log("Acc" + accelerator + "Steer" + steer + "braking" + brake);
-        Debug.Log("Acc2" + targetAccelerator + "Steer2" + targetSteer + "braking2" + targetBrake);
+        
 
        
         targetHandBrake = pressedHandbrake ? 1f : 0f;
@@ -291,7 +290,6 @@ public class CarsMovement : MonoBehaviour
     void ReadInputTargets()
     {
         // Garaj çıkışı gibi kontrollü sürüşler oyuncu girdisinden önceliklidir.
-        if (usesExternalDriveInput) return;
 
         if (gamepad)
         {
@@ -301,6 +299,7 @@ public class CarsMovement : MonoBehaviour
             targetHandBrake = Mathf.Clamp01(handBrakeAction.action.ReadValue<float>());
             return;
         }
+        if (usesExternalDriveInput) return;
 
 
         targetSteer = steerInput;
@@ -317,13 +316,13 @@ public class CarsMovement : MonoBehaviour
 
     void SmoothInput()
     {
-        float steerRate = Mathf.Approximately(targetSteer, 0f) ? unSteeringSpeed : steeringSpeed;
-        if (targetSteer != 0)
+        if (targetSteer != 0 ||gamepad)
         {
+            float steerRate = Mathf.Approximately(targetSteer, 0f) ? unSteeringSpeed : steeringSpeed;
             steer = Mathf.Lerp(steer, targetSteer, steerRate * Time.fixedDeltaTime);
         }
        
-        if (pressedGas)
+        if (pressedGas || gamepad)
         {
             accelerator = Mathf.MoveTowards(accelerator, targetAccelerator,
            (targetAccelerator > accelerator ? gasPedalSpeed : gasPedalSpeed * 5f) * Time.fixedDeltaTime);
@@ -333,7 +332,7 @@ public class CarsMovement : MonoBehaviour
            accelerator = Mathf.MoveTowards(accelerator, 0,
            (0 > accelerator ? gasPedalSpeed : gasPedalSpeed * 5f) * Time.fixedDeltaTime);
         }
-        if (pressedBrake)
+        if (pressedBrake||gamepad)
         {
             brake = Mathf.MoveTowards(brake, targetBrake, (targetBrake > brake ? brakePedalSpeed : brakePedalSpeed * 5f) * Time.fixedDeltaTime);
         }
@@ -472,7 +471,7 @@ public class CarsMovement : MonoBehaviour
         atGarage = value;
         if (value)
         {
-            if (repairRoutine == null) repairRoutine = StartCoroutine(Repair());
+            if (repairRoutine == null) repairRoutine = StartCoroutine(Repair(null));
         }
         else if (repairRoutine != null)
         {
@@ -587,7 +586,11 @@ public class CarsMovement : MonoBehaviour
                 
             }
             hud.UpdateGarageHud();
-            car.UpdateHealth(stats);
+            if(car!= null)
+            {
+                car.UpdateHealth(stats);
+
+            }
 
             yield return new WaitForSeconds(60);
         }

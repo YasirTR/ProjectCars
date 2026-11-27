@@ -78,8 +78,8 @@ public class CarChanger : MonoBehaviour
         if (showSelection)
         {
 
-            CarsMovement movement = other.GetComponent<CarsMovement>();
-            Rigidbody rb = other.GetComponent<Rigidbody>();
+            CarsMovement movement = car.GetComponent<CarsMovement>();
+            Rigidbody rb = car.GetComponent<Rigidbody>();
             
             UpdateStatPanel();
             garageCamera.SetActive(true);
@@ -93,8 +93,8 @@ public class CarChanger : MonoBehaviour
             movement.ClearDriveInput();
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
-            other.transform.position = standPos.position;
-            other.transform.rotation = standPos.rotation;
+            car.transform.position = standPos.position;
+            car.transform.rotation = standPos.rotation;
             
             carPanel.SetActive(true);
             IsTransitioning = true;
@@ -119,9 +119,7 @@ public class CarChanger : MonoBehaviour
         {
             mainCamera.SetActive(true);
             garageCamera.SetActive(false);
-            other.GetComponent<CarsMovement>().everyWherePanel.SetActive(true);
             carPanel.SetActive(false);
-            other.GetComponent<CarsMovement>().garagePanel.SetActive(true);
             elapsed += Time.deltaTime;
             float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / entryTransitionDuration));
             viewCamera.transform.SetPositionAndRotation(
@@ -196,7 +194,7 @@ public class CarChanger : MonoBehaviour
 
     private IEnumerator RefreshStatsAfterStart()
     {
-        yield return null; // CarsMovement.Start kayıtlı statları yükler.
+        yield return null;
         if (IsInGarage && CurrentCar != null) UpdateStatPanel();
     }
 

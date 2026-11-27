@@ -15,7 +15,6 @@ public class RaceScripts : MonoBehaviour
     public RaceRanking ranking;
     private int finishPosition;
     private bool rankingFinishHandled;
-    public LoseWinScripts lose,win;
     void Start()
     {
         int a = place;
@@ -66,19 +65,20 @@ public class RaceScripts : MonoBehaviour
     bool isHealthLow;
     void OnTriggerEnter(Collider other)
     {
-        if (ranking != null)
-        {
-            int position = ranking.RegisterFinish(other.transform);
-            if (position == 0) return;
-            if (!other.CompareTag("Player") && !other.CompareTag("Collider")) return;
-            if (rankingFinishHandled) return;
-            rankingFinishHandled = true;
-            finishPosition = position;
-            numberOfRAcer = ranking.RacerCount;
-            place = numberOfRAcer - position;
-        }
+        
         if (other.CompareTag("Player") || other.CompareTag("Collider"))
         {
+            if (ranking != null)
+            {
+                int position = ranking.RegisterFinish(other.transform);
+                if (position == 0) return;
+                if (!other.CompareTag("Player") && !other.CompareTag("Collider")) return;
+                if (rankingFinishHandled) return;
+                rankingFinishHandled = true;
+                finishPosition = position;
+                numberOfRAcer = ranking.RacerCount;
+                place = numberOfRAcer - position;
+            }
 
             if (isOneTurn)
             {
