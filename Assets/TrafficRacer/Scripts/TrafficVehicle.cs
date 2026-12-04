@@ -24,9 +24,9 @@ namespace CarsTrainer.TrafficRacer
         float oldPos, newPos;
         public LayerMask layer;
         void Awake() => Body = GetComponent<Rigidbody>();
+        public Quaternion rot;
 
-
-        public void Spawn(int lane, float laneWidth, float z, float speed, Material material)
+        public void Spawn(int lane, float laneWidth, float z, float speed )
         {
             
             Lane = lane;
@@ -34,8 +34,7 @@ namespace CarsTrainer.TrafficRacer
             // Activate first: enabling a pooled Rigidbody restores its transform pose.
             gameObject.SetActive(true);
             Body.position = new Vector3((lane - 1.5f) * laneWidth, 0.85f, z);
-            Body.rotation = Quaternion.identity;
-            GetComponent<Renderer>().sharedMaterial = material;
+            rot = transform.rotation;
             int r = Random.Range(0, 8);
             switch (r)
             {
@@ -315,7 +314,7 @@ namespace CarsTrainer.TrafficRacer
             }
             isChanging = false;
             Speed = speed2;
-            Body.rotation = Quaternion.identity;
+            Body.rotation = rot;
             transform.position = new Vector3(newPos, transform.position.y, transform.position.z);
         }
         IEnumerator Rotate2()
@@ -328,7 +327,7 @@ namespace CarsTrainer.TrafficRacer
             }
             isChanging = false;
             Speed = speed2;
-            Body.rotation = Quaternion.identity;
+            Body.rotation = rot;
             transform.position = new Vector3(newPos, transform.position.y, transform.position.z);
         }
 

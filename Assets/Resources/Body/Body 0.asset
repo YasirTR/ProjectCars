@@ -18,5 +18,5 @@ MonoBehaviour:
   gearbox: 0
   tire: 0
   body: 1
-  sprite: {fileID: 21300000, guid: 624cd398f156f9f4faf981832dfa5809, type: 3}
+  sprite: {fileID: 21300000, guid: afcd67fe794ececc492ec4c745c46b35, type: 3}
   isBought: 1

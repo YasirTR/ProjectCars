@@ -1,6 +1,7 @@
 
 using System;
 using System.Collections;
+using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -58,6 +59,7 @@ public class CarsMovement : MonoBehaviour
     [Header("Panels")]
     public GameObject garageHud;
     public GameObject raceHud, marketPanel, everyWherePanel, garagePanel;
+    public GameObject ResetButton;
 
     public RaceScripts race;
 
@@ -87,7 +89,9 @@ public class CarsMovement : MonoBehaviour
         GameManager.Instance.car = GetComponent<CarsMovement>();
         stats = save.Loadcar(stats);
         Time.timeScale = 1;
-    }
+        StartCoroutine(ResetChech());
+        
+            }
     #region Buttons
     public void RightButton()
     {
@@ -365,7 +369,7 @@ public class CarsMovement : MonoBehaviour
         // Arka tekerleklerin yana tutuşunu azalt
         float targetGrip = Mathf.Lerp(
             normalGrip,
-            driftGrip,
+            driftGrip*stats.grip/10,
             handbrakeAmount
         );
 
@@ -556,8 +560,7 @@ public class CarsMovement : MonoBehaviour
         if (other.CompareTag("Garage"))
         {
 
-            atGarage = false;
-            StopAllCoroutines();
+          
             SetAtGarage(false);
         }
 
@@ -597,6 +600,50 @@ public class CarsMovement : MonoBehaviour
 
 
     }
-    
+    public void Reset()
+    {
+        RaycastHit hit;
+
+        if (Physics.Raycast(transform.position, -transform.up, out hit, 25))
+        {
+            Vector3 rot = hit.collider.transform.rotation.eulerAngles;
+            rot -= new Vector3(0, 170, 0);
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+            rb.rotation = Quaternion.Euler(rot);
+            ResetButton.SetActive(false);
+        }
+    }
+        public void CheckForReset()
+    {
+         RaycastHit hit;
+
+        if (Physics.Raycast(transform.position, -transform.up, out hit, 25))
+        {
+            Vector3 rot = hit.collider.transform.rotation.eulerAngles;
+            Vector3 Prot = transform.rotation.eulerAngles;
+            if (Mathf.Abs(rot.y - Prot.y) < 45)
+            {
+                ResetButton.SetActive(true);
+            }
+            else
+            {
+                ResetButton.SetActive(false);
+
+            }
+
+        }
+    }
+    IEnumerator ResetChech()
+    {
+
+        while (true)
+        {
+            CheckForReset();
+            yield return new WaitForSeconds(1);
+
+        }
+
+    }
 }
 

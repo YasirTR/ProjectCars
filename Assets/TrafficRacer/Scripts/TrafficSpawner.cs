@@ -7,8 +7,7 @@ namespace CarsTrainer.TrafficRacer
     public sealed class TrafficSpawner : MonoBehaviour
     {
         public TrafficRacerGame game;
-        public TrafficVehicle vehiclePrefab;
-        public Material[] vehicleColors;
+        public TrafficVehicle[] vehiclePrefab;
         [Header("Traffic")]
         [Range(0.25f, 2f)] public float density = 1f;
         [Min(1)] public float trafficSpeed = 20f;
@@ -32,7 +31,7 @@ namespace CarsTrainer.TrafficRacer
             runSpeed = Mathf.Clamp(trafficSpeed, 1, Mathf.Max(1, game.player.maximumSpeed - 5));
             while (pool.Count < poolSize)
             {
-                var vehicle = Instantiate(vehiclePrefab, transform);
+                var vehicle = Instantiate(vehiclePrefab[Random.Range(0,vehiclePrefab.Length)], transform);
             
                 vehicle.gameObject.SetActive(false);
                 pool.Add(vehicle);
@@ -75,7 +74,7 @@ namespace CarsTrainer.TrafficRacer
             foreach (var vehicle in pool)
             {
                 if (vehicle.gameObject.activeSelf) continue;
-                vehicle.Spawn(lane, game.laneWidth, z, runSpeed, vehicleColors[Random.Range(0, vehicleColors.Length)]);
+                vehicle.Spawn(lane, game.laneWidth, z, runSpeed);
                 TotalSpawned++;
                 return;
             }

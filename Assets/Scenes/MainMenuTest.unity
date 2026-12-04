@@ -613,6 +613,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   saveFilePath: 
+  contiune: {fileID: 0}
 --- !u!114 &73114996
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6176,9 +6177,10 @@ MonoBehaviour:
   isTime: 0
   zig: {fileID: 0}
   stats: {fileID: 0}
-  ranking: {fileID: 0}
   lose: {fileID: 0}
   win: {fileID: 0}
+  adsManager: {fileID: 0}
+  ranking: {fileID: 0}
 --- !u!65 &927641503
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -9393,6 +9395,7 @@ MonoBehaviour:
   gripText: {fileID: 0}
   torqueText: {fileID: 0}
   gasText: {fileID: 0}
+  healthT: []
 --- !u!1 &1369677228
 GameObject:
   m_ObjectHideFlags: 0
@@ -9814,6 +9817,7 @@ MonoBehaviour:
   gripText: {fileID: 823545123}
   torqueText: {fileID: 1690680756}
   gasText: {fileID: 650356544}
+  healthT: []
 --- !u!4 &1465590577 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7032080115516733989, guid: 4848a0adf5da914299d2a2a142c3f327, type: 3}

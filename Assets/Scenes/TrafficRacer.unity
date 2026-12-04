@@ -142,6 +142,7 @@ MonoBehaviour:
   layer:
     serializedVersion: 2
     m_Bits: 64
+  rot: {x: 0, y: 0, z: 0, w: 0}
 --- !u!114 &72613596
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1462,12 +1463,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   game: {fileID: 300524473}
-  vehiclePrefab: {fileID: 3077504747663046886, guid: 63a86640107a1f119bfa59fe6083c62e, type: 3}
-  vehicleColors:
-  - {fileID: 2100000, guid: 0d203104a0f6527848a4b318ce4d3107, type: 2}
-  - {fileID: 2100000, guid: 91caa2f03d2cdc84aa838a9babb1e86b, type: 2}
-  - {fileID: 2100000, guid: 0fe01dd6ad5d48d509d14d4f4f88ba3d, type: 2}
-  - {fileID: 2100000, guid: 08ebc279da70b4d7c969abc34a093f10, type: 2}
+  vehiclePrefab:
+  - {fileID: 5069847070442605107, guid: 3f36a08e9aa6e5aa5b8f971e3249d507, type: 3}
+  - {fileID: 5069847070442605107, guid: 785687ff2000361dd9f52f3fa3cba1b9, type: 3}
+  - {fileID: 3077504747663046886, guid: 63a86640107a1f119bfa59fe6083c62e, type: 3}
   density: 2
   trafficSpeed: 30
   spawnAhead: 168.1
@@ -1588,6 +1587,7 @@ MonoBehaviour:
   layer:
     serializedVersion: 2
     m_Bits: 64
+  rot: {x: 0, y: 0, z: 0, w: 0}
 --- !u!114 &1522930483
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1641,7 +1641,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1214676690727087011, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1397964559973860317, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_IsActive
@@ -1657,7 +1657,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1851821416171086970, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1886913934923798678, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_Layer
@@ -1725,7 +1725,7 @@ PrefabInstance:
       objectReference: {fileID: 1607225532}
     - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: gamepad
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: carNumber
@@ -1733,7 +1733,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: miniGameControls
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6670446867902285164, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_Layer
@@ -1785,7 +1785,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8717632780240091665, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8776014748451958907, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: car
@@ -1805,7 +1805,7 @@ PrefabInstance:
       objectReference: {fileID: 1975540752}
     - target: {fileID: 8961331314199236243, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9011215111052818089, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_IsActive
@@ -1981,6 +1981,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   saveFilePath: 
+  contiune: {fileID: 1607225535}
+--- !u!114 &1607225535 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2203784322873695506, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+  m_PrefabInstance: {fileID: 1607225519}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1607225520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 623da972fdc5a54f1966c6890c85e603, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1641421856 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1886913934923798678, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
@@ -2004,6 +2016,7 @@ MonoBehaviour:
   layer:
     serializedVersion: 2
     m_Bits: 64
+  rot: {x: 0, y: 0, z: 0, w: 0}
 --- !u!114 &1641421861
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2190,6 +2203,7 @@ MonoBehaviour:
   layer:
     serializedVersion: 2
     m_Bits: 64
+  rot: {x: 0, y: 0, z: 0, w: 0}
 --- !u!114 &1955831869
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2365,6 +2379,12 @@ MonoBehaviour:
   offset: {x: 0, y: 3.5, z: -7}
   positionSmooth: 8
   rotationSmooth: 6
+  horizontalDragSensitivity: 0.2
+  verticalDragSensitivity: 0.12
+  minPitch: -20
+  maxPitch: 35
+  recenterDelay: 0.75
+  recenterSpeed: 5
   cam: {fileID: 0}
   minFOV: 60
   maxFOV: 75
