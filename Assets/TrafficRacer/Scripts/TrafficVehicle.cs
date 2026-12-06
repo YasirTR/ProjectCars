@@ -25,6 +25,7 @@ namespace CarsTrainer.TrafficRacer
         public LayerMask layer;
         void Awake() => Body = GetComponent<Rigidbody>();
         public Quaternion rot;
+        public Transform rayFront, rayBack;
 
         public void Spawn(int lane, float laneWidth, float z, float speed )
         {
@@ -84,15 +85,14 @@ namespace CarsTrainer.TrafficRacer
                 {
 
                     RaycastHit hit;
-                    Vector3 rearRightDir = (-transform.forward + (transform.right * 0.6f)).normalized;
-                    Vector3 rearLeftDir = (-transform.forward - (transform.right * 0.6f)).normalized;
+                    Vector3 rearRightDir = (rayBack.forward + (transform.right * 0.6f)).normalized;
+                    Vector3 rearLeftDir = (rayBack.forward - (transform.right * 0.6f)).normalized;
 
-                    Vector3 startPos = transform.position - transform.forward*HitSpeed;
+                    Vector3 startPos = rayFront.position - transform.forward*HitSpeed;
                     float rearCheckDistance = 7.5f;
 
                     // Scene ekranında 30 derecelik dar açıyı test etmek için çizgiler
-                    Debug.DrawRay(startPos, rearRightDir * rearCheckDistance, Color.yellow, 2f);
-                    Debug.DrawRay(startPos, rearLeftDir * rearCheckDistance, Color.magenta, 2f);
+                    
                     if (Physics.Raycast(startPos, rearRightDir, out hit, rearCheckDistance, layer))
                     {
                         oldPos = transform.position.x;
@@ -130,7 +130,7 @@ namespace CarsTrainer.TrafficRacer
                     if (Physics.Raycast(startPos, rearLeftDir, out hit, rearCheckDistance, layer))
                     {
                         RaycastHit hit1;
-                        if (!Physics.Raycast(transform.position, -transform.right, out hit1, 5, layer))
+                        if (!Physics.Raycast(rayBack.position, -transform.right, out hit1, 5, layer))
                         {
 
                             newPos = oldPos - 4;
@@ -161,7 +161,7 @@ namespace CarsTrainer.TrafficRacer
             else if (!isChanging)
             {
                 RaycastHit hit;
-                if (Physics.Raycast(transform.position, transform.forward, out hit, 10, layer))
+                if (Physics.Raycast(rayFront.position, transform.forward, out hit, 10, layer))
                 {
                     float s = hit.collider.GetComponent<TrafficVehicle>().Speed;
                     if (driver == DriverType.Slower)

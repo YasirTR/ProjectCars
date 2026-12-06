@@ -31,7 +31,7 @@ public class CarsMovement : MonoBehaviour
     float targetAccelerator, targetSteer, targetBrake, targetHandBrake;
     float accelerator, steer, brake, handBrake;
     public int carNumber;
-
+    public int isBought;
 
     [Header("Other")]
     public Stats stats;
@@ -139,6 +139,12 @@ public class CarsMovement : MonoBehaviour
 
     private void OnEnable()
     {
+        if(!miniGameControls)
+        {
+            save = GameManager.Instance.gameObject.GetComponent<Save>();
+
+        }
+        
         stats.setStats();
         if (carAudio != null) carAudio.SetEngineRunning(true);
         GameManager.Instance.car = this.GetComponent<CarsMovement>();

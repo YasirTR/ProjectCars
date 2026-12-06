@@ -1,12 +1,13 @@
 using System;
 using System.Collections;
+using CarsTrainer.TrafficRacer;
 using TMPro;
 using UnityEngine;
 
 public class CarChanger : MonoBehaviour
 {
     public GameObject[] availableCars;
-    public GameObject carPanel;
+    public GameObject carPanel,lockIcon,buyButton,chooseButton;
     public GameObject mainCamera, garageCamera;
     public Transform standPos;
     [Header("Garage Type")]
@@ -160,6 +161,7 @@ public class CarChanger : MonoBehaviour
     {
         var car = other.attachedRigidbody != null ? other.attachedRigidbody.GetComponent<CarsMovement>() : null;
         if (car != null && car.CompareTag("Player") && !car.DrivingLocked) EnterGarage(car, true);
+        other.GetComponent<CarsMovement>().garagePanel = carPanel;
     }
 
     // Başlangıç menüsünden diğer garaj ekranına geçerken mevcut aracı devret.
@@ -180,6 +182,7 @@ public class CarChanger : MonoBehaviour
         if (isRepairGarage || !IsInGarage || IsTransitioning || availableCars.Length == 0) return;
         currentCarIndex = (currentCarIndex + indexValue % availableCars.Length + availableCars.Length) % availableCars.Length;
         var previous = CurrentCar.gameObject;
+        CarsMovement pCar = CurrentCar;
         // Eski aracın OnDisable çağrısı yeni aracın input action'larını kapatmamalı.
         previous.SetActive(false);
         var spawned = Instantiate(availableCars[currentCarIndex], standPos.position, standPos.rotation);
@@ -190,42 +193,40 @@ public class CarChanger : MonoBehaviour
         carCamera.SetTarget(CurrentCar.transform);
         Destroy(previous);
         StartCoroutine(RefreshStatsAfterStart());
+        Debug.Log(pCar.isBought);
+        
     }
-
+    public void BuyCar(int amount)
+    {
+        if(GameManager.Instance.ChechGold(amount))
+        {
+            CurrentCar.isBought = 1;
+            buyButton.SetActive(false);
+            chooseButton.SetActive(true);
+            CurrentCar.save.SaveCar(CurrentCar.stats);
+        }
+    }
+   
     private IEnumerator RefreshStatsAfterStart()
     {
         yield return null;
         if (IsInGarage && CurrentCar != null) UpdateStatPanel();
+        
     }
 
     public void ClosePanel()
     {
-        if (!IsInGarage || IsTransitioning) return;
+        if (IsTransitioning) return;
         carPanel.SetActive(false);
         if (returnToMenu) SelectionClosed?.Invoke();
         else BeginDriving();
+        GameManager.Instance.GetComponent<Save>().contiune = CurrentCar.gameObject.GetComponent<ContiuneScript>();
     }
 
     public void BeginDriving()
     {
-        Stats currentPlayer = GameObject.FindGameObjectWithTag("Player").GetComponent<Stats>();
-        speedText.text = currentPlayer.maxSpeed.ToString("F0");
-        turboText.text = currentPlayer.turbo.ToString("F0");
-        if (healthT.Length == 0)
-        {
-            healthText.text = currentPlayer.healthPot.pot.ToString("F0");
 
-        }
-        else
-        {
-            for (int i = 0; i < healthT.Length; i++)
-            {
-                healthT[i].text = currentPlayer.health[i].ToString("F0");
-            }
-        }
-        gripText.text = currentPlayer.grip.ToString("F0");
-        torqueText.text = currentPlayer.torque.ToString("F0");
-        gasText.text = currentPlayer.Gas.ToString("F0");
+        Debug.Log(IsInGarage);
         if (!IsInGarage || IsTransitioning) return;
         carPanel.SetActive(false);
         IsTransitioning = true;
@@ -284,16 +285,54 @@ public class CarChanger : MonoBehaviour
         carCamera.enabled = true;
         IsInGarage = false;
         IsTransitioning = false;
+        CurrentCar.save.SaveCar(CurrentCar.stats);
+        StopAllCoroutines();
     }
 
     private void UpdateStatPanel()
     {
-        if (CurrentCar == null || isRepairGarage) return;
-        var stats = CurrentCar.GetComponent<Stats>();
-        speedText.text = stats.maxSpeed.ToString("F0");
-        turboText.text = stats.turbo.ToString("F0");
-        gripText.text = stats.grip.ToString("F0");
-        torqueText.text = stats.torque.ToString("F0");
-        gasText.text = stats.Gas.ToString("F0");
+        if (CurrentCar == null) return;
+        if (!isRepairGarage)
+        {
+            var stats = CurrentCar.GetComponent<Stats>();
+            speedText.text = stats.maxSpeed.ToString("F0");
+            turboText.text = stats.turbo.ToString("F0");
+            gripText.text = stats.grip.ToString("F0");
+            torqueText.text = stats.torque.ToString("F0");
+            gasText.text = stats.Gas.ToString("F0");
+            if (CurrentCar.isBought == 1)
+            {
+                lockIcon.SetActive(false);
+                buyButton.SetActive(false);
+                chooseButton.SetActive(true);
+            }
+            else
+            {
+                lockIcon.SetActive(true);
+                buyButton.SetActive(true);
+                chooseButton.SetActive(false);
+
+            }
+        }
+        else
+        {
+            for (int i = 0; i < healthT.Length; i++)
+            {
+                healthT[i].text = CurrentCar.stats.health[i].ToString("F0");
+            }
+            StartCoroutine(UpdateHealthText());
+        }
+
+    }
+    IEnumerator UpdateHealthText()
+    {
+        while(IsInGarage)
+        {
+            
+            yield return new WaitForSeconds(15);
+            UpdateStatPanel();
+        }
+        
+
     }
 }

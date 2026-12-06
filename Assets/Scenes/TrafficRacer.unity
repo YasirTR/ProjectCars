@@ -143,6 +143,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   rot: {x: 0, y: 0, z: 0, w: 0}
+  rayFront: {fileID: 0}
+  rayBack: {fileID: 0}
 --- !u!114 &72613596
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1588,6 +1590,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   rot: {x: 0, y: 0, z: 0, w: 0}
+  rayFront: {fileID: 0}
+  rayBack: {fileID: 0}
 --- !u!114 &1522930483
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1729,7 +1733,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: carNumber
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: miniGameControls
@@ -2017,6 +2021,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   rot: {x: 0, y: 0, z: 0, w: 0}
+  rayFront: {fileID: 0}
+  rayBack: {fileID: 0}
 --- !u!114 &1641421861
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2204,6 +2210,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   rot: {x: 0, y: 0, z: 0, w: 0}
+  rayFront: {fileID: 0}
+  rayBack: {fileID: 0}
 --- !u!114 &1955831869
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -10,24 +10,28 @@ public class Save : MonoBehaviour
         public float maxSpeed, torque, grip, turbo, Gas;
         public float[] health;
         public Part maxSpeedPot, torquePot, healthPot, gripPot, turboPot;
-        public int Gold, carNumber;
+        public int Gold,isBought;
 
 
     }
 
     public ContiuneScript contiune;
 
-        void Awake()
+    void Awake()
     {
-        int slot = GameManager.Instance.car.carNumber;
-       
-        string savePath = $"car_save_slot_{slot}.json";
-        saveFilePath = Path.Combine(Application.persistentDataPath, savePath);
-
+        UpdatePath();
 
     }  
+    public void UpdatePath()
+    {
+         int slot = GameManager.Instance.car.carNumber;
+
+        string savePath = $"car_save_slot_{slot}.json";
+        saveFilePath = Path.Combine(Application.persistentDataPath, savePath);
+    }
     public void SaveCar(Stats stat)
     {
+        UpdatePath();
         CarStatsData save = new CarStatsData();
         save.Gas = stat.Gas;
         save.maxSpeed = stat.maxSpeed;
@@ -35,7 +39,7 @@ public class Save : MonoBehaviour
         save.grip = stat.grip;
         save.turbo = stat.turbo;
         save.health = stat.health;
-        
+        save.isBought = GameManager.Instance.car.isBought;
 
         save.maxSpeedPot = stat.maxSpeedPot;
         save.torquePot = stat.torquePot;
@@ -54,16 +58,18 @@ public class Save : MonoBehaviour
         File.WriteAllText(saveFilePath, json);
         Debug.Log("Veri kaydedildi: " + saveFilePath);
     }
-    
+
     public Stats Loadcar(Stats stat)
     {
+        UpdatePath();
+
         if (File.Exists(saveFilePath))
         {
             string json = File.ReadAllText(saveFilePath);
             CarStatsData save = JsonUtility.FromJson<CarStatsData>(json);
             float g = contiune.PassedTime("Gas");
-            
-            float R= contiune.PassedTime("Repair");
+
+            float R = contiune.PassedTime("Repair");
 
             stat.Gas = save.Gas;
             stat.maxSpeed = save.maxSpeed;
@@ -79,13 +85,14 @@ public class Save : MonoBehaviour
             stat.turboPot = save.turboPot;
 
             stat.Gas += g / 2;
-            stat.health[0] += R ;
-            stat.health[1] += R ;
+            stat.health[0] += R;
+            stat.health[1] += R;
             stat.health[2] += R;
             stat.health[3] += R;
             stat.Gas = Mathf.Clamp(stat.Gas, 0, 50);
             stat.setStats();
             GameManager.Instance.Gold = save.Gold;
+            GameManager.Instance.car.isBought = save.isBought;
             Debug.Log("Veriler başarıyla yüklendi!");
         }
         else
@@ -93,5 +100,8 @@ public class Save : MonoBehaviour
             Debug.LogWarning("Kayıt dosyası bulunamadı.");
         }
         return stat;
+    }
+    public void saveBought()
+    {
     }
 }
