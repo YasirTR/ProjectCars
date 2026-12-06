@@ -1092,6 +1092,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: RoadSegment_01
       objectReference: {fileID: 0}
+    - target: {fileID: 6301588717955602293, guid: bee53bbf1994c23a3bdc171b611b2807, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6301588717955602293, guid: bee53bbf1994c23a3bdc171b611b2807, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6301588717955602293, guid: bee53bbf1994c23a3bdc171b611b2807, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 180
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1469,9 +1481,9 @@ MonoBehaviour:
   - {fileID: 5069847070442605107, guid: 3f36a08e9aa6e5aa5b8f971e3249d507, type: 3}
   - {fileID: 5069847070442605107, guid: 785687ff2000361dd9f52f3fa3cba1b9, type: 3}
   - {fileID: 3077504747663046886, guid: 63a86640107a1f119bfa59fe6083c62e, type: 3}
-  density: 2
+  density: 0.861
   trafficSpeed: 30
-  spawnAhead: 168.1
+  spawnAhead: 90
   despawnBehind: 45
   rowSpacing: 72
   poolSize: 36
@@ -1729,7 +1741,7 @@ PrefabInstance:
       objectReference: {fileID: 1607225532}
     - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: gamepad
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: carNumber
@@ -1829,7 +1841,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9204359860732290185, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: -0.86602527
       objectReference: {fileID: 0}
     - target: {fileID: 9204359860732290185, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_LocalRotation.x
@@ -1837,11 +1849,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9204359860732290185, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: -0.5000001
       objectReference: {fileID: 0}
     - target: {fileID: 9204359860732290185, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9204359860732290185, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1849,7 +1861,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9204359860732290185, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: -300
       objectReference: {fileID: 0}
     - target: {fileID: 9204359860732290185, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z

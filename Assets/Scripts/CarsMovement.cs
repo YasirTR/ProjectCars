@@ -208,66 +208,53 @@ public class CarsMovement : MonoBehaviour
                 UpdateSpeed(3);
 
             }
-            motorTorque = Mathf.Max(0, stats.torque);
-           
-            maxSpeed = Mathf.Max(0, stats.maxSpeed);
-            maxSteerAngle = Mathf.Clamp(stats.grip, 0, 45);
-            float forwardSpeed = Vector3.Dot(rb.linearVelocity, transform.forward);
-            float speedKmh = rb.linearVelocity.magnitude * 3.6f;
-            float torque = brake > 0 || speedKmh >= maxSpeed ? 0 : accelerator * motorTorque;
-            
-            rearLeft.motorTorque = rearRight.motorTorque = torque;
-            float angle = steer * maxSteerAngle / (1 + Mathf.Abs(forwardSpeed) * 0.18f);
-            frontLeft.steerAngle = frontRight.steerAngle = angle;
-            float stopping = brake * brakeTorque;
-            if (forwardSpeed < -0.1f || speedKmh > maxSpeed + 1) stopping = Mathf.Max(stopping, brakeTorque);
-            frontLeft.brakeTorque = frontRight.brakeTorque = rearLeft.brakeTorque = rearRight.brakeTorque = stopping;
-            rb.linearDamping = accelerator > 0 ? 0.01f : 0.12f;
-            hud.updateKMH(speedKmh);
-           
-            return;
+
         }
-        else
+
+        motorTorque = Mathf.Max(0, stats.torque);
+        maxSpeed = Mathf.Max(0, stats.maxSpeed);
+        maxSteerAngle = Mathf.Clamp(stats.grip, 0, 45);
+
+        float forwardSpeed = Vector3.Dot(rb.linearVelocity, transform.forward);
+        float speedKmh = rb.linearVelocity.magnitude * 3.6f;
+        hud.updateKMH(speedKmh);
+        float torque = 0;
+        float stopping = 0;
+
+        if (accelerator > 0)
         {
-          
-            motorTorque = Mathf.Max(0, stats.torque);
-            maxSpeed = Mathf.Max(0, stats.maxSpeed);
-            maxSteerAngle = Mathf.Clamp(stats.grip, 0, 45);
-
-            float forwardSpeed = Vector3.Dot(rb.linearVelocity, transform.forward);
-            float speedKmh = rb.linearVelocity.magnitude * 3.6f;
-            hud.updateKMH(speedKmh);
-            float torque = 0;
-            float stopping = 0;
-
-            if (accelerator > 0)
+            if (pressedBrake)
+            {
+                torque = -250;
+            }
+            else
             {
                 if (forwardSpeed < -0.5f)
                     stopping = accelerator * brakeTorque;
                 else if (speedKmh < maxSpeed)
                     torque = accelerator * motorTorque;
             }
-            else if (brake > 0)
-            {
-                if (forwardSpeed > 0.5f)
-                    stopping = brake * brakeTorque;
-                else if (speedKmh < maxSpeed * 0.4f)
-                    torque = -brake * motorTorque;
-            }
-            rearLeft.motorTorque = rearRight.motorTorque = torque;
 
-            float angle = steer * maxSteerAngle /
-            (1 + Mathf.Abs(forwardSpeed) * 0.18f);
-
-            frontLeft.steerAngle = frontRight.steerAngle = angle;
-            UpdateHandbrake(handBrake, stopping);
-            ApplyDriftRotation(speedKmh);
-
-            float ab = accelerator + brake;
-            rb.linearDamping = ab > 0 ? 0.01f : 0.12f;
-            return;
         }
+        else if (brake > 0)
+        {
+            if (forwardSpeed > 0.5f)
+                stopping = brake * brakeTorque;
+            else if (speedKmh < maxSpeed * 0.4f)
+                torque = -brake * motorTorque;
+        }
+        rearLeft.motorTorque = rearRight.motorTorque = torque;
 
+        float angle = steer * maxSteerAngle /
+        (1 + Mathf.Abs(forwardSpeed) * 0.18f);
+
+        frontLeft.steerAngle = frontRight.steerAngle = angle;
+        UpdateHandbrake(handBrake, stopping);
+        ApplyDriftRotation(speedKmh);
+
+        float ab = accelerator + brake;
+        rb.linearDamping = ab > 0 ? 0.01f : 0.12f;
+        return;
 
 
 
@@ -321,6 +308,7 @@ public class CarsMovement : MonoBehaviour
         if (miniGameControls && targetBrake <= 0f)
         {
             targetAccelerator = 0.5f;
+            pressedGas = true;
         }
     }
 
@@ -613,7 +601,16 @@ public class CarsMovement : MonoBehaviour
         if (Physics.Raycast(transform.position, -transform.up, out hit, 25))
         {
             Vector3 rot = hit.collider.transform.rotation.eulerAngles;
-            rot -= new Vector3(0, 170, 0);
+            if (miniGameControls)
+            {
+                rot = new Vector3(0, 0, 0);
+
+            }
+            else
+            {
+                rot -= new Vector3(0, 170, 0);
+
+            }
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
             rb.rotation = Quaternion.Euler(rot);
@@ -628,15 +625,18 @@ public class CarsMovement : MonoBehaviour
         {
             Vector3 rot = hit.collider.transform.rotation.eulerAngles;
             Vector3 Prot = transform.rotation.eulerAngles;
-            if (Mathf.Abs(rot.y - Prot.y) < 45)
-            {
-                ResetButton.SetActive(true);
-            }
-            else
-            {
-                ResetButton.SetActive(false);
 
-            }
+        
+                if (Mathf.Abs(rot.y - Prot.y) >= 45 && Mathf.Abs(rot.y - Prot.y) <= 315)
+                {
+                    ResetButton.SetActive(true);
+                }
+                else
+                {
+                    ResetButton.SetActive(false);
+
+                }
+           
 
         }
     }
