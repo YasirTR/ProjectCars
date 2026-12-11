@@ -613,6 +613,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   saveFilePath: 
+  firstCarStats: {fileID: 0}
   contiune: {fileID: 1127568698}
 --- !u!114 &73114996
 MonoBehaviour:
@@ -9120,7 +9121,7 @@ PrefabInstance:
       objectReference: {fileID: 73114995}
     - target: {fileID: 6061134763127370820, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: atGarage
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7058281145229763197, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: offset.x
@@ -9257,6 +9258,9 @@ MonoBehaviour:
   - {fileID: 4183505243483004919, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
   - {fileID: 4183505243483004919, guid: d673b2fcf502110d5a87acc562253e8f, type: 3}
   carPanel: {fileID: 2087997396}
+  lockIcon: {fileID: 0}
+  buyButton: {fileID: 0}
+  chooseButton: {fileID: 0}
   mainCamera: {fileID: 330585543}
   garageCamera: {fileID: 0}
   standPos: {fileID: 1831680872}
@@ -9680,6 +9684,9 @@ MonoBehaviour:
   - {fileID: 4183505243483004919, guid: d2b9252bf95a67606834f90c85f8099b, type: 3}
   - {fileID: 4183505243483004919, guid: f825f499c7cbcf57d8e47690c790532a, type: 3}
   carPanel: {fileID: 724834130}
+  lockIcon: {fileID: 0}
+  buyButton: {fileID: 0}
+  chooseButton: {fileID: 0}
   mainCamera: {fileID: 330585543}
   garageCamera: {fileID: 1301394152}
   standPos: {fileID: 1816201535}

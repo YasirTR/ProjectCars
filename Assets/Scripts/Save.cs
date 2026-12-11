@@ -10,10 +10,11 @@ public class Save : MonoBehaviour
         public float maxSpeed, torque, grip, turbo, Gas;
         public float[] health;
         public Part maxSpeedPot, torquePot, healthPot, gripPot, turboPot;
-        public int Gold,isBought;
+        public int Gold, isBought;
 
 
     }
+    public Stats firstCarStats;
 
     public ContiuneScript contiune;
 
@@ -97,7 +98,27 @@ public class Save : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("Kayıt dosyası bulunamadı.");
+
+
+            stat.Gas = firstCarStats.Gas;
+            stat.maxSpeed = firstCarStats.maxSpeed;
+            stat.torque = firstCarStats.torque;
+            stat.grip = firstCarStats.grip;
+            stat.turbo = firstCarStats.turbo;
+            stat.health = firstCarStats.health;
+
+            stat.maxSpeedPot = firstCarStats.maxSpeedPot;
+            stat.torquePot = firstCarStats.torquePot;
+            stat.healthPot = firstCarStats.healthPot;
+            stat.gripPot = firstCarStats.gripPot;
+            stat.turboPot = firstCarStats.turboPot;
+
+            stat.Gas = 50;
+            stat.health[0] = firstCarStats.healthPot.pot;
+            stat.health[1] = firstCarStats.healthPot.pot;
+            stat.health[2] = firstCarStats.healthPot.pot;
+            stat.health[3] = firstCarStats.healthPot.pot;
+            stat.setStats();
         }
         return stat;
     }

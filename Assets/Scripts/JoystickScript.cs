@@ -28,22 +28,15 @@ public class JoystickScript : MonoBehaviour
             Vector2 mouseScreenPosition = Pointer.current.position.ReadValue();
             if (isVertical)
             {
-
                 pos.y = mouseScreenPosition.y * sensibility;
                 pos.y = Mathf.Clamp(pos.y, -100, 100);
-
             }
             if (isHorizontal)
             {
                 pos.x = mouseScreenPosition.x * sensibility;
                 pos.x = Mathf.Clamp(pos.x, -100 , 100)+pos1.x;
-
-            }
-           
-
-            
+            }                
             Handle.position = pos + pos1+offset;
-
             car.SetDriveInput(pos.y / 100, pos.x / 100, pos.y > 0 ? 0 : Mathf.Abs(pos.y / 100));
 
         }
