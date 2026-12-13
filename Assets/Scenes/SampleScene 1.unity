@@ -799,6 +799,7 @@ GameObject:
   m_Component:
   - component: {fileID: 72793920}
   - component: {fileID: 72793921}
+  - component: {fileID: 72793922}
   m_Layer: 7
   m_Name: Mini Map
   m_TagString: Untagged
@@ -876,6 +877,24 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &72793922
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 72793919}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb3dc1bbc613e55abb6a0faef4bd6e2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 1181221013}
+  target: {fileID: 675171075}
+  mapCenter: {fileID: 1199135909}
+  minimapCenter: {fileID: 1199135909}
+  worldToMapScale: 2
+  maxRadius: 110
 --- !u!1 &73114992
 GameObject:
   m_ObjectHideFlags: 0
@@ -5240,9 +5259,7 @@ Transform:
   m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 1
   m_Children:
-  - {fileID: 2079837402}
-  - {fileID: 993170323}
-  - {fileID: 915834856}
+  - {fileID: 942341136}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 63.344, z: 0}
 --- !u!1 &669802320
@@ -5446,6 +5463,7 @@ GameObject:
   m_Component:
   - component: {fileID: 686924758}
   - component: {fileID: 686924759}
+  - component: {fileID: 686924760}
   m_Layer: 7
   m_Name: Mini map
   m_TagString: Untagged
@@ -5523,6 +5541,24 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &686924760
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 686924757}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb3dc1bbc613e55abb6a0faef4bd6e2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 1181221013}
+  target: {fileID: 617667379}
+  mapCenter: {fileID: 1199135909}
+  minimapCenter: {fileID: 1199135909}
+  worldToMapScale: 2
+  maxRadius: 110
 --- !u!1 &700607274
 GameObject:
   m_ObjectHideFlags: 0
@@ -7207,12 +7243,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 915834855}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.49417683, y: -0.48987475, z: 0.41105366, w: 0.5889371}
-  m_LocalPosition: {x: -0.257, y: 1.397, z: -1.407}
-  m_LocalScale: {x: 0.2, y: 0.3, z: 0.3}
+  m_LocalRotation: {x: 0.49417686, y: -0.48987478, z: 0.41105366, w: 0.5889371}
+  m_LocalPosition: {x: -0.2570003, y: 1.397, z: -1.407}
+  m_LocalScale: {x: 0.19999999, y: 0.29999995, z: 0.30000004}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 656257786}
+  m_Father: {fileID: 942341136}
   m_LocalEulerAnglesHint: {x: 80, y: -79.507, z: 0}
 --- !u!212 &915834857
 SpriteRenderer:
@@ -7547,6 +7583,59 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 922234785}
   m_CullTransparentMesh: 1
+--- !u!1 &942341135
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 942341136}
+  - component: {fileID: 942341137}
+  m_Layer: 8
+  m_Name: MiniMap
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &942341136
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 942341135}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2079837402}
+  - {fileID: 993170323}
+  - {fileID: 915834856}
+  m_Father: {fileID: 656257786}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &942341137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 942341135}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb3dc1bbc613e55abb6a0faef4bd6e2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 1181221013}
+  target: {fileID: 656257786}
+  mapCenter: {fileID: 1199135909}
+  minimapCenter: {fileID: 1199135909}
+  worldToMapScale: 2
+  maxRadius: 110
 --- !u!1 &954703045
 GameObject:
   m_ObjectHideFlags: 0
@@ -7947,11 +8036,11 @@ Transform:
   m_GameObject: {fileID: 993170322}
   serializedVersion: 2
   m_LocalRotation: {x: 0.57055277, y: -0.35281837, z: 0.29604974, w: 0.67995834}
-  m_LocalPosition: {x: -0.582, y: 1.397, z: -0.217}
-  m_LocalScale: {x: 0.2, y: 0.3, z: 0.3}
+  m_LocalPosition: {x: -0.5819997, y: 1.397, z: -0.21699975}
+  m_LocalScale: {x: 0.2, y: 0.30000004, z: 0.29999998}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 656257786}
+  m_Father: {fileID: 942341136}
   m_LocalEulerAnglesHint: {x: 80, y: -54.848, z: 0}
 --- !u!212 &993170324
 SpriteRenderer:
@@ -8399,6 +8488,11 @@ Transform:
   - {fileID: 1295707037}
   m_Father: {fileID: 1702318550}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &1005293848 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 62096499037622104, guid: e7d997096366b3652b0096a31ef560a6, type: 3}
+  m_PrefabInstance: {fileID: 6038027570025583831}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1013914465
 GameObject:
   m_ObjectHideFlags: 0
@@ -10198,6 +10292,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1150909159}
   - component: {fileID: 1150909160}
+  - component: {fileID: 1150909161}
   m_Layer: 7
   m_Name: Mini Map
   m_TagString: Untagged
@@ -10275,6 +10370,24 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1150909161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1150909158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb3dc1bbc613e55abb6a0faef4bd6e2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 1181221013}
+  target: {fileID: 1005293848}
+  mapCenter: {fileID: 1199135909}
+  minimapCenter: {fileID: 1199135909}
+  worldToMapScale: 2
+  maxRadius: 110
 --- !u!1 &1160667049
 GameObject:
   m_ObjectHideFlags: 0
@@ -10513,6 +10626,41 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1197926386}
   m_CullTransparentMesh: 1
+--- !u!1 &1199135908
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1199135909}
+  m_Layer: 5
+  m_Name: center
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1199135909
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1199135908}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 3.6, y: 3.6, z: 3.6}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1200572854
 GameObject:
   m_ObjectHideFlags: 0
@@ -10797,6 +10945,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1223174419}
   - component: {fileID: 1223174420}
+  - component: {fileID: 1223174421}
   m_Layer: 7
   m_Name: Mini map
   m_TagString: Untagged
@@ -10874,6 +11023,24 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1223174421
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1223174418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb3dc1bbc613e55abb6a0faef4bd6e2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 1181221013}
+  target: {fileID: 458683987}
+  mapCenter: {fileID: 1199135909}
+  minimapCenter: {fileID: 1199135909}
+  worldToMapScale: 2
+  maxRadius: 110
 --- !u!1 &1267744573
 GameObject:
   m_ObjectHideFlags: 0
@@ -10979,6 +11146,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1295707037}
   - component: {fileID: 1295707038}
+  - component: {fileID: 1295707039}
   m_Layer: 7
   m_Name: Mini map
   m_TagString: Untagged
@@ -11056,6 +11224,24 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1295707039
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1295707036}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb3dc1bbc613e55abb6a0faef4bd6e2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 1181221013}
+  target: {fileID: 1702318550}
+  mapCenter: {fileID: 1199135909}
+  minimapCenter: {fileID: 1199135909}
+  worldToMapScale: 2
+  maxRadius: 110
 --- !u!1 &1301394152
 GameObject:
   m_ObjectHideFlags: 0
@@ -11529,6 +11715,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4066918883329610373, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+      propertyPath: GasImage
+      value: 
+      objectReference: {fileID: 1663644605}
     - target: {fileID: 4165717494132671273, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -11763,6 +11953,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1346114603}
   - component: {fileID: 1346114604}
+  - component: {fileID: 1346114605}
   m_Layer: 7
   m_Name: Mini map
   m_TagString: Untagged
@@ -11840,6 +12031,24 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1346114605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1346114602}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb3dc1bbc613e55abb6a0faef4bd6e2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 1181221013}
+  target: {fileID: 1013914469}
+  mapCenter: {fileID: 1199135909}
+  minimapCenter: {fileID: 1199135909}
+  worldToMapScale: 2
+  maxRadius: 110
 --- !u!1 &1369677228
 GameObject:
   m_ObjectHideFlags: 0
@@ -13562,6 +13771,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc6786995f9f7a632b3a37a942e13ae9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1663644605 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3350323600669219631, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
+  m_PrefabInstance: {fileID: 1337034318}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1666800144
 GameObject:
   m_ObjectHideFlags: 0
@@ -14050,7 +14270,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1692073921
 RectTransform:
   m_ObjectHideFlags: 0
@@ -14738,6 +14958,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1465590577}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+--- !u!4 &1818403715 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4985148854597986963, guid: 4848a0adf5da914299d2a2a142c3f327, type: 3}
+  m_PrefabInstance: {fileID: 1075656259004849561}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1880598625
 GameObject:
   m_ObjectHideFlags: 0
@@ -15678,12 +15903,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2079837401}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.6350995, y: -0.118125275, z: 0.09911886, w: 0.7568822}
-  m_LocalPosition: {x: 0.389, y: 1.397, z: 0.477}
-  m_LocalScale: {x: 0.2, y: 0.3, z: 0.3}
+  m_LocalRotation: {x: 0.6350994, y: -0.11812529, z: 0.09911886, w: 0.7568822}
+  m_LocalPosition: {x: 0.38899988, y: 1.397, z: 0.47699976}
+  m_LocalScale: {x: 0.19999999, y: 0.30000004, z: 0.30000004}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 656257786}
+  m_Father: {fileID: 942341136}
   m_LocalEulerAnglesHint: {x: 80, y: -17.741, z: 0}
 --- !u!212 &2079837403
 SpriteRenderer:
@@ -15840,6 +16065,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2119725901}
   - component: {fileID: 2119725902}
+  - component: {fileID: 2119725903}
   m_Layer: 7
   m_Name: Mini Map
   m_TagString: Untagged
@@ -15917,6 +16143,24 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &2119725903
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2119725900}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb3dc1bbc613e55abb6a0faef4bd6e2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 1181221013}
+  target: {fileID: 1818403715}
+  mapCenter: {fileID: 1199135909}
+  minimapCenter: {fileID: 1199135909}
+  worldToMapScale: 2
+  maxRadius: 110
 --- !u!1001 &2143843982
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16877,6 +17121,7 @@ SceneRoots:
   - {fileID: 410087041}
   - {fileID: 832575519}
   - {fileID: 73114994}
+  - {fileID: 1199135909}
   - {fileID: 733716543}
   - {fileID: 2022192108}
   - {fileID: 438184414}
