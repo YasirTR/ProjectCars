@@ -491,6 +491,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b0f3c0bf96d518708c602fd69dc0edb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  saveFilePath: 
+  firstCarStats: {fileID: 0}
+  contiune: {fileID: 0}
 --- !u!114 &73114996
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1745,6 +1748,12 @@ MonoBehaviour:
   offset: {x: 0, y: 3.5, z: -7}
   positionSmooth: 8
   rotationSmooth: 6
+  horizontalDragSensitivity: 0.2
+  verticalDragSensitivity: 0.12
+  minPitch: -20
+  maxPitch: 35
+  recenterDelay: 0.75
+  recenterSpeed: 5
   cam: {fileID: 330585545}
   minFOV: 60
   maxFOV: 75
@@ -2199,63 +2208,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 574781821}
   m_CullTransparentMesh: 1
---- !u!1001 &575648753
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 4183505243483004919, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
-      propertyPath: m_Name
-      value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 9204359860732290185, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -35.06
-      objectReference: {fileID: 0}
-    - target: {fileID: 9204359860732290185, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 2.04
-      objectReference: {fileID: 0}
-    - target: {fileID: 9204359860732290185, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 440.57
-      objectReference: {fileID: 0}
-    - target: {fileID: 9204359860732290185, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: -0.03646643
-      objectReference: {fileID: 0}
-    - target: {fileID: 9204359860732290185, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9204359860732290185, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.99933493
-      objectReference: {fileID: 0}
-    - target: {fileID: 9204359860732290185, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9204359860732290185, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9204359860732290185, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 184.18
-      objectReference: {fileID: 0}
-    - target: {fileID: 9204359860732290185, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: d5b23a7c8381f6736b0a47566ef72a36, type: 3}
 --- !u!1 &632046059
 GameObject:
   m_ObjectHideFlags: 0
@@ -3797,7 +3749,20 @@ MonoBehaviour:
   time: 0
   losePanel: {fileID: 2011994807}
   winPanel: {fileID: 2011994807}
+  OtherObj: {fileID: 0}
   TimeT: {fileID: 0}
+  place: 0
+  Turn: 0
+  numberOfRAcer: 0
+  th: 0
+  isOneTurn: 0
+  isTime: 0
+  zig: {fileID: 0}
+  stats: {fileID: 0}
+  lose: {fileID: 0}
+  win: {fileID: 0}
+  adsManager: {fileID: 0}
+  ranking: {fileID: 0}
 --- !u!65 &927641503
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -7446,6 +7411,5 @@ SceneRoots:
   - {fileID: 330585546}
   - {fileID: 1160667053}
   - {fileID: 1073170690}
-  - {fileID: 575648753}
   - {fileID: 710407038}
   - {fileID: 163287173}

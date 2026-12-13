@@ -62,9 +62,19 @@ public class CarsMovement : MonoBehaviour
     public GameObject ResetButton;
 
     public RaceScripts race;
+    public static CarsMovement _instance;
 
     void Awake()
     {
+        if (_instance == null)
+        {
+            _instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else if (_instance != this)
+        {
+            Destroy(gameObject);
+        }
         rb = gameObject.GetComponent<Rigidbody>();
         
       

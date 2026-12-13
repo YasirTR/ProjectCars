@@ -20,9 +20,9 @@ public class OpponentStats : MonoBehaviour
     IEnumerator wait()
     {
         yield return new WaitForSeconds(.25f);
-         float speed = Random.Range(0.2f, 0.29f);
+         float speed = Random.Range(0.2f, 0.25f);
         car.speed = stat.maxSpeed * speed;
-        car.angularSpeed = Random.Range(car.speed*40, car.speed*40);
+        car.angularSpeed = Random.Range(car.speed*30, car.speed*45);
         car.acceleration = Random.Range(15, 25);
     }
 }

@@ -111,7 +111,7 @@ Transform:
   m_GameObject: {fileID: 835220657584117218}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.70967025, z: -0, w: 0.7045341}
-  m_LocalPosition: {x: -1.254, y: -0.06, z: 0.09}
+  m_LocalPosition: {x: -1.254, y: 0, z: 0.09}
   m_LocalScale: {x: 0.125, y: 0.125, z: 0.125}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -2270,7 +2270,7 @@ GameObject:
   - component: {fileID: 7371423950310484596}
   - component: {fileID: 8876003785331719622}
   m_Layer: 6
-  m_Name: REpair shop
+  m_Name: Repair shop
   m_TagString: Garage
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
